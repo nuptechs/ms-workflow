@@ -1,0 +1,43 @@
+#!/bin/sh
+  
+COMMIT_MSG_FILE=$1
+COMMIT_SOURCE=$2
+SHA1=$3
+
+# Gets branch name
+BRANCH_NAME=$(git branch | grep '*' | sed 's/* //')
+PREFIX="[${BRANCH_NAME}]"
+
+# Gets merged branch info
+#if [ "$COMMIT_SOURCE" = "merge" ]
+#then
+#        # Retrieve merged branch name from an env var GITHEAD
+#        # We cannot use a sym ref of MERGE_HEAD, as it doesn't yet exist
+#        HEAD=$(env | grep GITHEAD) # e.g. GITHEAD_<sha>=dev77
+#
+#        # Cut out everything up to the last "=" sign
+#        SOURCE="${HEAD##*=}"
+#
+#        MSG="${MSG} Merge from '${SOURCE}'"
+#fi
+
+# Removes lines starting with #
+# printf %s "$(grep -s -v '^ *#' "$COMMIT_MSG_FILE")" > "$COMMIT_MSG_FILE"
+
+# Get first character of the message
+FIRST=$(head -c 1 "$COMMIT_MSG_FILE")
+
+# Adds a separator between prefix and the message
+if [ "$FIRST" = "#" ] || [ "$FIRST" = "\n" ]
+then
+        PREFIX="${PREFIX}\n"
+else
+	# If other chars (not empty)
+	if [ ${#FIRST} -ge 1 ]
+	then
+		PREFIX="${PREFIX} "
+	fi
+fi
+
+# Writes the prefix into the message file
+printf %s "$PREFIX$(cat "$COMMIT_MSG_FILE")" > "$COMMIT_MSG_FILE"

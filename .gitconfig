@@ -1,0 +1,9 @@
+[alias]
+	unstage = reset HEAD
+	revert = reset --hard HEAD
+	uncommit = reset --soft HEAD~1
+	rlog = log --oneline --decorate --graph --first-parent --author-date-order --pretty=format:'%C(yellow)%h|%Cred%ad|%Cblue%<(15,trunc)%an|%Cgreen%d %Creset%s' --date=short
+	tagref = rev-list -n 1
+# [core]
+#	hooksPath = .githooks
+
