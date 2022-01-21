@@ -4,7 +4,7 @@ plugins {
 	id 'java'
 }
 
-group = 'com.example'
+group = 'com.empresa.exemploService'
 version = '0000'
 sourceCompatibility = '11'
 
