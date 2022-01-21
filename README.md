@@ -15,7 +15,7 @@
 `./gradlew tasks` (MacOS, Linux)\
 `gradlew tasks` (Windows)
 
-## Extender os comandos do Git
+## Estender os comandos do Git
 
 `./config` (MacOS, Linux)\
 `config` (Windows)
