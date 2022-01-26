@@ -1,7 +1,5 @@
 plugins {
-	id 'org.springframework.boot' version '2.5.9'
-	id 'io.spring.dependency-management' version '1.0.11.RELEASE'
-	id 'java'
+  id 'java'
 }
 
 group = 'com.empresa.exemploService'
@@ -9,16 +7,14 @@ version = '0000'
 sourceCompatibility = '11'
 
 repositories {
-	mavenCentral()
+  mavenLocal()
+  mavenCentral()
 }
 
 dependencies {
-	implementation 'org.springframework.boot:spring-boot-starter-security'
-	implementation 'org.springframework.boot:spring-boot-starter-web'
-	testImplementation 'org.springframework.boot:spring-boot-starter-test'
-	testImplementation 'org.springframework.security:spring-security-test'
+  implementation 'com.cloudsupport:cloudsupport:1.0-SNAPSHOT'
 }
 
 test {
-	useJUnitPlatform()
+  useJUnitPlatform()
 }
