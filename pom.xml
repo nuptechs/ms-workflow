@@ -6,9 +6,32 @@
     <parent>
         <groupId>com.cloudsupport</groupId>
         <artifactId>cloudsupport-parent</artifactId>
-        <version>1.0-SNAPSHOT</version>
+        <version>1.0-1</version>
     </parent>
     <groupId>com.empresa</groupId>
     <artifactId>arquetipo-service</artifactId>
     <version>0000</version>
+    <dependencies>
+        <dependency> <!-- Default config -->
+            <groupId>caesb</groupId>
+            <artifactId>cloudsupport-config</artifactId>
+            <version>1.0.1-1</version>
+        </dependency>
+    </dependencies>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>

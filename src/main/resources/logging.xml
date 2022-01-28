@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN" monitorInterval="30">
+
+    <Properties>
+        <Property name="APP_NAME">${bundle:application:spring.application.name}</Property>
+        <Property name="APP_VERSION">${build-info:build.version}</Property>
+        <Property name="APP_PACKAGE">com.estereotipo</Property>
+        <Property name="CONSOLE_LOG_PATTERN">%d{HH:mm:ss} %highlight{%-5p} %-40.40c{1.} : %m%n%ex</Property>
+        <Property name="FILE_LOG_PATTERN">%d{yyyy-MM-dd HH:mm:ss} %-5p %-40.40c{1.} : %m%n%ex</Property>
+        <Property name="FILE_NAME">log/${APP_NAME}.log</Property>
+        <Property name="FILE_PATTERN">log/${APP_NAME}-%i.log.gz</Property>
+        <Property name="LEVEL_APP">info</Property>
+        <Property name="LEVEL_CLOUDSUPPORT">info</Property>
+        <Property name="LEVEL_ROOT">warn</Property>
+    </Properties>
+
+    <Appenders>
+        <Console name="ConsoleAppender" target="SYSTEM_OUT" follow="true">
+            <PatternLayout pattern="${CONSOLE_LOG_PATTERN}"/>
+        </Console>
+        <RollingFile name="FileAppender" fileName="${FILE_NAME}" filePattern="${FILE_PATTERN}">
+            <PatternLayout pattern="${FILE_LOG_PATTERN}"/>
+            <Policies>
+                <OnStartupTriggeringPolicy />
+                <SizeBasedTriggeringPolicy size="20 MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="4"/>
+        </RollingFile>
+    </Appenders>
+
+    <Loggers>
+
+        <!-- PROFILE LEVELS -->
+        <Logger name="${APP_PACKAGE}" level="${LEVEL_APP}" />
+        <Logger name="com.cloudsupport" level="${LEVEL_CLOUDSUPPORT}" />
+
+        <!-- COMMON LEVELS -->
+        <Logger name="org.apache.catalina.startup.DigesterFactory" level="error"/>
+        <Logger name="org.apache.catalina.util.LifecycleBase" level="error"/>
+        <Logger name="org.apache.coyote.http11.Http11NioProtocol" level="warn"/>
+        <Logger name="org.apache.sshd.common.util.SecurityUtils" level="warn"/>
+        <Logger name="org.apache.tomcat.util.net.NioSelectorPool" level="warn"/>
+        <Logger name="org.hibernate.validator.internal.util.Version" level="warn"/>
+        <Logger name="org.hibernate.Version" level="info"/>
+        <Logger name="com.zaxxer.hikari.HikariDataSource" level="info"/>
+        <Logger name="org.springframework.boot.web.embedded.tomcat.TomcatWebServer" level="info"/>
+        <Logger name="logging.level.io.swagger.models.parameters.AbstractSerializableParameter" level="error"/>
+
+        <Root level="${LEVEL_ROOT}">
+            <AppenderRef ref="ConsoleAppender" />
+            <AppenderRef ref="FileAppender" />
+        </Root>
+
+    </Loggers>
+
+</Configuration>
