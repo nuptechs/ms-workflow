@@ -1,4 +1,4 @@
-package com.empresa.exemploService;
+package com.empresa.arquetipoService;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

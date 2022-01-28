@@ -1,19 +1,7 @@
 # Como executar essa aplicação
 
-`./gradlew bootRun` (MacOS, Linux)\
-`gradlew bootRun` (Windows)
-
-# Outras tarefas
-
-## Forçar download das dependências
-
-`./gradlew build --refresh-dependencies` (MacOS, Linux)\
-`gradlew build --refresh-dependencies` (Windows)
-
-## Listar possíveis tarefas do Gradle
-
-`./gradlew tasks` (MacOS, Linux)\
-`gradlew tasks` (Windows)
+`./mvnw spring-boot:run` (MacOS, Linux)\
+`mvnw spring-boot:run` (Windows)
 
 ## Estender os comandos do Git
 
