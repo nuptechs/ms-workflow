@@ -6,16 +6,21 @@
     <parent>
         <groupId>com.cloudsupport</groupId>
         <artifactId>cloudsupport-parent</artifactId>
-        <version>1.0-1</version>
+        <version>1.0</version>
     </parent>
     <groupId>com.empresa</groupId>
     <artifactId>arquetipo-service</artifactId>
     <version>0000</version>
     <dependencies>
         <dependency> <!-- Default config -->
-            <groupId>caesb</groupId>
+            <groupId>com.cloudsupport</groupId>
             <artifactId>cloudsupport-config</artifactId>
-            <version>1.0.1-1</version>
+            <version>1.0_1</version>
+        </dependency>
+        <dependency> <!-- Demo only -->
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>runtime</scope>
         </dependency>
     </dependencies>
     <build>
