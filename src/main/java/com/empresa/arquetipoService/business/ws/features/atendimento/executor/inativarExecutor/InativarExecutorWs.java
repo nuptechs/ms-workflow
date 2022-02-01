@@ -7,13 +7,11 @@ import com.empresa.arquetipoService.business.ws.features.atendimento.executor.in
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import javax.inject.Inject;
 
-@Ws
-@RequestMapping("/atendimento/inativarExecutor")
+@Ws("/atendimento/inativarExecutor")
 @Tag(name = "Atendimento - Executor")
 public class InativarExecutorWs extends BaseWs {
 

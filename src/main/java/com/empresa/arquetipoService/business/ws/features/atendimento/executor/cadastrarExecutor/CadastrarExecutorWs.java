@@ -10,12 +10,10 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
 
 import javax.inject.Inject;
 
-@Ws
-@RequestMapping("/atendimento/cadastrarExecutor")
+@Ws("/atendimento/cadastrarExecutor")
 @Tag(name = "Atendimento - Executor")
 public class CadastrarExecutorWs extends BaseWs {
 
