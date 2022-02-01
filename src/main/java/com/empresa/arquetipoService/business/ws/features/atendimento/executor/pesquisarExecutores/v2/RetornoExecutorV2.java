@@ -1,0 +1,15 @@
+package com.empresa.arquetipoService.business.ws.features.atendimento.executor.pesquisarExecutores.v2;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.time.OffsetDateTime;
+
+@Getter
+@Setter
+@AllArgsConstructor
+public class RetornoExecutorV2 {
+    private String         nome;
+    private OffsetDateTime dataInativacao;
+}

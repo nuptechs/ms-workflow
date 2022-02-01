@@ -4,11 +4,12 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.util.List;
+import java.time.OffsetDateTime;
 
 @Getter
 @Setter
 @AllArgsConstructor
-public class PesquisarExecutoresV1OutDTO {
-    private List<PesquisarExecutoresV1OutExecutorDTO> lista;
+public class RetornoExecutorV1 {
+    private String         nome;
+    private OffsetDateTime dataInativacao;
 }

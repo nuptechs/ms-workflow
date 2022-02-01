@@ -5,6 +5,6 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class CadastrarExecutorV1InDTO {
+public class ParamsV1 {
     private String nome;
 }
