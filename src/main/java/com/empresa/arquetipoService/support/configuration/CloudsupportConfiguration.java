@@ -1,7 +1,7 @@
 package com.empresa.arquetipoService.support.configuration;
 
 import com.cloudsupport.business.ws.ControllerExceptionHandler;
-import com.cloudsupport.business.ws.RequestErrorAttributes;
+import com.cloudsupport.business.ws.ErrorWebWhitelabel;
 import com.cloudsupport.components.WebClientComponent;
 import com.cloudsupport.logging.RequestLoggingFilter;
 import com.cloudsupport.persistence.AuditorAwareImpl;
@@ -19,7 +19,7 @@ import org.springframework.data.domain.AuditorAware;
         SpringContext.class,               // Required by Cloudsupport at all
         PersistenceContext.class,          // Required by ActiveRecord pattern and BaseEntity
         ControllerExceptionHandler.class,  // Error handler for REST
-        RequestErrorAttributes.class,      // Error enhancer for REST
+        ErrorWebWhitelabel.class,          // Error Whitelabel enhancer for REST
         AppLifecycle.class,                // Banner and some stuff
         WebClientComponent.class           // Component for remote webservices
 })

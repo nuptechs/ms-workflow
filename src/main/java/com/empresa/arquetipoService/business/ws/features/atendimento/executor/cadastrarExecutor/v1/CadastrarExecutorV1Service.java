@@ -20,7 +20,7 @@ public class CadastrarExecutorV1Service extends BaseFeatureService {
                 .setParameter("nome", input.getNome())
                 .getSingleResult();
         if (count > 0)
-            throw new BusinessException("Executor já cadastrado");
+            throw new BusinessException("Executor já cadastrado.");
 
         // Cadastra
         Executor executor = new Executor();
