@@ -10,6 +10,7 @@ import java.time.OffsetDateTime;
 @Setter
 @AllArgsConstructor
 public class RetornoExecutorV2 {
+    private Long           uid;
     private String         nome;
     private OffsetDateTime dataInativacao;
 }

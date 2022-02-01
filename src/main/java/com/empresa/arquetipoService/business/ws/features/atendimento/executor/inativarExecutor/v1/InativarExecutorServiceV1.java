@@ -15,9 +15,8 @@ public class InativarExecutorServiceV1 extends BaseFeatureService {
     public void inativar(Long uid) {
 
         // Consulta
-        Executor executor = findByUid(Executor.class, uid);
-        if (executor == null)
-            throw new BusinessException("Executor não encontrado");
+        Executor executor = findByUid(Executor.class, uid)
+                .orElseThrow(() -> new BusinessException("Executor não encontrado."));
 
         // Altera
        if (executor.getDataInativacao() == null) {

@@ -30,11 +30,8 @@ public class PesquisarExecutoresWs extends BaseWs {
     @Operation(summary = "Pesquisa Executores ativos.")
     @GetMapping
     @ApiVersion(1)
-    public RetornoV1 pesquisar1(
-            @RequestParam(required = false, defaultValue = "+nome")
-            @Parameter(description = "Ordenação, no formato +campo|-campo")
-            String ordem) {
-        return serviceV1.pesquisar(ordem);
+    public RetornoV1 pesquisar1() {
+        return serviceV1.pesquisar();
     }
 
     @Operation(summary = "Pesquisa todos os Executores.")

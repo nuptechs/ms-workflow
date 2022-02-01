@@ -12,18 +12,14 @@ import java.util.stream.Collectors;
 public class PesquisarExecutoresServiceV1 extends BaseFeatureService {
 
     @Transactional
-    public RetornoV1 pesquisar(String ordem) {
-
-        // Ordenação
-        String orderBy = ordem.substring(1);
-        boolean orderAsc = "+".equals(ordem.charAt(0));
+    public RetornoV1 pesquisar() {
 
         // Consulta
         List<RetornoExecutorV1> lista =
-                findAll(Executor.class, orderBy, orderAsc)
+                findAll(Executor.class)
                 .stream()
                 .filter(executor -> executor.getDataInativacao() == null)
-                .map(e -> new RetornoExecutorV1(e.getNome(), e.getDataInativacao()))
+                .map(e -> new RetornoExecutorV1(e.getUid(), e.getNome(), e.getDataInativacao()))
                 .collect(Collectors.toList());
 
         return new RetornoV1(lista);
