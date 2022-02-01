@@ -17,7 +17,7 @@ import java.util.HashMap;
 public class CadastrarExecutorV1RestController extends BaseRestController {
 
     @Inject
-    CadastrarExecutorV1Service service;
+    private CadastrarExecutorV1Service service;
 
     @Operation(
             summary = "Cadastra um Executor e retorna seu UID.",

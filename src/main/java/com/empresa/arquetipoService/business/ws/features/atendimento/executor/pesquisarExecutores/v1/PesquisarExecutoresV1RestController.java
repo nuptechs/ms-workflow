@@ -17,7 +17,7 @@ import javax.inject.Inject;
 public class PesquisarExecutoresV1RestController extends BaseRestController {
 
     @Inject
-    PesquisarExecutoresV1Service service;
+    private PesquisarExecutoresV1Service service;
 
     @Operation(summary = "Pesquisa Executores.")
     @GetMapping
