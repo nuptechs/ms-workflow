@@ -5,9 +5,8 @@ import com.cloudsupport.spring.AppLifecycle;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 
-// Enable Cloudsupport PersistentContext, required by Active Record and BaseEntity
+// Enable Cloudsupport PersistenceContext, required by Active Record and BaseEntity
 @Configuration
 @Import(PersistenceContext.class)
-public class PersistentContextConfiguration {
-
+public class PersistenceContextConfiguration {
 }
