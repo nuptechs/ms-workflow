@@ -2,6 +2,7 @@ package com.empresa.arquetipoService.support.configuration;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.context.annotation.Configuration;
 
 import javax.annotation.PostConstruct;
@@ -12,7 +13,7 @@ import javax.inject.Inject;
 public class JsonConfiguration {
 
     @Inject
-    private com.fasterxml.jackson.databind.ObjectMapper objectMapper;
+    private ObjectMapper objectMapper;
 
     @PostConstruct
     public void init() {

@@ -7,14 +7,12 @@ import com.cloudsupport.business.ws.Ws;
 import com.empresa.arquetipoService.business.ws.features.atendimento.executor.cadastrarExecutor.v1.CadastrarExecutorServiceV1;
 import com.empresa.arquetipoService.business.ws.features.atendimento.executor.cadastrarExecutor.v1.ParamsV1;
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
 import javax.inject.Inject;
 
 @Ws("/atendimento/cadastrarExecutor")
-@Tag(name = "Atendimento - Executor")
 public class CadastrarExecutorWs extends BaseWs {
 
     @Inject

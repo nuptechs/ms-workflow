@@ -8,7 +8,7 @@ import org.springframework.context.annotation.Configuration;
 
 // Configure OpenAPI
 @Configuration
-public class OpenAPIConfiguration {
+public class OpenApiConfiguration {
 
     @Value("${spring.application.name}")
     String serviceName;
