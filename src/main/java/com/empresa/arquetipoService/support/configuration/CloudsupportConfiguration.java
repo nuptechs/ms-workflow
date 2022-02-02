@@ -52,6 +52,6 @@ public class CloudsupportConfiguration {
     // Cloudsupport custom OpenApi auto tagging
     @Bean
     public OperationCustomizer tagCustomizer() {
-        return new OperationTagsCustomizer();
+        return new OpenApiTagsCustomizer();
     }
 }
