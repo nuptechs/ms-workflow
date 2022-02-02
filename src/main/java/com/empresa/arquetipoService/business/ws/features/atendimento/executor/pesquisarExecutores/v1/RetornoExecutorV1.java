@@ -10,7 +10,7 @@ import java.time.OffsetDateTime;
 @Setter
 @AllArgsConstructor
 public class RetornoExecutorV1 {
-    private Long           uid;
+    private String         uid; // JavaScript does not support 64bit numbers (max number is 2^53 - 1)
     private String         nome;
     private OffsetDateTime dataInativacao;
 }

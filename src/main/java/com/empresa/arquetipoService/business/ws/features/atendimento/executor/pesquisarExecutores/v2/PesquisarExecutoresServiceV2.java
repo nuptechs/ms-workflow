@@ -1,6 +1,7 @@
 package com.empresa.arquetipoService.business.ws.features.atendimento.executor.pesquisarExecutores.v2;
 
 import com.cloudsupport.business.BaseFeatureService;
+import com.empresa.arquetipoService.business.ws.features.atendimento.executor.pesquisarExecutores.v1.RetornoExecutorV1;
 import com.empresa.arquetipoService.persistence.entity.Executor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,7 +23,10 @@ public class PesquisarExecutoresServiceV2 extends BaseFeatureService {
         List<RetornoExecutorV2> lista =
                 findAll(Executor.class, orderBy, orderAsc)
                 .stream()
-                .map(e -> new RetornoExecutorV2(e.getUid(), e.getNome(), e.getDataInativacao()))
+                .map(e -> new RetornoExecutorV2(
+                        String.valueOf(e.getUid()),
+                        e.getNome(),
+                        e.getDataInativacao()))
                 .collect(Collectors.toList());
 
         return new RetornoV2(lista);
