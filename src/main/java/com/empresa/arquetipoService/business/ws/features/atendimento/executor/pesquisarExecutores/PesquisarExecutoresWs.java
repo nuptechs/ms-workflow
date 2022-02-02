@@ -23,14 +23,14 @@ public class PesquisarExecutoresWs extends BaseWs {
     @Inject
     private PesquisarExecutoresServiceV2 serviceV2;
 
-    @Operation(summary = "Pesquisa Executores ativos.")
+    @Operation(summary = "Lista os Executores ativos.")
     @GetMapping
     @ApiVersion(1)
     public RetornoV1 pesquisar1() {
         return serviceV1.pesquisar();
     }
 
-    @Operation(summary = "Pesquisa todos os Executores.")
+    @Operation(summary = "Lista todos os Executores.")
     @GetMapping
     @ApiVersion(2)
     public RetornoV2 pesquisar2(
