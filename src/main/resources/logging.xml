@@ -30,6 +30,7 @@
         <!-- PROFILE LEVELS -->
         <Logger name="${APP_PACKAGE}" level="info" />
         <Logger name="com.cloudsupport" level="info" />
+        <Logger name="com.cloudsupport.logging.RequestLoggingFilter" level="info" />
 
         <!-- COMMON LEVELS -->
         <Logger name="org.apache.catalina.startup.DigesterFactory" level="error"/>
