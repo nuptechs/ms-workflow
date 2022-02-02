@@ -6,6 +6,7 @@ import com.cloudsupport.business.ws.Ws;
 import com.empresa.arquetipoService.business.ws.features.atendimento.ordemServico.encaminharOrdemServico.v1.EncaminharOrdemServicoServiceV1;
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import javax.inject.Inject;
@@ -19,7 +20,9 @@ public class EncaminharOrdemServicoWs extends BaseWs {
     @Operation(summary = "Atribui uma Ordem de Serviço para um Executor.")
     @PostMapping
     @ApiVersion(1)
-    public void encaminhar(@RequestParam Long osUid, @RequestParam Long executorUid) {
-        serviceV1.encaminhar(osUid, executorUid);
+    public void encaminhar(@RequestParam String protocolo,
+                           @RequestBody Long executorUid,
+                           @RequestBody String observacao) {
+        serviceV1.encaminhar(protocolo, executorUid, observacao);
     }
 }

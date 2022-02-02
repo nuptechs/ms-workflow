@@ -3,11 +3,12 @@ package com.empresa.arquetipoService.business.ws.features.atendimento.ordemServi
 import com.cloudsupport.business.ws.ApiVersion;
 import com.cloudsupport.business.ws.BaseWs;
 import com.cloudsupport.business.ws.Ws;
-import com.empresa.arquetipoService.business.ws.features.atendimento.ordemServico.executarOrdemServico.v1.ExecutarOrdemServicoServiceV1;
 import com.empresa.arquetipoService.business.ws.features.atendimento.ordemServico.gerarOrdemServico.v1.GerarOrdemServicoServiceV1;
+import com.empresa.arquetipoService.business.ws.features.atendimento.ordemServico.gerarOrdemServico.v1.ParamsV1;
+import com.empresa.arquetipoService.business.ws.features.atendimento.ordemServico.gerarOrdemServico.v1.RetornoV1;
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RequestBody;
 
 import javax.inject.Inject;
 
@@ -20,7 +21,7 @@ public class GerarOrdemServicoWs extends BaseWs {
     @Operation(summary = "Abre uma nova Ordem de Serviço.")
     @PostMapping
     @ApiVersion(1)
-    public void gerar(@RequestParam Long uid) {
-        serviceV1.gerar(uid);
+    public RetornoV1 gerar(@RequestBody ParamsV1 params) {
+        return serviceV1.gerar(params);
     }
 }

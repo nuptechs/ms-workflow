@@ -7,9 +7,11 @@ import com.empresa.arquetipoService.business.ws.features.atendimento.ordemServic
 import com.empresa.arquetipoService.business.ws.features.atendimento.ordemServico.cancelarOrdemServico.v1.CancelarOrdemServicoServiceV1;
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import javax.inject.Inject;
+import java.math.BigDecimal;
 
 @Ws("/atendimento/atestarOrdemServico")
 public class AtestarOrdemServicoWs extends BaseWs {
@@ -20,7 +22,8 @@ public class AtestarOrdemServicoWs extends BaseWs {
     @Operation(summary = "Fecha uma Ordem de Serviço como atestada pelo fiscal.")
     @PostMapping
     @ApiVersion(1)
-    public void atestar(@RequestParam Long uid) {
-        serviceV1.atestar(uid);
+    public void atestar(@RequestParam String protocolo,
+                        @RequestBody BigDecimal valorAprovado) {
+        serviceV1.atestar(protocolo, valorAprovado);
     }
 }

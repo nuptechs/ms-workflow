@@ -7,9 +7,11 @@ import com.empresa.arquetipoService.business.ws.features.atendimento.ordemServic
 import com.empresa.arquetipoService.business.ws.features.atendimento.ordemServico.executarOrdemServico.v1.ExecutarOrdemServicoServiceV1;
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import javax.inject.Inject;
+import java.math.BigDecimal;
 
 @Ws("/atendimento/executarOrdemServico")
 public class ExecutarOrdemServicoWs extends BaseWs {
@@ -20,7 +22,8 @@ public class ExecutarOrdemServicoWs extends BaseWs {
     @Operation(summary = "Marca uma Ordem de Serviço como executada (atendida).")
     @PostMapping
     @ApiVersion(1)
-    public void executar(@RequestParam Long uid) {
-        serviceV1.executar(uid);
+    public void executar(@RequestParam String protocolo,
+                         @RequestBody BigDecimal valorOrcamento) {
+        serviceV1.executar(protocolo, valorOrcamento);
     }
 }

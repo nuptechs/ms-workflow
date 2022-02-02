@@ -1,15 +1,32 @@
 package com.empresa.arquetipoService.business.ws.features.atendimento.ordemServico.atestarOrdemServico.v1;
 
 import com.cloudsupport.business.BaseFeatureService;
+import com.cloudsupport.business.BusinessException;
+import com.empresa.arquetipoService.persistence.entity.MotivoCancelamento;
+import com.empresa.arquetipoService.persistence.entity.OrdemServico;
+import com.empresa.arquetipoService.persistence.entity.SituacaoOrdemServico;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.time.OffsetDateTime;
 
 @Service
 public class AtestarOrdemServicoServiceV1 extends BaseFeatureService {
 
     @Transactional
-    public void atestar(Long uid) {
+    public void atestar(String protocolo, BigDecimal valorAprovado) {
 
+        // Consulta
+        OrdemServico os = findByAttr(OrdemServico.class, "protocolo", protocolo)
+                .orElseThrow(() -> new BusinessException("Ordem de Serviço não encontrada."));
 
+        // Altera
+        if (os.getDataAteste() == null) { // Evita duplo ateste
+            os.setSituacaoOrdemServico(SituacaoOrdemServico.ABERTA);
+            os.setDataAteste(OffsetDateTime.now());
+            os.setValorAprovado(valorAprovado);
+            os.merge();
+        }
     }
 }

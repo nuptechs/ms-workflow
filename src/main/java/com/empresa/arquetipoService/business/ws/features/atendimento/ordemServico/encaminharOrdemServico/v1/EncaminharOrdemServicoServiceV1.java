@@ -1,15 +1,36 @@
 package com.empresa.arquetipoService.business.ws.features.atendimento.ordemServico.encaminharOrdemServico.v1;
 
 import com.cloudsupport.business.BaseFeatureService;
+import com.cloudsupport.business.BusinessException;
+import com.empresa.arquetipoService.persistence.entity.Executor;
+import com.empresa.arquetipoService.persistence.entity.OrdemServico;
+import com.empresa.arquetipoService.persistence.entity.SituacaoOrdemServico;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.time.OffsetDateTime;
 
 @Service
 public class EncaminharOrdemServicoServiceV1 extends BaseFeatureService {
 
     @Transactional
-    public void encaminhar(Long osUid, Long executorUid) {
+    public void encaminhar(String protocolo, Long executorUid, String observacao) {
 
-        
+        // Consulta
+        OrdemServico os = findByAttr(OrdemServico.class, "protocolo", protocolo)
+                .orElseThrow(() -> new BusinessException("Ordem de Serviço não encontrada."));
+
+        Executor executor = findByUid(Executor.class, executorUid)
+                .filter(e -> e.getDataInativacao() == null)
+                .orElseThrow(() -> new BusinessException("Executor não encontrado."));
+
+        // A OS pode ser reencaminhada N vezes
+        if (!executor.equals(os.getExecutor())) { // Evita duplo encaminhamento para mesmo executor
+            os.setSituacaoOrdemServico(SituacaoOrdemServico.EM_ANDAMENTO);
+            os.setDataEncaminhamento(OffsetDateTime.now());
+            os.setObservacaoEncaminhamento(observacao);
+            os.setExecutor(executor);
+            os.merge();
+        }
     }
 }

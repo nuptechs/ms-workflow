@@ -3,6 +3,9 @@ package com.empresa.arquetipoService.business.ws.features.atendimento.ordemServi
 import com.cloudsupport.business.BaseFeatureService;
 import com.cloudsupport.business.BusinessException;
 import com.empresa.arquetipoService.persistence.entity.Executor;
+import com.empresa.arquetipoService.persistence.entity.MotivoCancelamento;
+import com.empresa.arquetipoService.persistence.entity.OrdemServico;
+import com.empresa.arquetipoService.persistence.entity.SituacaoOrdemServico;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -12,8 +15,19 @@ import java.time.OffsetDateTime;
 public class CancelarOrdemServicoServiceV1 extends BaseFeatureService {
 
     @Transactional
-    public void cancelar(Long uid) {
+    public void cancelar(String protocolo, String observacao) {
 
+        // Consulta
+        OrdemServico os = findByAttr(OrdemServico.class, "protocolo", protocolo)
+                .orElseThrow(() -> new BusinessException("Ordem de Serviço não encontrada."));
 
+        // Altera
+        if (os.getDataCancelamento() == null) { // Evita duplo cancelamento
+            os.setSituacaoOrdemServico(SituacaoOrdemServico.CANCELADA);
+            os.setDataCancelamento(OffsetDateTime.now());
+            os.setObservacaoCancelamento(observacao);
+            os.setMotivoCancelamento(MotivoCancelamento.DUPLICIDADE); // TODO receber como param
+            os.merge();
+        }
     }
 }
