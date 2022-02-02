@@ -3,7 +3,7 @@ package com.empresa.arquetipoService.business.ws.features.atendimento.executor.c
 import com.cloudsupport.business.BaseFeatureService;
 import com.cloudsupport.business.BusinessException;
 import com.cloudsupport.business.UidGenerator;
-import com.cloudsupport.business.ws.RetornoUid;
+import com.cloudsupport.business.ws.Uid;
 import com.empresa.arquetipoService.persistence.entity.Executor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -12,7 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class CadastrarExecutorServiceV1 extends BaseFeatureService {
 
     @Transactional
-    public RetornoUid cadastrar(ParamsV1 input) {
+    public Uid cadastrar(ParamsV1 input) {
 
         // Valida
         Long count = (Long) em()
@@ -27,6 +27,6 @@ public class CadastrarExecutorServiceV1 extends BaseFeatureService {
         executor.setUid(UidGenerator.get().next());
         executor.setNome(input.getNome());
         executor.persist();
-        return new RetornoUid(executor.getUid());
+        return new Uid(executor.getUid());
     }
 }
