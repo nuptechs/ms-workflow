@@ -15,7 +15,7 @@ import java.time.OffsetDateTime;
 public class AtestarOrdemServicoServiceV1 extends BaseFeatureService {
 
     @Transactional
-    public void atestar(String protocolo, BigDecimal valorAprovado) {
+    public void atestar(String protocolo, ParamsV1 params) {
 
         // Consulta
         OrdemServico os = findByAttr(OrdemServico.class, "protocolo", protocolo)
@@ -25,7 +25,7 @@ public class AtestarOrdemServicoServiceV1 extends BaseFeatureService {
         if (os.getDataAteste() == null) { // Evita duplo ateste
             os.setSituacaoOrdemServico(SituacaoOrdemServico.ABERTA);
             os.setDataAteste(OffsetDateTime.now());
-            os.setValorAprovado(valorAprovado);
+            os.setValorAprovado(params.getValorAprovado());
             os.merge();
         }
     }

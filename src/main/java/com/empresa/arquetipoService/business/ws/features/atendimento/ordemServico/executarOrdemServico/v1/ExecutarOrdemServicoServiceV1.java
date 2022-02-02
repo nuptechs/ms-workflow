@@ -14,7 +14,7 @@ import java.time.OffsetDateTime;
 public class ExecutarOrdemServicoServiceV1 extends BaseFeatureService {
 
     @Transactional
-    public void executar(String protocolo, BigDecimal valorOrcamento) {
+    public void executar(String protocolo, ParamsV1 params) {
 
         // Consulta
         OrdemServico os = findByAttr(OrdemServico.class, "protocolo", protocolo)
@@ -24,7 +24,7 @@ public class ExecutarOrdemServicoServiceV1 extends BaseFeatureService {
         if (os.getDataExecucao() == null) { // Evita dupla execucao
             os.setSituacaoOrdemServico(SituacaoOrdemServico.EXECUTADA);
             os.setDataExecucao(OffsetDateTime.now());
-            os.setValorOrcamento(valorOrcamento);
+            os.setValorOrcamento(params.getValorOrcamento());
             os.merge();
         }
     }

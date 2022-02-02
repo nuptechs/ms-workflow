@@ -14,7 +14,7 @@ import java.time.OffsetDateTime;
 public class GlosarOrdemServicoServiceV1 extends BaseFeatureService {
 
     @Transactional
-    public void glosar(String protocolo, String observacao) {
+    public void glosar(String protocolo, ParamsV1 params) {
 
         // Consulta
         OrdemServico os = findByAttr(OrdemServico.class, "protocolo", protocolo)
@@ -24,7 +24,7 @@ public class GlosarOrdemServicoServiceV1 extends BaseFeatureService {
         if (os.getDataGlosa() == null) { // Evita dupla glosa
             os.setSituacaoOrdemServico(SituacaoOrdemServico.GLOSADA);
             os.setDataGlosa(OffsetDateTime.now());
-            os.setObservacaoGlosa(observacao);
+            os.setObservacaoGlosa(params.getObservacao());
             os.merge();
         }
     }

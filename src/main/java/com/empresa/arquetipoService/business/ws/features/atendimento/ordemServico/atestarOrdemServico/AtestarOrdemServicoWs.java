@@ -4,6 +4,7 @@ import com.cloudsupport.business.ws.ApiVersion;
 import com.cloudsupport.business.ws.BaseWs;
 import com.cloudsupport.business.ws.Ws;
 import com.empresa.arquetipoService.business.ws.features.atendimento.ordemServico.atestarOrdemServico.v1.AtestarOrdemServicoServiceV1;
+import com.empresa.arquetipoService.business.ws.features.atendimento.ordemServico.atestarOrdemServico.v1.ParamsV1;
 import com.empresa.arquetipoService.business.ws.features.atendimento.ordemServico.cancelarOrdemServico.v1.CancelarOrdemServicoServiceV1;
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -23,7 +24,7 @@ public class AtestarOrdemServicoWs extends BaseWs {
     @PostMapping
     @ApiVersion(1)
     public void atestar(@RequestParam String protocolo,
-                        @RequestBody BigDecimal valorAprovado) {
-        serviceV1.atestar(protocolo, valorAprovado);
+                        @RequestBody ParamsV1 params) {
+        serviceV1.atestar(protocolo, params);
     }
 }

@@ -15,7 +15,7 @@ import java.time.OffsetDateTime;
 public class CancelarOrdemServicoServiceV1 extends BaseFeatureService {
 
     @Transactional
-    public void cancelar(String protocolo, String observacao) {
+    public void cancelar(String protocolo, ParamsV1 params) {
 
         // Consulta
         OrdemServico os = findByAttr(OrdemServico.class, "protocolo", protocolo)
@@ -25,7 +25,7 @@ public class CancelarOrdemServicoServiceV1 extends BaseFeatureService {
         if (os.getDataCancelamento() == null) { // Evita duplo cancelamento
             os.setSituacaoOrdemServico(SituacaoOrdemServico.CANCELADA);
             os.setDataCancelamento(OffsetDateTime.now());
-            os.setObservacaoCancelamento(observacao);
+            os.setObservacaoCancelamento(params.getObservacao());
             os.setMotivoCancelamento(MotivoCancelamento.DUPLICIDADE); // TODO receber como param
             os.merge();
         }

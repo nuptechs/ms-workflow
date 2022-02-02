@@ -14,13 +14,13 @@ import java.time.OffsetDateTime;
 public class EncaminharOrdemServicoServiceV1 extends BaseFeatureService {
 
     @Transactional
-    public void encaminhar(String protocolo, Long executorUid, String observacao) {
+    public void encaminhar(String protocolo, ParamsV1 params) {
 
         // Consulta
         OrdemServico os = findByAttr(OrdemServico.class, "protocolo", protocolo)
                 .orElseThrow(() -> new BusinessException("Ordem de Serviço não encontrada."));
 
-        Executor executor = findByUid(Executor.class, executorUid)
+        Executor executor = findByUid(Executor.class, params.getExecutorUid())
                 .filter(e -> e.getDataInativacao() == null)
                 .orElseThrow(() -> new BusinessException("Executor não encontrado."));
 
@@ -28,7 +28,7 @@ public class EncaminharOrdemServicoServiceV1 extends BaseFeatureService {
         if (!executor.equals(os.getExecutor())) { // Evita duplo encaminhamento para mesmo executor
             os.setSituacaoOrdemServico(SituacaoOrdemServico.EM_ANDAMENTO);
             os.setDataEncaminhamento(OffsetDateTime.now());
-            os.setObservacaoEncaminhamento(observacao);
+            os.setObservacaoEncaminhamento(params.getObservacao());
             os.setExecutor(executor);
             os.merge();
         }
