@@ -22,11 +22,4 @@ public class InativarExecutorWs extends BaseWs {
     public void inativar(@RequestParam Long uid) {
         serviceV1.inativar(uid);
     }
-
-    @PostMapping
-    @ApiVersion(2)
-    @Operation(summary = "Inativa um Executor, para que ele não seja vinculado a Ordens de Serviço.")
-    public void inativar2(@RequestParam Long uid) {
-        serviceV1.inativar(uid);
-    }
 }
