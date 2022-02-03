@@ -14,15 +14,15 @@ import org.springframework.web.bind.annotation.RequestParam;
 import javax.inject.Inject;
 import java.math.BigDecimal;
 
-@Ws("/atendimento/atestarOrdemServico")
+@Ws
 public class AtestarOrdemServicoWs extends BaseWs {
 
     @Inject
     private AtestarOrdemServicoServiceV1 serviceV1;
 
-    @Operation(summary = "Fecha uma Ordem de Serviço como atestada pelo fiscal.")
     @PostMapping
     @ApiVersion(1)
+    @Operation(summary = "Fecha uma Ordem de Serviço como atestada pelo fiscal.")
     public void atestar(@RequestParam String protocolo,
                         @RequestBody ParamsV1 params) {
         serviceV1.atestar(protocolo, params);

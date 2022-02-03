@@ -12,15 +12,15 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import javax.inject.Inject;
 
-@Ws("/atendimento/cancelarOrdemServico")
+@Ws
 public class CancelarOrdemServicoWs extends BaseWs {
 
     @Inject
     private CancelarOrdemServicoServiceV1 serviceV1;
 
-    @Operation(summary = "Cancela uma Ordem de Serviço.")
     @PostMapping
     @ApiVersion(1)
+    @Operation(summary = "Cancela uma Ordem de Serviço.")
     public void cancelar(@RequestParam String protocolo,
                          @RequestBody ParamsV1 params) {
         serviceV1.cancelar(protocolo, params);

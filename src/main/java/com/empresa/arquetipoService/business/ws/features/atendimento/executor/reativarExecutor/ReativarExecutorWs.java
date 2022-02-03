@@ -10,16 +10,15 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import javax.inject.Inject;
 
-@Ws("/atendimento/reativarExecutor")
+@Ws
 public class ReativarExecutorWs extends BaseWs {
 
     @Inject
     private ReativarExecutorServiceV1 serviceV1;
 
-    @Operation(summary = "Reativa um Executor, o que permite que ele possa ser " +
-            "vinculado a Ordens de Serviço.")
     @PostMapping
     @ApiVersion(1)
+    @Operation(summary = "Reativa um Executor, para que ele possa ser vinculado a Ordens de Serviço.")
     public void reativar(@RequestParam Long uid) {
         serviceV1.reativar(uid);
     }

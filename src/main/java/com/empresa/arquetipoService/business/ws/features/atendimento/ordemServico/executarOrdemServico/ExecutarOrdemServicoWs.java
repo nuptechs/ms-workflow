@@ -14,15 +14,15 @@ import org.springframework.web.bind.annotation.RequestParam;
 import javax.inject.Inject;
 import java.math.BigDecimal;
 
-@Ws("/atendimento/executarOrdemServico")
+@Ws
 public class ExecutarOrdemServicoWs extends BaseWs {
 
     @Inject
     private ExecutarOrdemServicoServiceV1 serviceV1;
 
-    @Operation(summary = "Marca uma Ordem de Serviço como executada (atendida).")
     @PostMapping
     @ApiVersion(1)
+    @Operation(summary = "Marca uma Ordem de Serviço como executada (atendida).")
     public void executar(@RequestParam String protocolo,
                          @RequestBody ParamsV1 params) {
         serviceV1.executar(protocolo, params);

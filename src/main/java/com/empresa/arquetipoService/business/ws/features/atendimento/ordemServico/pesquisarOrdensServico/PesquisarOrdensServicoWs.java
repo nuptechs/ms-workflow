@@ -10,15 +10,15 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 import javax.inject.Inject;
 
-@Ws("/atendimento/pesquisarOrdensServico")
+@Ws
 public class PesquisarOrdensServicoWs extends BaseWs {
 
     @Inject
     private PesquisarOrdensServicoServiceV1 serviceV1;
 
-    @Operation(summary = "Lista as Ordens de Serviço.")
     @GetMapping
     @ApiVersion(1)
+    @Operation(summary = "Lista as Ordens de Serviço.")
     public RetornoV1 pesquisar() {
         return serviceV1.pesquisar();
     }

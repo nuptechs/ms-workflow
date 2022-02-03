@@ -12,13 +12,13 @@ import org.springframework.web.bind.annotation.RequestBody;
 
 import javax.inject.Inject;
 
-@Ws("/atendimento/removerExecutor")
+@Ws
 public class RemoverExecutorWs extends BaseWs {
 
-    @Operation(summary = "TODO - Remove um Executor. Essa operação não poderá ser desfeita.")
     @PostMapping
     @ApiVersion(1)
-    public void remover1() {
+    @Operation(summary = "TODO - Remove definitivamente um Executor (se não houver histórico delee).")
+    public void remover() {
         return;
     }
 }

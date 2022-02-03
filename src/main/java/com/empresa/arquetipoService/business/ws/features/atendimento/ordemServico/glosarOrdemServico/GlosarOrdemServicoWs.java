@@ -13,15 +13,15 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import javax.inject.Inject;
 
-@Ws("/atendimento/glosarOrdemServico")
+@Ws
 public class GlosarOrdemServicoWs extends BaseWs {
 
     @Inject
     private GlosarOrdemServicoServiceV1 serviceV1;
 
-    @Operation(summary = "Fecha uma Ordem de Serviço como glosada pelo fiscal.")
     @PostMapping
     @ApiVersion(1)
+    @Operation(summary = "Fecha uma Ordem de Serviço como glosada pelo fiscal.")
     public void glosar(@RequestParam String protocolo,
                        @RequestBody ParamsV1 params) {
         serviceV1.glosar(protocolo, params);

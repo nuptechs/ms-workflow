@@ -10,16 +10,23 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import javax.inject.Inject;
 
-@Ws("/atendimento/inativarExecutor")
+@Ws
 public class InativarExecutorWs extends BaseWs {
 
     @Inject
     private InativarExecutorServiceV1 serviceV1;
 
-    @Operation(summary = "Inativa um Executor, para que ele não seja vinculado a Ordens de Serviço.")
     @PostMapping
     @ApiVersion(1)
+    @Operation(summary = "Inativa um Executor, para que ele não seja vinculado a Ordens de Serviço.")
     public void inativar(@RequestParam Long uid) {
+        serviceV1.inativar(uid);
+    }
+
+    @PostMapping
+    @ApiVersion(2)
+    @Operation(summary = "Inativa um Executor, para que ele não seja vinculado a Ordens de Serviço.")
+    public void inativar2(@RequestParam Long uid) {
         serviceV1.inativar(uid);
     }
 }

@@ -12,15 +12,15 @@ import org.springframework.web.bind.annotation.RequestBody;
 
 import javax.inject.Inject;
 
-@Ws("/atendimento/gerarOrdemServico")
+@Ws
 public class GerarOrdemServicoWs extends BaseWs {
 
     @Inject
     private GerarOrdemServicoServiceV1 serviceV1;
 
-    @Operation(summary = "Abre uma nova Ordem de Serviço.")
     @PostMapping
     @ApiVersion(1)
+    @Operation(summary = "Abre uma nova Ordem de Serviço.")
     public RetornoV1 gerar(@RequestBody ParamsV1 params) {
         return serviceV1.gerar(params);
     }

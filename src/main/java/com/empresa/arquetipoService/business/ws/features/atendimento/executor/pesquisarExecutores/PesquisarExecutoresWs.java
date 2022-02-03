@@ -14,25 +14,24 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import javax.inject.Inject;
 
-@Ws("/atendimento/pesquisarExecutores")
+@Ws
 public class PesquisarExecutoresWs extends BaseWs {
 
     @Inject
     private PesquisarExecutoresServiceV1 serviceV1;
-
     @Inject
     private PesquisarExecutoresServiceV2 serviceV2;
 
-    @Operation(summary = "Lista os Executores ativos.")
     @GetMapping
     @ApiVersion(1)
+    @Operation(summary = "Lista os Executores ativos.")
     public RetornoV1 pesquisar1() {
         return serviceV1.pesquisar();
     }
 
-    @Operation(summary = "Lista todos os Executores.")
     @GetMapping
     @ApiVersion(2)
+    @Operation(summary = "Lista todos os Executores.")
     public RetornoV2 pesquisar2(
             @RequestParam(required = false, defaultValue = "+nome")
             @Parameter(description = "Ordenação, no formato +campo|-campo")

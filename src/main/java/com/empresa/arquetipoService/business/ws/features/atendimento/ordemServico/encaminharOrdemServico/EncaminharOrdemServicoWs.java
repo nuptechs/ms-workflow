@@ -12,15 +12,15 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import javax.inject.Inject;
 
-@Ws("/atendimento/encaminharOrdemServico")
+@Ws
 public class EncaminharOrdemServicoWs extends BaseWs {
 
     @Inject
     private EncaminharOrdemServicoServiceV1 serviceV1;
 
-    @Operation(summary = "Atribui uma Ordem de Serviço para um Executor.")
     @PostMapping
     @ApiVersion(1)
+    @Operation(summary = "Atribui uma Ordem de Serviço para um Executor.")
     public void encaminhar(@RequestParam String protocolo,
                            @RequestBody ParamsV1 params) {
         serviceV1.encaminhar(protocolo, params);
