@@ -21,6 +21,9 @@ public class CancelarOrdemServicoServiceV1 extends BaseFeatureService {
         OrdemServico os = findByAttr(OrdemServico.class, "protocolo", protocolo)
                 .orElseThrow(() -> new BusinessException("Ordem de Serviço não encontrada."));
 
+        // Valida
+        validar(os);
+
         // Altera
         if (os.getDataCancelamento() == null) { // Evita duplo cancelamento
             os.setSituacaoOrdemServico(SituacaoOrdemServico.CANCELADA);
@@ -28,6 +31,22 @@ public class CancelarOrdemServicoServiceV1 extends BaseFeatureService {
             os.setObservacaoCancelamento(params.getObservacao());
             os.setMotivoCancelamento(MotivoCancelamento.DUPLICIDADE); // TODO receber como param
             os.merge();
+        }
+    }
+
+    private void validar(OrdemServico os) {
+        switch (os.getSituacaoOrdemServico()) {
+            case ABERTA:
+            case EM_ANDAMENTO:
+            case CANCELADA:
+                return;
+            case EXECUTADA:
+                throw new BusinessException("Ordem de Serviço não pode ser cancelada pois ela foi executada.");
+            case ATESTADA:
+            case GLOSADA:
+                throw new BusinessException("Ordem de Serviço não pode ser cancelada pois ela foi fechada.");
+            default:
+                throw new RuntimeException("Situação não mapeada");
         }
     }
 }

@@ -24,6 +24,9 @@ public class EncaminharOrdemServicoServiceV1 extends BaseFeatureService {
                 .filter(e -> e.getDataInativacao() == null)
                 .orElseThrow(() -> new BusinessException("Executor não encontrado."));
 
+        // Valida
+        validar(os);
+
         // A OS pode ser reencaminhada N vezes
         if (!executor.equals(os.getExecutor())) { // Evita duplo encaminhamento para mesmo executor
             os.setSituacaoOrdemServico(SituacaoOrdemServico.EM_ANDAMENTO);
@@ -31,6 +34,23 @@ public class EncaminharOrdemServicoServiceV1 extends BaseFeatureService {
             os.setObservacaoEncaminhamento(params.getObservacao());
             os.setExecutor(executor);
             os.merge();
+        }
+    }
+
+    private void validar(OrdemServico os) {
+        switch (os.getSituacaoOrdemServico()) {
+            case ABERTA:
+            case EM_ANDAMENTO:
+                return;
+            case CANCELADA:
+                throw new BusinessException("Ordem de Serviço não pode ser encaminhada pois ela foi cancelada.");
+            case EXECUTADA:
+                throw new BusinessException("Ordem de Serviço não pode ser encaminhada pois ela foi executada.");
+            case ATESTADA:
+            case GLOSADA:
+                throw new BusinessException("Ordem de Serviço não pode ser encaminhada pois ela foi fechada.");
+            default:
+                throw new RuntimeException("Situação não mapeada");
         }
     }
 }

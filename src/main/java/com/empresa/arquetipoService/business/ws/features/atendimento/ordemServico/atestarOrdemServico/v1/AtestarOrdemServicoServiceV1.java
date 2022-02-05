@@ -21,12 +21,32 @@ public class AtestarOrdemServicoServiceV1 extends BaseFeatureService {
         OrdemServico os = findByAttr(OrdemServico.class, "protocolo", protocolo)
                 .orElseThrow(() -> new BusinessException("Ordem de Serviço não encontrada."));
 
+        // Valida
+        validar(os);
+
         // Altera
         if (os.getDataAteste() == null) { // Evita duplo ateste
             os.setSituacaoOrdemServico(SituacaoOrdemServico.ABERTA);
             os.setDataAteste(OffsetDateTime.now());
             os.setValorAprovado(params.getValorAprovado());
             os.merge();
+        }
+    }
+
+    private void validar(OrdemServico os) {
+        switch (os.getSituacaoOrdemServico()) {
+            case ABERTA:
+            case EM_ANDAMENTO:
+                throw new BusinessException("Ordem de Serviço não pode ser atestada pois ainda não foi executada.");
+            case CANCELADA:
+                throw new BusinessException("Ordem de Serviço não pode ser atestada pois ela foi cancelada.");
+            case EXECUTADA:
+            case ATESTADA:
+                return;
+            case GLOSADA:
+                throw new BusinessException("Ordem de Serviço não pode ser atestada pois ela foi fechada.");
+            default:
+                throw new RuntimeException("Situação não mapeada");
         }
     }
 }

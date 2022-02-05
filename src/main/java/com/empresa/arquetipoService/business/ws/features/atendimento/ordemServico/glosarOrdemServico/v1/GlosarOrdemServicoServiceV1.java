@@ -20,12 +20,33 @@ public class GlosarOrdemServicoServiceV1 extends BaseFeatureService {
         OrdemServico os = findByAttr(OrdemServico.class, "protocolo", protocolo)
                 .orElseThrow(() -> new BusinessException("Ordem de Serviço não encontrada."));
 
+        // Valida
+        validar(os);
+
         // Altera
         if (os.getDataGlosa() == null) { // Evita dupla glosa
             os.setSituacaoOrdemServico(SituacaoOrdemServico.GLOSADA);
             os.setDataGlosa(OffsetDateTime.now());
             os.setObservacaoGlosa(params.getObservacao());
             os.merge();
+        }
+    }
+
+    private void validar(OrdemServico os) {
+        switch (os.getSituacaoOrdemServico()) {
+            case ABERTA:
+            case EM_ANDAMENTO:
+                throw new BusinessException("Ordem de Serviço não pode ser glosada pois ainda não foi executada.");
+            case CANCELADA:
+                throw new BusinessException("Ordem de Serviço não pode ser glosada pois ela foi cancelada.");
+            case EXECUTADA:
+                return;
+            case ATESTADA:
+                throw new BusinessException("Ordem de Serviço não pode ser atestada pois ela foi fechada.");
+            case GLOSADA:
+                return;
+            default:
+                throw new RuntimeException("Situação não mapeada");
         }
     }
 }
