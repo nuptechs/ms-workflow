@@ -7,5 +7,5 @@ import lombok.Setter;
 @Setter
 public class ParamsV1 {
     private String descricao;
-    private Boolean prioridade;
+    private Boolean prioridade = false;
 }
