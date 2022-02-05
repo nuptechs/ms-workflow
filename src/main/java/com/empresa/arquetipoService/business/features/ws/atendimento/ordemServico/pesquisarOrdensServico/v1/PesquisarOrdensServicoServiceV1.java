@@ -6,7 +6,6 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -15,15 +14,12 @@ public class PesquisarOrdensServicoServiceV1 extends BaseFeatureService {
 
     @Transactional
     public RetornoV1 pesquisar() {
-
-        // Consulta
-        List<RetornoOrdemServicoV1> lista =
+        return new RetornoV1(
                 findAll(OrdemServico.class)
                         .stream()
                         .map(toDto())
-                        .collect(Collectors.toList());
-
-        return new RetornoV1(lista);
+                        .collect(Collectors.toList())
+        );
     }
 
     private Function<OrdemServico, RetornoOrdemServicoV1> toDto() {
@@ -31,9 +27,6 @@ public class PesquisarOrdensServicoServiceV1 extends BaseFeatureService {
             RetornoOrdemServicoV1 dto = new RetornoOrdemServicoV1();
             BeanUtils.copyProperties(o,dto);
             dto.setSituacaoOrdemServicoDescricao(o.getSituacaoOrdemServico().getDescricao());
-
-            if (o.getMotivoCancelamento() != null)
-                dto.setMotivoCancelamentoDescricao(o.getMotivoCancelamento().getDescricao());
 
             if (o.getExecutor() != null)
                 dto.setExecutorNome(o.getExecutor().getNome());
