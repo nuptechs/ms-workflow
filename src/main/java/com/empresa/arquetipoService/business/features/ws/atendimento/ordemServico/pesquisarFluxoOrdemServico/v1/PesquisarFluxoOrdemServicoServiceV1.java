@@ -23,21 +23,21 @@ public class PesquisarFluxoOrdemServicoServiceV1 extends BaseFeatureService {
 
         // Converte o fluxo para dto
         RetornoV1 dto = new RetornoV1();
-        dto.setSituacoesOrigem(new ArrayList<>());
+        dto.setOrigens(new ArrayList<>());
 
         for (SituacaoOrdemServico situacaoOrigem : map.keySet()) {
             RetornoSituacaoOrigemV1 origemDTO = new RetornoSituacaoOrigemV1();
-            origemDTO.setSituacaoId(situacaoOrigem.getId());
-            origemDTO.setSituacaoDescricao(situacaoOrigem.getDescricao());
-            origemDTO.setSituacoesDestino(new ArrayList<>());
-            dto.getSituacoesOrigem().add(origemDTO);
+            origemDTO.setId(situacaoOrigem.getId());
+            origemDTO.setDescricao(situacaoOrigem.getDescricao());
+            origemDTO.setDestinos(new ArrayList<>());
+            dto.getOrigens().add(origemDTO);
 
             List<SituacaoOrdemServico> situacoesDestino = map.get(situacaoOrigem);
             for (SituacaoOrdemServico situacaoDestino : situacoesDestino) {
                 RetornoSituacaoDestinoV1 destinoDTO = new RetornoSituacaoDestinoV1();
-                destinoDTO.setSituacaoId(situacaoDestino.getId());
-                destinoDTO.setSituacaoDescricao(situacaoDestino.getDescricao());
-                origemDTO.getSituacoesDestino().add(destinoDTO);
+                destinoDTO.setId(situacaoDestino.getId());
+                destinoDTO.setDescricao(situacaoDestino.getDescricao());
+                origemDTO.getDestinos().add(destinoDTO);
             }
         }
 

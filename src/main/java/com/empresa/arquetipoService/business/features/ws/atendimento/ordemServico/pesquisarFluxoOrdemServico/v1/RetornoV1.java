@@ -8,5 +8,5 @@ import java.util.List;
 @Getter
 @Setter
 public class RetornoV1 {
-    private List<RetornoSituacaoOrigemV1> situacoesOrigem;
+    private List<RetornoSituacaoOrigemV1> origens;
 }

@@ -12,6 +12,6 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 public class RetornoSituacaoDestinoV1 {
-    private Integer situacaoId;
-    private String situacaoDescricao;
+    private Integer id;
+    private String descricao;
 }
