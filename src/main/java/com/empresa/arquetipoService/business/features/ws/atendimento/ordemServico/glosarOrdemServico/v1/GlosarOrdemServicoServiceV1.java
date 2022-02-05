@@ -18,10 +18,10 @@ public class GlosarOrdemServicoServiceV1 extends BaseFeatureService {
     private FluxoOrdemServicoComponent fluxo;
 
     @Transactional
-    public void glosar(String protocolo, ParamsV1 params) {
+    public void glosar(ParamsV1 params) {
 
         // Consulta
-        OrdemServico os = findByAttr(OrdemServico.class, "protocolo", protocolo)
+        OrdemServico os = findByAttr(OrdemServico.class, "protocolo", params.getProtocolo())
                 .orElseThrow(() -> new BusinessException("Ordem de Serviço não encontrada."));
 
         // Ja glosada (evita sobrescrita dos dados)

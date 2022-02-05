@@ -1,5 +1,6 @@
 package com.empresa.arquetipoService.persistence.converter;
 
+import com.cloudsupport.persistence.UnexpectedEnumValueException;
 import com.empresa.arquetipoService.persistence.entity.SituacaoOrdemServico;
 
 import javax.persistence.AttributeConverter;
@@ -15,6 +16,7 @@ public class SituacaoOrdemServicoConverter implements AttributeConverter<Situaca
 
     @Override
     public SituacaoOrdemServico convertToEntityAttribute(Integer id) {
-        return SituacaoOrdemServico.getEnum(id);
+        return SituacaoOrdemServico.getEnum(id)
+                .orElseThrow(() -> new UnexpectedEnumValueException(id));
     }
 }

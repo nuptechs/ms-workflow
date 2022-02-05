@@ -19,10 +19,15 @@ public class CancelarOrdemServicoServiceV1 extends BaseFeatureService {
     private FluxoOrdemServicoComponent fluxo;
 
     @Transactional
-    public void cancelar(String protocolo, ParamsV1 params) {
+    public void cancelar(ParamsV1 params) {
+
+        // Valida o enum
+        MotivoCancelamento mc = MotivoCancelamento
+                .getEnum(params.getMotivoCancelamentoId())
+                .orElseThrow(() -> new BusinessException("Informe um Motivo de Cancelamento válido."));
 
         // Consulta
-        OrdemServico os = findByAttr(OrdemServico.class, "protocolo", protocolo)
+        OrdemServico os = findByAttr(OrdemServico.class, "protocolo", params.getProtocolo())
                 .orElseThrow(() -> new BusinessException("Ordem de Serviço não encontrada."));
 
         // Ja cancelada (evita sobrescrita dos dados)
@@ -38,7 +43,7 @@ public class CancelarOrdemServicoServiceV1 extends BaseFeatureService {
         os.setSituacaoOrdemServico(SituacaoOrdemServico.CANCELADA);
         os.setDataCancelamento(OffsetDateTime.now());
         os.setObservacaoCancelamento(params.getObservacao());
-        os.setMotivoCancelamento(MotivoCancelamento.DUPLICIDADE); // TODO receber como param
+        os.setMotivoCancelamento(mc);
         os.merge();
     }
 }

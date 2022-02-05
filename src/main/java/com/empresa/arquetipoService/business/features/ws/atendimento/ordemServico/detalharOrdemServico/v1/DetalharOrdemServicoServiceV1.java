@@ -27,11 +27,6 @@ public class DetalharOrdemServicoServiceV1 extends BaseFeatureService {
             dto.setSituacaoOrdemServicoId(o.getSituacaoOrdemServico().getId());
             dto.setSituacaoOrdemServicoDescricao(o.getSituacaoOrdemServico().getDescricao());
 
-            if (o.getMotivoCancelamento() != null) {
-                dto.setMotivoCancelamentoId(o.getMotivoCancelamento().getId());
-                dto.setMotivoCancelamentoDescricao(o.getMotivoCancelamento().getDescricao());
-            }
-
             if (o.getExecutor() != null) {
                 dto.setExecutorUid(o.getExecutor().getUid());
                 dto.setExecutorNome(o.getExecutor().getNome());

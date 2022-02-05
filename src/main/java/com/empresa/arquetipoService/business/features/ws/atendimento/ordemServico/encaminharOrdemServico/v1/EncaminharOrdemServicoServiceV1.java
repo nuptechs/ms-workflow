@@ -19,10 +19,10 @@ public class EncaminharOrdemServicoServiceV1 extends BaseFeatureService {
     private FluxoOrdemServicoComponent fluxo;
 
     @Transactional
-    public void encaminhar(String protocolo, ParamsV1 params) {
+    public void encaminhar(ParamsV1 params) {
 
         // Consulta
-        OrdemServico os = findByAttr(OrdemServico.class, "protocolo", protocolo)
+        OrdemServico os = findByAttr(OrdemServico.class, "protocolo", params.getProtocolo())
                 .orElseThrow(() -> new BusinessException("Ordem de Serviço não encontrada."));
 
         Executor executor = findByUid(Executor.class, params.getExecutorUid())

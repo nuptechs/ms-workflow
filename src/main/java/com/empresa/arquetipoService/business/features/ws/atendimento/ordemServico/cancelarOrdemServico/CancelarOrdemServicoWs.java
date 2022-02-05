@@ -8,7 +8,6 @@ import com.empresa.arquetipoService.business.features.ws.atendimento.ordemServic
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestParam;
 
 import javax.inject.Inject;
 
@@ -21,8 +20,7 @@ public class CancelarOrdemServicoWs extends BaseWs {
     @PostMapping
     @ApiVersion(1)
     @Operation(summary = "Cancela uma Ordem de Serviço.")
-    public void cancelar(@RequestParam String protocolo,
-                         @RequestBody ParamsV1 params) {
-        serviceV1.cancelar(protocolo, params);
+    public void cancelar(@RequestBody ParamsV1 params) {
+        serviceV1.cancelar(params);
     }
 }

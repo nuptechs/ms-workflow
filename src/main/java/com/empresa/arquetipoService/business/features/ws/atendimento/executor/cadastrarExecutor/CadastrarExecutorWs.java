@@ -1,6 +1,9 @@
 package com.empresa.arquetipoService.business.features.ws.atendimento.executor.cadastrarExecutor;
 
-import com.cloudsupport.business.ws.*;
+import com.cloudsupport.business.ws.ApiVersion;
+import com.cloudsupport.business.ws.BaseWs;
+import com.cloudsupport.business.ws.Uid;
+import com.cloudsupport.business.ws.Ws;
 import com.empresa.arquetipoService.business.features.ws.atendimento.executor.cadastrarExecutor.v1.CadastrarExecutorServiceV1;
 import com.empresa.arquetipoService.business.features.ws.atendimento.executor.cadastrarExecutor.v1.ParamsV1;
 import io.swagger.v3.oas.annotations.Operation;

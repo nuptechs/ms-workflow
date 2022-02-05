@@ -18,10 +18,10 @@ public class ExecutarOrdemServicoServiceV1 extends BaseFeatureService {
     private FluxoOrdemServicoComponent fluxo;
 
     @Transactional
-    public void executar(String protocolo, ParamsV1 params) {
+    public void executar(ParamsV1 params) {
 
         // Consulta
-        OrdemServico os = findByAttr(OrdemServico.class, "protocolo", protocolo)
+        OrdemServico os = findByAttr(OrdemServico.class, "protocolo", params.getProtocolo())
                 .orElseThrow(() -> new BusinessException("Ordem de Serviço não encontrada."));
 
         // Ja executada (evita sobrescrita dos dados)

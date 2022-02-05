@@ -3,6 +3,7 @@ package com.empresa.arquetipoService.persistence.entity;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
+import java.util.Optional;
 import java.util.stream.Stream;
 
 @Getter
@@ -14,13 +15,12 @@ public enum MotivoCancelamento {
     private Integer    id;
     private String     descricao;
 
-    public static MotivoCancelamento getEnum(Integer id) {
+    public static Optional<MotivoCancelamento> getEnum(Integer id) {
         if (id == null)
             return null;
 
         return Stream.of(values())
                 .filter(i -> i.getId().equals(id))
-                .findFirst()
-                .orElseThrow(IllegalAccessError::new);
+                .findFirst();
     }
 }

@@ -6,5 +6,6 @@ import lombok.Setter;
 @Getter
 @Setter
 public class ParamsV1 {
+    private String protocolo;
     private String observacao;
 }

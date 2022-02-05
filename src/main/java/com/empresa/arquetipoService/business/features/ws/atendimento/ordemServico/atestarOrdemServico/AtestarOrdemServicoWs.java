@@ -8,7 +8,6 @@ import com.empresa.arquetipoService.business.features.ws.atendimento.ordemServic
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestParam;
 
 import javax.inject.Inject;
 
@@ -21,8 +20,7 @@ public class AtestarOrdemServicoWs extends BaseWs {
     @PostMapping
     @ApiVersion(1)
     @Operation(summary = "Fecha uma Ordem de Serviço como atestada pelo fiscal.")
-    public void atestar(@RequestParam String protocolo,
-                        @RequestBody ParamsV1 params) {
-        serviceV1.atestar(protocolo, params);
+    public void atestar(@RequestBody ParamsV1 params) {
+        serviceV1.atestar(params);
     }
 }

@@ -22,7 +22,7 @@ public class GerarOrdemServicoServiceV1 extends BaseFeatureService {
             throw new BusinessException("Informe a descrição do pedido.");
 
         // Gera o protocolo
-        String protocolo = "OS" + Long.toHexString(UidGenerator.get().next());
+        String protocolo = "OS" + Long.toHexString(UidGenerator.get().next()).toUpperCase();
 
         // Cadastra
         OrdemServico os = new OrdemServico();

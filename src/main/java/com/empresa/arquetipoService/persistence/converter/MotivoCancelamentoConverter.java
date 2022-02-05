@@ -1,7 +1,7 @@
 package com.empresa.arquetipoService.persistence.converter;
 
+import com.cloudsupport.persistence.UnexpectedEnumValueException;
 import com.empresa.arquetipoService.persistence.entity.MotivoCancelamento;
-import com.empresa.arquetipoService.persistence.entity.SituacaoOrdemServico;
 
 import javax.persistence.AttributeConverter;
 import javax.persistence.Converter;
@@ -16,6 +16,7 @@ public class MotivoCancelamentoConverter implements AttributeConverter<MotivoCan
 
     @Override
     public MotivoCancelamento convertToEntityAttribute(Integer id) {
-        return MotivoCancelamento.getEnum(id);
+        return MotivoCancelamento.getEnum(id)
+                .orElseThrow(() -> new UnexpectedEnumValueException(id));
     }
 }

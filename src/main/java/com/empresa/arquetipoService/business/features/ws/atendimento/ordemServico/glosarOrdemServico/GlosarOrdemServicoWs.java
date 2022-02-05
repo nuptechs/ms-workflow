@@ -8,7 +8,6 @@ import com.empresa.arquetipoService.business.features.ws.atendimento.ordemServic
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestParam;
 
 import javax.inject.Inject;
 
@@ -21,8 +20,7 @@ public class GlosarOrdemServicoWs extends BaseWs {
     @PostMapping
     @ApiVersion(1)
     @Operation(summary = "Fecha uma Ordem de Serviço como glosada pelo fiscal.")
-    public void glosar(@RequestParam String protocolo,
-                       @RequestBody ParamsV1 params) {
-        serviceV1.glosar(protocolo, params);
+    public void glosar(@RequestBody ParamsV1 params) {
+        serviceV1.glosar(params);
     }
 }

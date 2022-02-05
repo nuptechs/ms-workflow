@@ -18,10 +18,10 @@ public class AtestarOrdemServicoServiceV1 extends BaseFeatureService {
     private FluxoOrdemServicoComponent fluxo;
 
     @Transactional
-    public void atestar(String protocolo, ParamsV1 params) {
+    public void atestar(ParamsV1 params) {
 
         // Consulta
-        OrdemServico os = findByAttr(OrdemServico.class, "protocolo", protocolo)
+        OrdemServico os = findByAttr(OrdemServico.class, "protocolo", params.getProtocolo())
                 .orElseThrow(() -> new BusinessException("Ordem de Serviço não encontrada."));
 
         // Ja atestada (evita sobrescrita dos dados)
