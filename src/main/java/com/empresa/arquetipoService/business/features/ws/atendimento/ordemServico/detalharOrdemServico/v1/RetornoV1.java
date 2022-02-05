@@ -1,11 +1,10 @@
-package com.empresa.arquetipoService.business.features.ws.atendimento.ordemServico.pesquisarDetalhesOrdemServico.v1;
+package com.empresa.arquetipoService.business.features.ws.atendimento.ordemServico.detalharOrdemServico.v1;
 
 import lombok.Getter;
 import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
-import java.util.List;
 
 @Getter
 @Setter
