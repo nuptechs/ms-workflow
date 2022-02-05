@@ -21,7 +21,7 @@ public class EncaminharOrdemServicoServiceV1 extends BaseFeatureService {
                 .orElseThrow(() -> new BusinessException("Ordem de Serviço não encontrada."));
 
         Executor executor = findByUid(Executor.class, params.getExecutorUid())
-                .filter(e -> e.getDataInativacao() == null)
+                .filter(e -> e.getDataInativacao() == null) // Somente ativos
                 .orElseThrow(() -> new BusinessException("Executor não encontrado."));
 
         // Valida
