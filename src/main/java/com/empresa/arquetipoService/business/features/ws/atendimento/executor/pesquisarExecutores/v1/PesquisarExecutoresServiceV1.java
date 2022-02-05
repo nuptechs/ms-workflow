@@ -13,18 +13,14 @@ public class PesquisarExecutoresServiceV1 extends BaseFeatureService {
 
     @Transactional
     public RetornoV1 pesquisar() {
-
-        // Consulta
-        List<RetornoExecutorV1> lista =
+        return new RetornoV1(
                 findAll(Executor.class)
-                .stream()
-                .filter(executor -> executor.getDataInativacao() == null)
-                .map(e -> new RetornoExecutorV1(
-                        e.getUid(),
-                        e.getNome(),
-                        e.getDataInativacao()))
-                .collect(Collectors.toList());
-
-        return new RetornoV1(lista);
+                        .stream()
+                        .filter(executor -> executor.getDataInativacao() == null)
+                        .map(e -> new RetornoExecutorV1(
+                                e.getUid(),
+                                e.getNome(),
+                                e.getDataInativacao()))
+                        .collect(Collectors.toList()));
     }
 }

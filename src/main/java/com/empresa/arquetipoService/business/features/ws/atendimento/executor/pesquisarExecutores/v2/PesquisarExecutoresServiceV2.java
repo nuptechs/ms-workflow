@@ -21,12 +21,12 @@ public class PesquisarExecutoresServiceV2 extends BaseFeatureService {
         // Consulta
         List<RetornoExecutorV2> lista =
                 findAll(Executor.class, orderBy, orderAsc)
-                .stream()
-                .map(e -> new RetornoExecutorV2(
-                        e.getUid(),
-                        e.getNome(),
-                        e.getDataInativacao()))
-                .collect(Collectors.toList());
+                        .stream()
+                        .map(e -> new RetornoExecutorV2(
+                                e.getUid(),
+                                e.getNome(),
+                                e.getDataInativacao()))
+                        .collect(Collectors.toList());
 
         return new RetornoV2(lista);
     }
