@@ -15,7 +15,6 @@ public class PesquisarExecutoresServiceV1 extends BaseFeatureService {
         return new RetornoV1(
                 findAll(Executor.class)
                         .stream()
-                        .filter(executor -> executor.getDataInativacao() == null)
                         .map(e -> new RetornoExecutorV1(
                                 e.getUid(),
                                 e.getNome(),

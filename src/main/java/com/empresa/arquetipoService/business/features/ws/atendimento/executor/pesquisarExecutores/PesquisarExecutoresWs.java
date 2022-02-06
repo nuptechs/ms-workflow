@@ -18,7 +18,7 @@ public class PesquisarExecutoresWs extends BaseWs {
 
     @GetMapping
     @ApiVersion(1)
-    @Operation(summary = "Lista os Executores ativos.")
+    @Operation(summary = "Lista os Executores.")
     public RetornoV1 pesquisar1() {
         return serviceV1.pesquisar();
     }
