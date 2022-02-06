@@ -2,6 +2,7 @@ package com.empresa.arquetipoService.business.features.ws.atendimento.ordemServi
 
 import com.cloudsupport.business.BaseFeatureService;
 import com.cloudsupport.business.BusinessException;
+import com.cloudsupport.persistence.PageableQuery;
 import com.empresa.arquetipoService.persistence.entity.OrdemServico;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
