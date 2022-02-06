@@ -12,12 +12,12 @@ import org.springframework.transaction.annotation.Transactional;
 public class CadastrarExecutorServiceV1 extends BaseService {
 
     @Transactional
-    public Uid cadastrar(ParamsV1 input) {
+    public Uid cadastrar(ParamsV1 params) {
 
         // Valida
         Long count = (Long) em()
                 .createQuery("SELECT count(1) FROM Executor WHERE nome = :nome")
-                .setParameter("nome", input.getNome())
+                .setParameter("nome", params.getNome())
                 .getSingleResult();
         if (count > 0)
             throw new BusinessException("Executor já cadastrado.");
@@ -25,7 +25,7 @@ public class CadastrarExecutorServiceV1 extends BaseService {
         // Cadastra
         Executor executor = new Executor();
         executor.setUid(UidGenerator.get().next());
-        executor.setNome(input.getNome());
+        executor.setNome(params.getNome());
         executor.persist();
         return new Uid(executor.getUid());
     }
