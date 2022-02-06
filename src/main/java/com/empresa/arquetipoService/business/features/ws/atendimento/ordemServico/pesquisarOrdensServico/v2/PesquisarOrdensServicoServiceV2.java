@@ -1,6 +1,6 @@
 package com.empresa.arquetipoService.business.features.ws.atendimento.ordemServico.pesquisarOrdensServico.v2;
 
-import com.cloudsupport.business.BaseFeatureService;
+import com.cloudsupport.business.BaseService;
 import com.cloudsupport.business.BusinessException;
 import com.cloudsupport.business.ws.Order;
 import com.empresa.arquetipoService.persistence.entity.OrdemServico;
@@ -20,7 +20,7 @@ import java.util.stream.Collectors;
  * Vanilla pageable querying
  */
 @Service
-public class PesquisarOrdensServicoServiceV2 extends BaseFeatureService {
+public class PesquisarOrdensServicoServiceV2 extends BaseService {
 
     @Transactional
     public RetornoV2 pesquisar(Long executorUid, Integer de, Integer ate, String ordem) {

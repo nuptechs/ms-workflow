@@ -1,13 +1,13 @@
 package com.empresa.arquetipoService.business.features.ws.atendimento.executor.reativarExecutor.v1;
 
-import com.cloudsupport.business.BaseFeatureService;
+import com.cloudsupport.business.BaseService;
 import com.cloudsupport.business.BusinessException;
 import com.empresa.arquetipoService.persistence.entity.Executor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
-public class ReativarExecutorServiceV1 extends BaseFeatureService {
+public class ReativarExecutorServiceV1 extends BaseService {
 
     @Transactional
     public void reativar(Long uid) {

@@ -1,6 +1,6 @@
 package com.empresa.arquetipoService.business.features.ws.atendimento.ordemServico.cancelarOrdemServico.v1;
 
-import com.cloudsupport.business.BaseFeatureService;
+import com.cloudsupport.business.BaseService;
 import com.cloudsupport.business.BusinessException;
 import com.empresa.arquetipoService.business.common.atendimento.FluxoOrdemServicoComponent;
 import com.empresa.arquetipoService.persistence.entity.MotivoCancelamento;
@@ -13,7 +13,7 @@ import javax.inject.Inject;
 import java.time.OffsetDateTime;
 
 @Service
-public class CancelarOrdemServicoServiceV1 extends BaseFeatureService {
+public class CancelarOrdemServicoServiceV1 extends BaseService {
 
     @Inject
     private FluxoOrdemServicoComponent fluxo;

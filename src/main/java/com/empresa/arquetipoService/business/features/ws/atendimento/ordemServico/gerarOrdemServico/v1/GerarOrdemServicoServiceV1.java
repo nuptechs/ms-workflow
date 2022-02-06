@@ -1,6 +1,6 @@
 package com.empresa.arquetipoService.business.features.ws.atendimento.ordemServico.gerarOrdemServico.v1;
 
-import com.cloudsupport.business.BaseFeatureService;
+import com.cloudsupport.business.BaseService;
 import com.cloudsupport.business.BusinessException;
 import com.cloudsupport.business.UidGenerator;
 import com.empresa.arquetipoService.persistence.entity.OrdemServico;
@@ -12,7 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.OffsetDateTime;
 
 @Service
-public class GerarOrdemServicoServiceV1 extends BaseFeatureService {
+public class GerarOrdemServicoServiceV1 extends BaseService {
 
     @Transactional
     public RetornoV1 gerar(ParamsV1 params) {

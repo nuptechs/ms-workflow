@@ -1,6 +1,6 @@
 package com.empresa.arquetipoService.business.features.ws.atendimento.ordemServico.pesquisarFluxoOrdemServico.v1;
 
-import com.cloudsupport.business.BaseFeatureService;
+import com.cloudsupport.business.BaseService;
 import com.empresa.arquetipoService.business.common.atendimento.FluxoOrdemServicoComponent;
 import com.empresa.arquetipoService.persistence.entity.SituacaoOrdemServico;
 import org.springframework.stereotype.Service;
@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Map;
 
 @Service
-public class PesquisarFluxoOrdemServicoServiceV1 extends BaseFeatureService {
+public class PesquisarFluxoOrdemServicoServiceV1 extends BaseService {
 
     @Inject
     private FluxoOrdemServicoComponent fluxo;

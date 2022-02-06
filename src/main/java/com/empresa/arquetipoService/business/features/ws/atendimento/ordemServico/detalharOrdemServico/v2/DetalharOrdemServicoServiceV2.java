@@ -1,6 +1,6 @@
 package com.empresa.arquetipoService.business.features.ws.atendimento.ordemServico.detalharOrdemServico.v2;
 
-import com.cloudsupport.business.BaseFeatureService;
+import com.cloudsupport.business.BaseService;
 import com.cloudsupport.business.BusinessException;
 import com.empresa.arquetipoService.persistence.entity.OrdemServico;
 import org.springframework.beans.BeanUtils;
@@ -10,7 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.function.Function;
 
 @Service
-public class DetalharOrdemServicoServiceV2 extends BaseFeatureService {
+public class DetalharOrdemServicoServiceV2 extends BaseService {
 
     @Transactional
     public RetornoV2 pesquisar(String protocolo) {

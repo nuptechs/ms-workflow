@@ -1,6 +1,6 @@
 package com.empresa.arquetipoService.business.features.ws.atendimento.ordemServico.pesquisarOrdensServico.v1;
 
-import com.cloudsupport.business.BaseFeatureService;
+import com.cloudsupport.business.BaseService;
 import com.empresa.arquetipoService.persistence.entity.OrdemServico;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
@@ -10,7 +10,7 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 @Service
-public class PesquisarOrdensServicoServiceV1 extends BaseFeatureService {
+public class PesquisarOrdensServicoServiceV1 extends BaseService {
 
     @Transactional
     public RetornoV1 pesquisar() {

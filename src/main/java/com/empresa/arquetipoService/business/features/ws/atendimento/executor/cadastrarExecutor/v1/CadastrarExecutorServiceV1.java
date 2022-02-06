@@ -1,6 +1,6 @@
 package com.empresa.arquetipoService.business.features.ws.atendimento.executor.cadastrarExecutor.v1;
 
-import com.cloudsupport.business.BaseFeatureService;
+import com.cloudsupport.business.BaseService;
 import com.cloudsupport.business.BusinessException;
 import com.cloudsupport.business.UidGenerator;
 import com.cloudsupport.business.ws.Uid;
@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
-public class CadastrarExecutorServiceV1 extends BaseFeatureService {
+public class CadastrarExecutorServiceV1 extends BaseService {
 
     @Transactional
     public Uid cadastrar(ParamsV1 input) {

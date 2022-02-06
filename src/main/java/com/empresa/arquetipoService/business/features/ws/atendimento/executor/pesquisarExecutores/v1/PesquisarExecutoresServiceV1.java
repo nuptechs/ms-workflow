@@ -1,6 +1,6 @@
 package com.empresa.arquetipoService.business.features.ws.atendimento.executor.pesquisarExecutores.v1;
 
-import com.cloudsupport.business.BaseFeatureService;
+import com.cloudsupport.business.BaseService;
 import com.empresa.arquetipoService.persistence.entity.Executor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -8,7 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.stream.Collectors;
 
 @Service
-public class PesquisarExecutoresServiceV1 extends BaseFeatureService {
+public class PesquisarExecutoresServiceV1 extends BaseService {
 
     @Transactional
     public RetornoV1 pesquisar() {

@@ -1,6 +1,6 @@
 package com.empresa.arquetipoService.business.common.atendimento;
 
-import com.cloudsupport.business.BaseFeatureComponent;
+import com.cloudsupport.business.BaseComponent;
 import com.empresa.arquetipoService.persistence.entity.SituacaoOrdemServico;
 import org.springframework.stereotype.Component;
 
@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Map;
 
 @Component
-public class FluxoOrdemServicoComponent extends BaseFeatureComponent {
+public class FluxoOrdemServicoComponent extends BaseComponent {
 
     private static final Map<SituacaoOrdemServico, List<SituacaoOrdemServico>> fluxo;
 
