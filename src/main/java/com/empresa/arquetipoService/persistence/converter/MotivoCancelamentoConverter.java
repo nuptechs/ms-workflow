@@ -16,7 +16,7 @@ public class MotivoCancelamentoConverter implements AttributeConverter<MotivoCan
 
     @Override
     public MotivoCancelamento convertToEntityAttribute(Integer id) {
-        return MotivoCancelamento.getEnum(id)
+        return (id == null) ? null : MotivoCancelamento.getEnum(id)
                 .orElseThrow(() -> new UnexpectedEnumValueException(id));
     }
 }

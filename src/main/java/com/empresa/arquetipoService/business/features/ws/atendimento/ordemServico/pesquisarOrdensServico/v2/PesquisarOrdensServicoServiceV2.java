@@ -16,6 +16,9 @@ import java.util.List;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+/**
+ * Vanilla pageable querying
+ */
 @Service
 public class PesquisarOrdensServicoServiceV2 extends BaseFeatureService {
 
@@ -37,7 +40,6 @@ public class PesquisarOrdensServicoServiceV2 extends BaseFeatureService {
 
         return new RetornoV2(total, de, ate, lista);
     }
-
 
     private long pesquisarTotal(Long executorUid) {
         CriteriaBuilder cb = cb();
@@ -65,7 +67,7 @@ public class PesquisarOrdensServicoServiceV2 extends BaseFeatureService {
                 cb.desc(from.get(order.getOrderBy())));
 
         return em().createQuery(criteria)
-                .setMaxResults(ate - de)                              // LIMIT clause
+                .setMaxResults(ate - de + 1)                          // LIMIT clause
                 .setFirstResult(de)
                 .getResultList();
     }

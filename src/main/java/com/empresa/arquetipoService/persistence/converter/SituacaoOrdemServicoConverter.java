@@ -16,7 +16,7 @@ public class SituacaoOrdemServicoConverter implements AttributeConverter<Situaca
 
     @Override
     public SituacaoOrdemServico convertToEntityAttribute(Integer id) {
-        return SituacaoOrdemServico.getEnum(id)
+        return (id == null) ? null : SituacaoOrdemServico.getEnum(id)
                 .orElseThrow(() -> new UnexpectedEnumValueException(id));
     }
 }
