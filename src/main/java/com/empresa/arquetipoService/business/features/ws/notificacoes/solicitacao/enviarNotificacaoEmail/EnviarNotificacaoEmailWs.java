@@ -2,6 +2,7 @@ package com.empresa.arquetipoService.business.features.ws.notificacoes.solicitac
 
 import com.cloudsupport.business.ws.ApiVersion;
 import com.cloudsupport.business.ws.BaseWs;
+import com.cloudsupport.business.ws.Uid;
 import com.cloudsupport.business.ws.Ws;
 import com.empresa.arquetipoService.business.features.ws.notificacoes.solicitacao.enviarNotificacaoEmail.v1.EnviarNotificacaoEmailServiceV1;
 import com.empresa.arquetipoService.business.features.ws.notificacoes.solicitacao.enviarNotificacaoEmail.v1.ParamsV1;
@@ -26,8 +27,8 @@ public class EnviarNotificacaoEmailWs extends BaseWs {
 
     @PostMapping
     @ApiVersion(1)
-    @Operation(summary = "Regista uma notificação de e-mail. O envio ocorre pela fila de processamento.")
-    public void enviar(@RequestBody ParamsV1 params) {
-        serviceV1.enviar(params);
+    @Operation(summary = "TODO - Regista uma notificação de e-mail. O envio ocorre pela fila de processamento.")
+    public Uid enviar(@RequestBody ParamsV1 params) {
+        return serviceV1.enviar(params);
     }
 }
