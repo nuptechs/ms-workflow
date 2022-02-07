@@ -32,6 +32,7 @@ public class ExecutarOrdemServicoServiceV1 extends BaseService {
         SituacaoOrdemServico atual = os.getSituacaoOrdemServico();
         if (!fluxo.getDestinos(atual).contains(SituacaoOrdemServico.EXECUTADA))
             throw new BusinessException("Ordem de Serviço não pode ser executada pois ela está " + atual.getDescricao());
+
         // Altera
         os.setSituacaoOrdemServico(SituacaoOrdemServico.EXECUTADA);
         os.setDataExecucao(OffsetDateTime.now());
