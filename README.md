@@ -3,6 +3,8 @@
 `./mvnw spring-boot:run` (MacOS, Linux)\
 `mvnw spring-boot:run` (Windows)
 
+Quando via IDE, selecione a classe main (`Application`) e escolha "Run (as Java)" ou "Debug".
+
 ## Estender os comandos do Git
 
 `./config` (MacOS, Linux)\
