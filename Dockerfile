@@ -1,5 +1,5 @@
 # Based on Debian buster slim
-# Docker image size: ~220MB
+# Docker image size: ~230MB
 # Container memory usage: > 400MB
 # Optimized JRE 17
 FROM eclipse-temurin:17 as jre-build
