@@ -22,17 +22,6 @@
             <artifactId>h2</artifactId>
             <scope>runtime</scope>
         </dependency>
-
-        <dependency> <!-- Required by Log4j2 k8s lookup when Kubernetes is present -->
-            <groupId>org.bouncycastle</groupId>
-            <artifactId>bcprov-ext-jdk15on</artifactId>
-            <version>1.70</version>
-        </dependency>
-        <dependency>  <!-- Required by Log4j2 k8s lookup when Kubernetes is present -->
-            <groupId>org.bouncycastle</groupId>
-            <artifactId>bcprov-jdk15on</artifactId>
-            <version>1.70</version>
-        </dependency>
     </dependencies>
     <build>
         <plugins>

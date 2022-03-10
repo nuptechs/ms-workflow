@@ -1,5 +1,7 @@
 package com.empresa.arquetipoService;
 
+import com.cloudsupport.business.job.JobRunner;
+import com.cloudsupport.spring.SpringContext;
 import com.cloudsupport.support.configuration.EnableDefaultConfig;
 import com.cloudsupport.suppport.configuration.EnableCloudsupport;
 import org.springframework.boot.SpringApplication;
@@ -14,6 +16,8 @@ public class Application {
 
 	public static void main(String[] args) {
 		SpringApplication.run(Application.class, args);
-	}
 
+		JobRunner runner = SpringContext.get(JobRunner.class);
+		runner.run("mostrarMensagem", null, 2);
+	}
 }
