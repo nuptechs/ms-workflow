@@ -1,7 +1,39 @@
 # Como executar essa aplicação
 
-`./mvnw spring-boot:run` (MacOS, Linux)\
-`mvnw spring-boot:run` (Windows)
+## Via IntelliJ
+
+1. Na aba `Project - Packages`, clique com botão direito na classe `Application` e escolha `Run` ou `Debug`.
+
+## Via Maven
+
+1. Execute na raiz do projeto:
+
+    - `./mvnw spring-boot:run` (MacOS, Linux)
+    - `mvnw spring-boot:run` (Windows)
+
+## Via Docker
+
+1. Gere a imagem, executando o comando abaixo na raiz do projeto:
+
+    - `./mvnw clean package` (ou `mvnw clean package` no Windows)
+    - `docker build -t bernardo-dias/arquetipo-service:latest .`
+
+1. Execute a imagem:
+
+    - `docker run -d -p 8080:8080 --name arquetipo-service bernardo-dias/arquetipo-service:latest`
+
+1. Outros comandos úteis:
+
+    - `docker stats arquetipo-service` (obtém estatísticas do container)
+    - `docker logs -f arquetipo-service` (exibe _stdout_ da aplicação)
+    - `docker exec -it arquetipo-service /bin/bash` (acessa o container)
+    - `docker stop arquetipo-service && docker rm arquetipo-service` (apaga o container)
+
+# Outras tarefas
+
+## Inspecionar módulos Java
+
+`jdeps -s -R --class-path 'BOOT-INF/lib/*' --multi-release 17 target/arquetipo-service-0000.jar`
 
 Quando via IDE, selecione a classe main (`Application`) e escolha "Run (as Java)" ou "Debug".
 
