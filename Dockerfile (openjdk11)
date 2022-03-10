@@ -1,9 +1,0 @@
-# Based on Debian bullseye slim
-# Docker image size: ~520MB
-# Container memory usage: > 400MB
-# JDK 11
-FROM openjdk:11.0-jdk-slim
-VOLUME /tmp
-ADD target/*.jar app.jar
-ENV JAVA_OPTS=""
-ENTRYPOINT [ "sh", "-c", "java $JAVA_OPTS -Djava.security.egd=file:/dev/./urandom -jar /app.jar" ]
