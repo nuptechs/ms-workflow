@@ -8,7 +8,6 @@ import com.empresa.arquetipoService.business.features.ws.atendimento.executor.in
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestParam;
 
 import javax.inject.Inject;
 

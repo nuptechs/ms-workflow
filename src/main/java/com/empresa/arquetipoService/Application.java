@@ -6,6 +6,7 @@ import com.cloudsupport.support.configuration.EnableDefaultConfig;
 import com.cloudsupport.suppport.configuration.EnableCloudsupport;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.ApplicationContext;
 import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 
 @SpringBootApplication
@@ -15,9 +16,10 @@ import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 public class Application {
 
 	public static void main(String[] args) {
-		SpringApplication.run(Application.class, args);
+		ApplicationContext ctx = SpringApplication.run(Application.class, args);
 
 		JobRunner runner = SpringContext.get(JobRunner.class);
-		runner.run("mostrarMensagem", null, 2);
+		runner.run("cancelarOsAntiga3", null, 5);
+
 	}
 }
