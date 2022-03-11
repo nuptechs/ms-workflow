@@ -20,7 +20,7 @@ public class DetalharOrdemServicoWs extends BaseWs {
     @GetMapping
     @ApiVersion(2)
     @Operation(summary = "Obtém as informações de uma Ordem de Serviço.")
-    public RetornoV1 pesquisar2(@RequestParam String protocolo) {
+    public RetornoV1 pesquisar(@RequestParam String protocolo) {
         return serviceV1.pesquisar(protocolo);
     }
 }
