@@ -46,9 +46,14 @@ public class expirarOrdensServico3Batch extends BaseProducerConsumerBatch<Long> 
     }
 
     private void processar(Long item) {
-        // Simula erro, com probabilidade de 20%
-        if (r.nextInt(100) < 20)
+        boolean simularErro = (r.nextInt(100) < 25); // 25%
+        boolean erroGrave = (r.nextInt(100) < 50); // 50%
+
+        if (simularErro && !erroGrave)
             throw new BusinessException("Mensagem negocial");
+
+        if (simularErro && erroGrave)
+            throw new RuntimeException("Falha inesperada");
 
         try { // Simula um tempo de processamento entre 0,5 e 3s
             Thread.sleep(500+r.nextInt(2500));
