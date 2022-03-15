@@ -1,16 +1,18 @@
-package com.empresa.arquetipoService.business.features.job.cancelarOsAntigaJob;
+package com.empresa.arquetipoService.business.features.batch.expirarOrdensServico;
 
 import com.cloudsupport.business.BusinessException;
-import com.cloudsupport.business.job.BaseProducerConsumerJob;
-import com.cloudsupport.business.job.Job;
+import com.cloudsupport.business.batch.BaseProducerConsumerBatch;
+import com.cloudsupport.business.batch.Batch;
 
 import java.util.Collection;
 import java.util.Random;
 import java.util.stream.Collectors;
 import java.util.stream.LongStream;
 
-@Job
-public class CancelarOsAntiga3Job extends BaseProducerConsumerJob<Long> {
+@Batch
+public class expirarOrdensServico3Batch extends BaseProducerConsumerBatch<Long> {
+
+    private Random r = new Random();
 
     @Override
     protected Collection<Long> produce(String parameters) {
@@ -30,12 +32,12 @@ public class CancelarOsAntiga3Job extends BaseProducerConsumerJob<Long> {
     }
 
     @Override
-    protected void onStateChange(JobState jobState) {
+    protected void onStateChange(BatchState batchState) {
         logger.info(String.format("Evento %s - Andamento %d / %d [erros: %d]",
-                jobState.getJobEvent().toString(),
-                jobState.getCountItemsConsumed(),
-                jobState.getCountItemsProduced(),
-                jobState.getCountItemsConsumedWithErrorHandled()));
+                batchState.getBatchEvent().toString(),
+                batchState.getCountItemsConsumed(),
+                batchState.getCountItemsProduced(),
+                batchState.getCountItemsConsumedWithErrorHandled()));
     }
 
     @Override
@@ -44,12 +46,12 @@ public class CancelarOsAntiga3Job extends BaseProducerConsumerJob<Long> {
     }
 
     private void processar(Long item) {
-        // Simula erro, com probabilidade de 15%
-        if ((new Random()).nextInt(100) < 15)
+        // Simula erro, com probabilidade de 20%
+        if (r.nextInt(100) < 20)
             throw new BusinessException("Mensagem negocial");
 
         try { // Simula um tempo de processamento entre 0,5 e 3s
-            Thread.sleep(500+(new Random()).nextInt(2500));
+            Thread.sleep(500+r.nextInt(2500));
         } catch (InterruptedException e) { }
     }
 }

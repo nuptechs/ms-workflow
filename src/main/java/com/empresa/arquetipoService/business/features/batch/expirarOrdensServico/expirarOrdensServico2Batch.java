@@ -1,16 +1,15 @@
-package com.empresa.arquetipoService.business.features.job.cancelarOsAntigaJob;
+package com.empresa.arquetipoService.business.features.batch.expirarOrdensServico;
 
-import com.cloudsupport.business.BusinessException;
-import com.cloudsupport.business.job.BaseProducerConsumerJob;
-import com.cloudsupport.business.job.Job;
+import com.cloudsupport.business.batch.BaseProducerConsumerBatch;
+import com.cloudsupport.business.batch.Batch;
 
 import java.util.Collection;
 import java.util.Random;
 import java.util.stream.Collectors;
 import java.util.stream.LongStream;
 
-@Job
-public class CancelarOsAntiga2Job extends BaseProducerConsumerJob<Long> {
+@Batch
+public class expirarOrdensServico2Batch extends BaseProducerConsumerBatch<Long> {
 
     @Override
     protected Collection<Long> produce(String parameters) {
@@ -30,11 +29,11 @@ public class CancelarOsAntiga2Job extends BaseProducerConsumerJob<Long> {
     }
 
     @Override
-    protected void onStateChange(JobState jobState) {
+    protected void onStateChange(BatchState batchState) {
         logger.info(String.format("Evento %s - Andamento %d / %d",
-                jobState.getJobEvent().toString(),
-                jobState.getCountItemsConsumed(),
-                jobState.getCountItemsProduced()));
+                batchState.getBatchEvent().toString(),
+                batchState.getCountItemsConsumed(),
+                batchState.getCountItemsProduced()));
     }
 
     private void processar(Long item) {

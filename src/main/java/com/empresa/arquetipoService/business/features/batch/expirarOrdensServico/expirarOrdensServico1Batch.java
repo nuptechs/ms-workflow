@@ -1,14 +1,14 @@
-package com.empresa.arquetipoService.business.features.job.cancelarOsAntigaJob;
+package com.empresa.arquetipoService.business.features.batch.expirarOrdensServico;
 
-import com.cloudsupport.business.job.BaseProducerConsumerJob;
-import com.cloudsupport.business.job.Job;
+import com.cloudsupport.business.batch.BaseProducerConsumerBatch;
+import com.cloudsupport.business.batch.Batch;
 
 import java.util.Collection;
 import java.util.stream.Collectors;
 import java.util.stream.LongStream;
 
-@Job
-public class CancelarOsAntiga1Job extends BaseProducerConsumerJob<Long> {
+@Batch
+public class expirarOrdensServico1Batch extends BaseProducerConsumerBatch<Long> {
 
     @Override
     protected Collection<Long> produce(String parameters) {
