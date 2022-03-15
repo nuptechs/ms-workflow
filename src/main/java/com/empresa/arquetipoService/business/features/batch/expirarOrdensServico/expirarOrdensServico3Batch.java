@@ -3,7 +3,10 @@ package com.empresa.arquetipoService.business.features.batch.expirarOrdensServic
 import com.cloudsupport.business.BusinessException;
 import com.cloudsupport.business.batch.BaseProducerConsumerBatch;
 import com.cloudsupport.business.batch.Batch;
+import com.cloudsupport.business.batch.BatchManager;
+import com.cloudsupport.business.batch.BatchRepository;
 
+import javax.inject.Inject;
 import java.util.Collection;
 import java.util.Random;
 import java.util.stream.Collectors;
@@ -11,6 +14,9 @@ import java.util.stream.LongStream;
 
 @Batch
 public class expirarOrdensServico3Batch extends BaseProducerConsumerBatch<Long> {
+
+    @Inject
+    private BatchManager batchManager;
 
     private Random r = new Random();
 
@@ -22,7 +28,7 @@ public class expirarOrdensServico3Batch extends BaseProducerConsumerBatch<Long> 
 
     @Override
     protected void consume(Long item) {
-        logger.info("Processando item " + item);
+        logger.info("Consumo do item " + item);
         processar(item);
     }
 
@@ -42,12 +48,16 @@ public class expirarOrdensServico3Batch extends BaseProducerConsumerBatch<Long> 
 
     @Override
     protected void onBusinessException(Long item, BusinessException ex) {
-        logger.info("Erro negocial no item " + item);
+        logger.warn("Erro negocial no item " + item);
     }
 
     private void processar(Long item) {
-        boolean simularErro = (r.nextInt(100) < 25); // 25%
-        boolean erroGrave = (r.nextInt(100) < 50); // 50%
+        boolean simularStop = (r.nextInt(100) < 10);
+        boolean simularErro = (r.nextInt(100) < 20);
+        boolean erroGrave = (r.nextInt(100) < 10);
+
+        if (simularStop)
+            batchManager.requestStop(batchManager.getRunningBatches().keySet().iterator().next());
 
         if (simularErro && !erroGrave)
             throw new BusinessException("Mensagem negocial");
@@ -56,7 +66,7 @@ public class expirarOrdensServico3Batch extends BaseProducerConsumerBatch<Long> 
             throw new RuntimeException("Falha inesperada");
 
         try { // Simula um tempo de processamento entre 0,5 e 3s
-            Thread.sleep(500+r.nextInt(2500));
+            Thread.sleep(3000+r.nextInt(5000));
         } catch (InterruptedException e) { }
     }
 }
