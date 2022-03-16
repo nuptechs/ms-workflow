@@ -8,7 +8,7 @@ import java.util.stream.Collectors;
 import java.util.stream.LongStream;
 
 @Batch
-public class expirarOrdensServico2Batch extends BaseProducerConsumerBatch<Long> {
+public class ExpirarOrdensServico2Batch extends BaseProducerConsumerBatch<Long> {
 
     @Override
     protected Collection<Long> produce(String parameters) {
@@ -19,5 +19,10 @@ public class expirarOrdensServico2Batch extends BaseProducerConsumerBatch<Long> 
     @Override
     protected void consume(Long item) {
         logger.info("Consumo do item " + item);
+    }
+
+    @Override
+    protected void terminate() {
+        logger.info("Processamento concluído");
     }
 }
