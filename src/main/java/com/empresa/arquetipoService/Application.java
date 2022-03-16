@@ -21,8 +21,9 @@ public class Application {
 
 		BatchManager batchManager = SpringContext.get(BatchManager.class);
 		BatchExecution execution = batchManager.start("ExpirarOrdensServico4", null, 5);
-		execution.awaitTermination();
-		ctx.close();
-		System.exit(0);
+
+//		execution.awaitTermination();
+//		ctx.close();
+//		System.exit(0);
 	}
 }

@@ -27,9 +27,9 @@ public class ExpirarOrdensServico4Batch extends BaseProducerConsumerBatch<Long> 
     protected void consume(Long item) {
         logger.info("Consumo do item " + item);
 
-        boolean simularStop = RandomUtils.nextInt(0, 100) < 20;
-        boolean simularBusinessException = RandomUtils.nextInt(0, 100) < 20;
-        boolean simularRuntimeException = RandomUtils.nextInt(0, 100) < 20;
+        boolean simularStop = RandomUtils.nextInt(0, 100) < 30;
+        boolean simularBusinessException = RandomUtils.nextInt(0, 100) < 0;
+        boolean simularRuntimeException = RandomUtils.nextInt(0, 100) < 0;
 
         if (simularStop) {
             batchManager.requestStop(batchManager.getRunningBatches().keySet().iterator().next());
