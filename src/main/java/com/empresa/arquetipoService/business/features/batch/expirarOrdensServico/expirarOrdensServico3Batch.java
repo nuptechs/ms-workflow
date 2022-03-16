@@ -1,12 +1,8 @@
 package com.empresa.arquetipoService.business.features.batch.expirarOrdensServico;
 
-import com.cloudsupport.business.BusinessException;
 import com.cloudsupport.business.batch.BaseProducerConsumerBatch;
 import com.cloudsupport.business.batch.Batch;
-import com.cloudsupport.business.batch.BatchManager;
-import com.cloudsupport.business.batch.BatchRepository;
 
-import javax.inject.Inject;
 import java.util.Collection;
 import java.util.Random;
 import java.util.stream.Collectors;
@@ -15,14 +11,9 @@ import java.util.stream.LongStream;
 @Batch
 public class expirarOrdensServico3Batch extends BaseProducerConsumerBatch<Long> {
 
-    @Inject
-    private BatchManager batchManager;
-
-    private Random r = new Random();
-
     @Override
     protected Collection<Long> produce(String parameters) {
-        return LongStream.rangeClosed(1, 20)
+        return LongStream.rangeClosed(1, 30)
                 .boxed().collect(Collectors.toList());
     }
 
@@ -39,34 +30,17 @@ public class expirarOrdensServico3Batch extends BaseProducerConsumerBatch<Long> 
 
     @Override
     protected void onStateChange(BatchState batchState) {
-        logger.info(String.format("Evento %s - Andamento %d / %d [erros: %d]",
+        logger.info(String.format("Evento %s - Andamento %d / %d",
                 batchState.getBatchEvent().toString(),
                 batchState.getCountItemsConsumed(),
-                batchState.getCountItemsProduced(),
-                batchState.getCountItemsConsumedWithErrorHandled()));
-    }
-
-    @Override
-    protected void onBusinessException(Long item, BusinessException ex) {
-        logger.warn("Erro negocial no item " + item);
+                batchState.getCountItemsProduced()));
     }
 
     private void processar(Long item) {
-        boolean simularStop = (r.nextInt(100) < 10);
-        boolean simularErro = (r.nextInt(100) < 20);
-        boolean erroGrave = (r.nextInt(100) < 10);
-
-        if (simularStop)
-            batchManager.requestStop(batchManager.getRunningBatches().keySet().iterator().next());
-
-        if (simularErro && !erroGrave)
-            throw new BusinessException("Mensagem negocial");
-
-        if (simularErro && erroGrave)
-            throw new RuntimeException("Falha inesperada");
-
-        try { // Simula um tempo de processamento entre 0,5 e 3s
-            Thread.sleep(3000+r.nextInt(5000));
+        long start = System.currentTimeMillis();
+        try { // Simula um tempo de processamento
+            Thread.sleep(1000); ///+(new Random()).nextInt(1));
         } catch (InterruptedException e) { }
+        logger.info("Item "+item+" (" + (int)( 1.*(System.currentTimeMillis() - start)/1000.) + "s)" );
     }
 }
