@@ -56,6 +56,6 @@ public class ExpirarOrdensServico4Batch extends BaseProducerConsumerBatch<Long> 
 
     @Override
     protected void onBusinessException(Long item, BusinessException ex) {
-        logger.warn("Tratamento do erro negocial do item " + item);
+        logger.warn("Erro negocial do item " + item);
     }
 }
