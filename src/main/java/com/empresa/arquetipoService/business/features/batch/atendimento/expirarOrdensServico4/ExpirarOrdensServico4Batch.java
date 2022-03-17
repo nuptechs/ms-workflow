@@ -18,7 +18,7 @@ public class ExpirarOrdensServico4Batch extends BaseProducerConsumerBatch<Long> 
     private BatchManager batchManager;
 
     @Override
-    protected Collection<Long> produce(String parameters) {
+    protected Collection<Long> produceAll(String parameters) {
         return LongStream.rangeClosed(1, 20)
                 .boxed().collect(Collectors.toList());
     }
@@ -55,7 +55,7 @@ public class ExpirarOrdensServico4Batch extends BaseProducerConsumerBatch<Long> 
     }
 
     @Override
-    protected void onBusinessException(Long item, BusinessException ex) {
+    protected void onConsumerBusinessException(Long item, BusinessException ex) {
         logger.warn("Erro negocial do item " + item);
     }
 }

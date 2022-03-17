@@ -20,7 +20,7 @@ public class Application {
 		ConfigurableApplicationContext ctx = SpringApplication.run(Application.class, args);
 
 		BatchManager batchManager = SpringContext.get(BatchManager.class);
-		BatchExecution execution = batchManager.start("ExpirarOrdensServico4", null, 5);
+		BatchExecution execution = batchManager.start("ExpirarOrdensServico5", null, 3);
 
 //		execution.awaitTermination();
 //		ctx.close();

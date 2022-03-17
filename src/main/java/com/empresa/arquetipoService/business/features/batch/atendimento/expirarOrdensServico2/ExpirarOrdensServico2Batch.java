@@ -11,7 +11,7 @@ import java.util.stream.LongStream;
 public class ExpirarOrdensServico2Batch extends BaseProducerConsumerBatch<Long> {
 
     @Override
-    protected Collection<Long> produce(String parameters) {
+    protected Collection<Long> produceAll(String parameters) {
         return LongStream.rangeClosed(1, 20)
                 .boxed().collect(Collectors.toList());
     }
@@ -22,7 +22,7 @@ public class ExpirarOrdensServico2Batch extends BaseProducerConsumerBatch<Long> 
     }
 
     @Override
-    protected void terminate() {
+    protected void terminate(String parameters) {
         logger.info("Processamento concluído");
     }
 }
