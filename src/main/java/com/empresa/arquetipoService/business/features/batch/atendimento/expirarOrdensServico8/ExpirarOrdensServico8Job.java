@@ -30,14 +30,14 @@ public class ExpirarOrdensServico8Job extends BaseContinuousProducerConsumerJob<
                         .collect(Collectors.toList());
         offset += chunk.size();
         logger.info("Produzido(s) mais " + chunk.size() + " item(ns)");
-        sleep(50);
+        sleep(10);
         return chunk;
     }
 
     @Override
     protected void consume(Long item) {
         logger.info("Consumido item " + item);
-        sleep(50);
+        sleep(10);
     }
 
     @Override

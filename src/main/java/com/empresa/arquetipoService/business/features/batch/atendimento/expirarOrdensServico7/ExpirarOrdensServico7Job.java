@@ -34,6 +34,7 @@ public class ExpirarOrdensServico7Job extends BaseContinuousProducerConsumerJob<
                         .collect(Collectors.toList());
         offset += chunk.size();
         logger.info("Produzido(s) mais " + chunk.size() + " item(ns)");
+        sleep(10);
         return chunk;
     }
 
