@@ -1,7 +1,7 @@
 package com.empresa.arquetipoService;
 
-import com.cloudsupport.business.batch.BatchExecution;
-import com.cloudsupport.business.batch.BatchManager;
+import com.cloudsupport.business.job.JobExecution;
+import com.cloudsupport.business.job.JobManager;
 import com.cloudsupport.spring.SpringContext;
 import com.cloudsupport.support.configuration.EnableDefaultConfig;
 import com.cloudsupport.suppport.configuration.EnableCloudsupport;
@@ -19,8 +19,8 @@ public class Application {
 	public static void main(String[] args) {
 		ConfigurableApplicationContext ctx = SpringApplication.run(Application.class, args);
 
-		BatchManager batchManager = SpringContext.get(BatchManager.class);
-		BatchExecution execution = batchManager.start("ExpirarOrdensServico5", null, 3);
+		JobManager manager = SpringContext.get(JobManager.class);
+		JobExecution execution = manager.start("ExpirarOrdensServico5", null, 3);
 
 //		execution.awaitTermination();
 //		ctx.close();

@@ -1,9 +1,9 @@
 package com.empresa.arquetipoService.business.features.batch.atendimento.expirarOrdensServico4;
 
 import com.cloudsupport.business.BusinessException;
-import com.cloudsupport.business.batch.BaseProducerConsumerBatch;
-import com.cloudsupport.business.batch.Batch;
-import com.cloudsupport.business.batch.BatchManager;
+import com.cloudsupport.business.job.BaseBatchProducerConsumerJob;
+import com.cloudsupport.business.job.Job;
+import com.cloudsupport.business.job.JobManager;
 import org.apache.commons.lang3.RandomUtils;
 
 import javax.inject.Inject;
@@ -11,11 +11,11 @@ import java.util.Collection;
 import java.util.stream.Collectors;
 import java.util.stream.LongStream;
 
-@Batch
-public class ExpirarOrdensServico4Batch extends BaseProducerConsumerBatch<Long> {
+@Job
+public class ExpirarOrdensServico4Job extends BaseBatchProducerConsumerJob<Long> {
 
     @Inject
-    private BatchManager batchManager;
+    private JobManager jobManager;
 
     @Override
     protected Collection<Long> produceAll(String parameters) {
@@ -32,7 +32,7 @@ public class ExpirarOrdensServico4Batch extends BaseProducerConsumerBatch<Long> 
         boolean simularRuntimeException = RandomUtils.nextInt(0, 100) < 0;
 
         if (simularStop) {
-            batchManager.requestStop(batchManager.getRunningBatches().keySet().iterator().next());
+            jobManager.requestStop(jobManager.getRunningJobs().keySet().iterator().next());
             logger.info("Processo recebeu pedido de stop durante o item " + item);
         }
 
@@ -46,12 +46,12 @@ public class ExpirarOrdensServico4Batch extends BaseProducerConsumerBatch<Long> 
     }
 
     @Override
-    protected void onStateChange(BatchState batchState) {
-        logger.info(String.format("Evento %s - Andamento %d / %d [erros negociais: %d]",
-                batchState.getBatchEvent().toString(),
-                batchState.getCountItemsConsumed(),
-                batchState.getCountItemsProduced(),
-                batchState.getCountItemsConsumedWithErrorHandled()));
+    protected void onStateChange(State state) {
+        logger.info(String.format("Evento %-25s Andamento: %d / %d \tErros negociais: %d]",
+                state.getEvent().toString(),
+                state.getCountItemsConsumed(),
+                state.getCountItemsProduced(),
+                state.getCountItemsConsumedWithErrorHandled()));
     }
 
     @Override

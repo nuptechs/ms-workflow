@@ -1,11 +1,11 @@
 package com.empresa.arquetipoService.business.features.batch.atendimento.expirarOrdensServico1;
 
-import com.cloudsupport.business.batch.BaseBatch;
-import com.cloudsupport.business.batch.Batch;
-import com.cloudsupport.business.batch.RepeatStatus;
+import com.cloudsupport.business.job.BaseJob;
+import com.cloudsupport.business.job.Job;
+import com.cloudsupport.business.job.RepeatStatus;
 
-@Batch
-public class ExpirarOrdensServico1Batch extends BaseBatch {
+@Job
+public class ExpirarOrdensServico1Job extends BaseJob {
 
     @Override
     protected RepeatStatus execute(String parameters, long sequence) {
