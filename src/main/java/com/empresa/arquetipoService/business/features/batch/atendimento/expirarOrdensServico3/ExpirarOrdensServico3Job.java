@@ -7,13 +7,16 @@ import java.util.Collection;
 import java.util.stream.Collectors;
 import java.util.stream.LongStream;
 
+/**
+ * Exemplo de processo produtor-consumidor do tipo batch com implementação do evento
+ * de mudança de estado, que contém totalizadores do andamento do processo.
+ */
 @Job
 public class ExpirarOrdensServico3Job extends BaseBatchProducerConsumerJob<Long> {
 
     @Override
     protected Collection<Long> produceAll(String parameters) {
-        return LongStream.rangeClosed(1, 20)
-                .boxed().collect(Collectors.toList());
+        return LongStream.rangeClosed(1, 20).boxed().collect(Collectors.toList());
     }
 
     @Override

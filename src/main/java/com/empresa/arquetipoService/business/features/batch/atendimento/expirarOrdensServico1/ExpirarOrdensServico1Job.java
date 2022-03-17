@@ -4,6 +4,12 @@ import com.cloudsupport.business.job.BaseJob;
 import com.cloudsupport.business.job.Job;
 import com.cloudsupport.business.job.RepeatStatus;
 
+/**
+ * Exemplo de processo simples, iterado.
+ * <p>
+ * A iteração pode ser multithread, então cuidado com variáveis de classe.
+ * </p>
+ */
 @Job
 public class ExpirarOrdensServico1Job extends BaseJob {
 

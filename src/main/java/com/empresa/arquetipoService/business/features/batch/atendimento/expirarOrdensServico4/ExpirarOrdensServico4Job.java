@@ -11,6 +11,10 @@ import java.util.Collection;
 import java.util.stream.Collectors;
 import java.util.stream.LongStream;
 
+/**
+ * Exemplo de processo produtor-consumidor do tipo batch com simulação de fluxos de erro,
+ * incluindo tratamento de BusinessException lançado pelo consumidor.
+ */
 @Job
 public class ExpirarOrdensServico4Job extends BaseBatchProducerConsumerJob<Long> {
 
@@ -19,30 +23,27 @@ public class ExpirarOrdensServico4Job extends BaseBatchProducerConsumerJob<Long>
 
     @Override
     protected Collection<Long> produceAll(String parameters) {
-        return LongStream.rangeClosed(1, 20)
-                .boxed().collect(Collectors.toList());
+        return LongStream.rangeClosed(1, 20).boxed().collect(Collectors.toList());
     }
 
     @Override
     protected void consume(Long item) {
         logger.info("Consumo do item " + item);
+        sleep(1000);
 
-        boolean simularStop = RandomUtils.nextInt(0, 100) < 30;
         boolean simularBusinessException = RandomUtils.nextInt(0, 100) < 0;
         boolean simularRuntimeException = RandomUtils.nextInt(0, 100) < 0;
-
-        if (simularStop) {
-            jobManager.requestStop(jobManager.getRunningJobs().keySet().iterator().next());
-            logger.info("Processo recebeu pedido de stop durante o item " + item);
-        }
 
         if (simularBusinessException)
             throw new BusinessException("Mensagem negocial no item " + item);
 
         if (simularRuntimeException)
             throw new RuntimeException("Falha inesperada no item " + item);
+    }
 
-        sleep(1000);
+    @Override
+    protected void onConsumerBusinessException(Long item, BusinessException ex) {
+        logger.warn("Erro negocial do item " + item);
     }
 
     @Override
@@ -52,10 +53,5 @@ public class ExpirarOrdensServico4Job extends BaseBatchProducerConsumerJob<Long>
                 state.getCountItemsConsumed(),
                 state.getCountItemsProduced(),
                 state.getCountItemsConsumedWithErrorHandled()));
-    }
-
-    @Override
-    protected void onConsumerBusinessException(Long item, BusinessException ex) {
-        logger.warn("Erro negocial do item " + item);
     }
 }

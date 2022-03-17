@@ -7,13 +7,20 @@ import java.util.Collection;
 import java.util.stream.Collectors;
 import java.util.stream.LongStream;
 
+/**
+ * Exemplo de processo produtor-consumidor do tipo batch:
+ * <ol>
+ *     <li>Primeiramente é produzida a lista de elementos a serem processados (consumidos).</li>
+ *     <li>Os itens são consumidos de maneira multithread.</li>
+ *     <li>Após consumo de todos os itens, é executado o método de término.</li>
+ * </ol>
+ */
 @Job
 public class ExpirarOrdensServico2Job extends BaseBatchProducerConsumerJob<Long> {
 
     @Override
     protected Collection<Long> produceAll(String parameters) {
-        return LongStream.rangeClosed(1, 20)
-                .boxed().collect(Collectors.toList());
+        return LongStream.rangeClosed(1, 20).boxed().collect(Collectors.toList());
     }
 
     @Override
