@@ -1,4 +1,4 @@
-package com.empresa.arquetipoService.business.features.batch.atendimento.expirarOrdensServico3;
+package com.empresa.arquetipoService.business.features.job.atendimento.expirarOrdensServico3;
 
 import com.cloudsupport.business.job.BaseBatchProducerConsumerJob;
 import com.cloudsupport.business.job.Job;

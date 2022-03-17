@@ -1,4 +1,4 @@
-package com.empresa.arquetipoService.business.features.batch.atendimento.expirarOrdensServico8;
+package com.empresa.arquetipoService.business.features.job.atendimento.expirarOrdensServico7;
 
 import com.cloudsupport.business.job.BaseContinuousProducerConsumerJob;
 import com.cloudsupport.business.job.Job;
@@ -9,21 +9,25 @@ import java.util.stream.Collectors;
 import java.util.stream.LongStream;
 
 /**
- * Exemplo de teste de alta concorrência de um processo produtor-consumidor do tipo
- * contínuo. O objetivo é verificar se haverá algum travamento, dead lock, erro nas
- * tolizações, memory leak ou outro bug.
+ * Exemplo de processo produtor-consumidor do tipo contínuo onde a produção pode
+ * eventualmente retornar vazio. Nesse caso o evento 'onEmptyProduction' é chamado,
+ * cuja implementação padrão na classe mãe é dormir (sleep) por 5 segundos.
  */
 @Job
-public class ExpirarOrdensServico8Job extends BaseContinuousProducerConsumerJob<Long> {
+public class ExpirarOrdensServico7Job extends BaseContinuousProducerConsumerJob<Long> {
 
     private int offset = 0;
 
-    protected ExpirarOrdensServico8Job() {
+    protected ExpirarOrdensServico7Job() {
         super(2);
     }
 
     @Override
     protected Collection<Long> produceChunk(String parameters) {
+        if (RandomUtils.nextInt(1, 10) <= 6) { // 60% de probabilidade
+            logger.info("Produção vazia - o produtor irá dormir por 10s");
+            return null; // Nulo ou lista vazia são equivalentes
+        }
         Collection<Long> chunk = LongStream
                         .rangeClosed(1, RandomUtils.nextInt(5, 10)) // Produz de 5 a 10 itens
                         .boxed().map(a -> a + offset) // Soma o offset
@@ -35,14 +39,20 @@ public class ExpirarOrdensServico8Job extends BaseContinuousProducerConsumerJob<
     }
 
     @Override
+    protected void onEmptyProduction(String parameters) {
+        sleep(10000L);
+    }
+
+    @Override
     protected void consume(Long item) {
-        logger.info("Consumido item " + item);
-        sleep(10);
+        logger.info("Consumindo item " + item);
+        sleep(RandomUtils.nextInt(4000, 8000));
     }
 
     @Override
     protected void onStateChange(State state) {
-        logger.info(String.format("Produzido: %d \tConsumido: %d \tFila: %d \tProcessando: %d",
+        logger.info(String.format("Evento %-18s Produzido: %d \tConsumido: %d \tFila: %d \tProcessando: %d",
+                state.getEvent().toString(),
                 state.getCountItemsProduced(),
                 state.getCountItemsConsumed(),
                 state.getCurrentQueueSize(),

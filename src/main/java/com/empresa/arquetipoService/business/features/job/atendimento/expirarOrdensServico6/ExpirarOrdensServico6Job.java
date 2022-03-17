@@ -1,4 +1,4 @@
-package com.empresa.arquetipoService.business.features.batch.atendimento.expirarOrdensServico7;
+package com.empresa.arquetipoService.business.features.job.atendimento.expirarOrdensServico6;
 
 import com.cloudsupport.business.job.BaseContinuousProducerConsumerJob;
 import com.cloudsupport.business.job.Job;
@@ -9,38 +9,35 @@ import java.util.stream.Collectors;
 import java.util.stream.LongStream;
 
 /**
- * Exemplo de processo produtor-consumidor do tipo contínuo onde a produção pode
- * eventualmente retornar vazio. Nesse caso o evento 'onEmptyProduction' é chamado,
- * cuja implementação padrão na classe mãe é dormir (sleep) por 5 segundos.
+ * Exemplo de processo produtor-consumidor do tipo contínuo:
+ * <ul>
+ *     <li>Uma quantidade de itens é produzida sempre que o tamanho da fila de processamento
+ *         ficar abaixo de um "threshold".</li>
+ *     <li>Os itens produzidos são adicionados na fila de processamento, que é do tipo FIFO.</li>
+ *     <li>Os itens da fila são consumidos de maneira multithread.</li>
+ *     <li>Esse processo numa termina por si só.</li>
+ * </ul>
  */
 @Job
-public class ExpirarOrdensServico7Job extends BaseContinuousProducerConsumerJob<Long> {
+public class ExpirarOrdensServico6Job extends BaseContinuousProducerConsumerJob<Long> {
 
     private int offset = 0;
 
-    protected ExpirarOrdensServico7Job() {
+    protected ExpirarOrdensServico6Job() {
         super(2);
     }
 
     @Override
     protected Collection<Long> produceChunk(String parameters) {
-        if (RandomUtils.nextInt(1, 10) <= 6) { // 60% de probabilidade
-            logger.info("Produção vazia - o produtor irá dormir por 10s");
-            return null; // Nulo ou lista vazia são equivalentes
-        }
         Collection<Long> chunk = LongStream
                         .rangeClosed(1, RandomUtils.nextInt(5, 10)) // Produz de 5 a 10 itens
                         .boxed().map(a -> a + offset) // Soma o offset
                         .collect(Collectors.toList());
         offset += chunk.size();
-        logger.info("Produzido(s) mais " + chunk.size() + " item(ns)");
-        sleep(10);
+        logger.info("Produzindo mais " + chunk.size() + " item(ns)...");
+        sleep(RandomUtils.nextInt(1000, 2000));
+        logger.info("Produção dos " + chunk.size() + " item(ns) concluída");
         return chunk;
-    }
-
-    @Override
-    protected void onEmptyProduction(String parameters) {
-        sleep(10000L);
     }
 
     @Override
