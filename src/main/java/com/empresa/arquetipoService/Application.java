@@ -20,7 +20,7 @@ public class Application {
 		ConfigurableApplicationContext ctx = SpringApplication.run(Application.class, args);
 
 		JobManager manager = SpringContext.get(JobManager.class);
-		JobExecution execution = manager.start("ExpirarOrdensServico5", null, 3); sleep();
+		JobExecution execution = manager.start("ExpirarOrdensServico5", "parametro1=valor1,parametro2=valor2", 3); sleep();
 		JobExecution execution2 = manager.start("ExpirarOrdensServico3", null, 3); sleep();
 		JobExecution execution3 = manager.start("ExpirarOrdensServico1", null, 3); sleep();
 		JobExecution execution4 = manager.start("ExpirarOrdensServico4", null, 3); sleep();
