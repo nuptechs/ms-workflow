@@ -6,10 +6,7 @@ import com.cloudsupport.persistence.BaseGenericEntity;
 import lombok.Getter;
 import lombok.Setter;
 
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.Id;
-import javax.persistence.ManyToOne;
+import javax.persistence.*;
 import java.time.OffsetDateTime;
 
 /**
@@ -38,5 +35,7 @@ public class JobExecution extends BaseGenericEntity {
 
     private ExitStatus exitStatus;
     private String exitMessage;
+
+    @Lob
     private String errorDetails; // eg: stack trace
 }

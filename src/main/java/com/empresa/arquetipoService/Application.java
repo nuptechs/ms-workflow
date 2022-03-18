@@ -20,16 +20,20 @@ public class Application {
 		ConfigurableApplicationContext ctx = SpringApplication.run(Application.class, args);
 
 		JobManager manager = SpringContext.get(JobManager.class);
-		final JobExecution execution = manager.start("ExpirarOrdensServico5", null, 3);
-		Thread t = new Thread(() -> {
-			try {
-				Thread.sleep(10000);
-			} catch (InterruptedException e) {}
-			execution.requestStop();
-		});
-		t.run();
+		JobExecution execution = manager.start("ExpirarOrdensServico5", null, 3); sleep();
+		JobExecution execution2 = manager.start("ExpirarOrdensServico3", null, 3); sleep();
+		JobExecution execution3 = manager.start("ExpirarOrdensServico1", null, 3); sleep();
+		JobExecution execution4 = manager.start("ExpirarOrdensServico4", null, 3); sleep();
+		JobExecution execution5 = manager.start("ExpirarOrdensServico4", null, 3);
+
 //		execution.awaitTermination();
 //		ctx.close();
 //		System.exit(0);
+	}
+
+	private static void sleep() {
+		try {
+			Thread.sleep(10000);
+		} catch (InterruptedException e) {}
 	}
 }
