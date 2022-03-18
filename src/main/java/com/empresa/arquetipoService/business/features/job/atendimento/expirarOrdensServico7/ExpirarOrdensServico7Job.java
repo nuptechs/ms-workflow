@@ -2,6 +2,7 @@ package com.empresa.arquetipoService.business.features.job.atendimento.expirarOr
 
 import com.cloudsupport.business.job.BaseContinuousProducerConsumerJob;
 import com.cloudsupport.business.job.Job;
+import com.cloudsupport.business.job.JobParams;
 import org.apache.commons.lang3.RandomUtils;
 
 import java.util.Collection;
@@ -23,7 +24,7 @@ public class ExpirarOrdensServico7Job extends BaseContinuousProducerConsumerJob<
     }
 
     @Override
-    protected Collection<Long> produceChunk(String parameters) {
+    protected Collection<Long> produceChunk(JobParams jobParams) {
         if (RandomUtils.nextInt(1, 10) <= 6) { // 60% de probabilidade
             logger.info("Produção vazia - o produtor irá dormir por 10s");
             return null; // Nulo ou lista vazia são equivalentes
@@ -39,7 +40,7 @@ public class ExpirarOrdensServico7Job extends BaseContinuousProducerConsumerJob<
     }
 
     @Override
-    protected void onEmptyProduction(String parameters) {
+    protected void onEmptyProduction(JobParams jobParams) {
         sleep(10000L);
     }
 

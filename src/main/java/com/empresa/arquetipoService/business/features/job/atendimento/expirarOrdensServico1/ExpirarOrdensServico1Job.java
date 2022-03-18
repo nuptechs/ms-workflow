@@ -2,6 +2,7 @@ package com.empresa.arquetipoService.business.features.job.atendimento.expirarOr
 
 import com.cloudsupport.business.job.BaseJob;
 import com.cloudsupport.business.job.Job;
+import com.cloudsupport.business.job.JobParams;
 import com.cloudsupport.business.job.RepeatStatus;
 
 /**
@@ -14,7 +15,7 @@ import com.cloudsupport.business.job.RepeatStatus;
 public class ExpirarOrdensServico1Job extends BaseJob {
 
     @Override
-    protected RepeatStatus execute(String parameters, long sequence) {
+    protected RepeatStatus execute(JobParams jobParams, long sequence) {
         logger.info("Iteração " + sequence);
         sleep(500);
 

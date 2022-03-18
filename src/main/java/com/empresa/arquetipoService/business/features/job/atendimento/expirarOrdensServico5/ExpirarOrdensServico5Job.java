@@ -3,6 +3,7 @@ package com.empresa.arquetipoService.business.features.job.atendimento.expirarOr
 import com.cloudsupport.business.job.BaseBatchProducerConsumerJob;
 import com.cloudsupport.business.job.Job;
 import com.cloudsupport.business.job.JobManager;
+import com.cloudsupport.business.job.JobParams;
 import org.apache.commons.lang3.RandomUtils;
 
 import javax.inject.Inject;
@@ -21,7 +22,7 @@ public class ExpirarOrdensServico5Job extends BaseBatchProducerConsumerJob<Long>
     private JobManager jobManager;
 
     @Override
-    protected Collection<Long> produceAll(String parameters) {
+    protected Collection<Long> produceAll(JobParams jobParams) {
         return LongStream.rangeClosed(1, 20).boxed().collect(Collectors.toList());
     }
 

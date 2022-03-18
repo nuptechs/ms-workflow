@@ -2,6 +2,7 @@ package com.empresa.arquetipoService.business.features.job.atendimento.expirarOr
 
 import com.cloudsupport.business.job.BaseContinuousProducerConsumerJob;
 import com.cloudsupport.business.job.Job;
+import com.cloudsupport.business.job.JobParams;
 import org.apache.commons.lang3.RandomUtils;
 
 import java.util.Collection;
@@ -28,7 +29,7 @@ public class ExpirarOrdensServico6Job extends BaseContinuousProducerConsumerJob<
     }
 
     @Override
-    protected Collection<Long> produceChunk(String parameters) {
+    protected Collection<Long> produceChunk(JobParams jobParams) {
         Collection<Long> chunk = LongStream
                         .rangeClosed(1, RandomUtils.nextInt(5, 10)) // Produz de 5 a 10 itens
                         .boxed().map(a -> a + offset) // Soma o offset
