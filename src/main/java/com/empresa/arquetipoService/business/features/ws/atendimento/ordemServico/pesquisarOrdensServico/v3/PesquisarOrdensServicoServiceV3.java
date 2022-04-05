@@ -23,7 +23,7 @@ public class PesquisarOrdensServicoServiceV3 extends BaseService {
                 .clazz(OrdemServico.class)
                 .entityManager(em())
                 .first(de)
-                .last(ate)
+                .limit(ate - de + 1)
                 .order(ordem)
                 .fetch(null)
                 .predicate((criteria, from) -> { // WHERE clause
