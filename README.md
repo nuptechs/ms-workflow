@@ -13,7 +13,7 @@
 
 ## Via Docker
 
-1. Gere a imagem, executando o comando abaixo na raiz do projeto:
+1. Gere a imagem, executando os comandos abaixo na raiz do projeto:
 
     - `./mvnw clean package` (ou `mvnw clean package` no Windows)
     - `docker build -t bernardo-dias/arquetipo-service:latest .`
