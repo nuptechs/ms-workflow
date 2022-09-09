@@ -10,7 +10,7 @@ import java.util.stream.Stream;
 @AllArgsConstructor
 public enum TipoExecutor {
 
-    CAESB     (1, "Caesb"),
+    INTERNO   (1, "Empregado"),
     EXTERNO   (2, "Terceirizado");
 
     private Integer id;
