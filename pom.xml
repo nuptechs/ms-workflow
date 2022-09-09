@@ -6,7 +6,7 @@
     <parent>
         <groupId>com.cloudsupport</groupId>
         <artifactId>cloudsupport-parent</artifactId>
-        <version>1.0</version>
+        <version>1.0-rc3</version>
     </parent>
     <groupId>com.empresa</groupId>
     <artifactId>arquetipo-service</artifactId>
@@ -15,7 +15,7 @@
         <dependency> <!-- Default config -->
             <groupId>com.cloudsupport</groupId>
             <artifactId>cloudsupport-config</artifactId>
-            <version>1.0_1</version>
+            <version>1.0-rc3_1</version>
         </dependency>
         <dependency> <!-- Demo only -->
             <groupId>com.h2database</groupId>
@@ -35,6 +35,16 @@
                             <artifactId>lombok</artifactId>
                         </exclude>
                     </excludes>
+                </configuration>
+            </plugin>
+            <plugin>
+                <!-- IntelliJ mantém properties em ISO-8859, sob justificativa de regra do Java.
+                     O Maven Resources entretanto é UTF-8 por default. -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-resources-plugin</artifactId>
+                <configuration>
+                    <encoding>UTF-8</encoding>
+                    <propertiesEncoding>ISO-8859-1</propertiesEncoding>
                 </configuration>
             </plugin>
         </plugins>
