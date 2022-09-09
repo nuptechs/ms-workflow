@@ -25,23 +25,23 @@ public class EncaminharOrdemServicoServiceV1 extends BaseService {
     @Transactional
     public void encaminhar(EncaminharOrdemServicoParamsV1 params) {
 
-        // Validar
+        // Valida
         if (params.getExecutorId() == null)
             throw new BusinessException("Informe o executor");
 
-        // Pesquisar a OS
+        // Pesquisa a OS
         OrdemServico os = findByAttr(OrdemServico.class, "protocolo", params.getProtocolo())
                 .orElseThrow(() -> new BusinessException("Ordem de Serviço não encontrada"));
 
-        // Pesquisar o Executor
+        // Pesquisa o Executor
         Executor executor = findByUid(Executor.class, params.getExecutorId())
                 .orElseThrow(() -> new BusinessException("Executor não encontrado"));
 
-        // Ja encaminhada para esse executor (evita sobrescrita dos dados)
+        // Valida se já está encaminhada para esse mesmo executor (evita sobrescrita dos dados)
         if (os.getExecutor() != null && executor.equals(os.getExecutor()))
             return;
 
-        // Fluxo
+        // Valida o fluxo
         SituacaoOrdemServico atual = os.getSituacaoOrdemServico();
         if (!(fluxoComponent.getDestinos(atual).contains(SituacaoOrdemServico.EM_ANDAMENTO))) {
             throw new BusinessException("Ordem de Serviço não pode ser encaminhada pois ela está "

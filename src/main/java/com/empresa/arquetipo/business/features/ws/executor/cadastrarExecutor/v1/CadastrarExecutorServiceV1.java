@@ -24,7 +24,7 @@ public class CadastrarExecutorServiceV1 extends BaseService {
     @Transactional
     public Uid cadastrar(CadastrarExecutorParamsV1 params) {
 
-        // Faz as validações
+        // Valida
         this.validar(params);
 
         // Obtém o TipoExecutor

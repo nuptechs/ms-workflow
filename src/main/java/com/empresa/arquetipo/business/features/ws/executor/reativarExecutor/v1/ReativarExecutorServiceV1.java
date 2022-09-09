@@ -12,7 +12,7 @@ public class ReativarExecutorServiceV1 extends BaseService {
     @Transactional
     public void renativar(ReativarExecutorParamsV1 params) {
 
-        // Pesquisar o executor
+        // Pesquisa o executor
         Executor executor = findByUid(Executor.class, params.getUid())
                 .orElseThrow(() -> new BusinessException("Executor não encontrado"));
 

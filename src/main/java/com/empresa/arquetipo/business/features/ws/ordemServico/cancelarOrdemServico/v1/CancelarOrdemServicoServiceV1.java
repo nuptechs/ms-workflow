@@ -30,15 +30,15 @@ public class CancelarOrdemServicoServiceV1 extends BaseService {
                 .getEnum(params.getMotivoCancelamentoId())
                 .orElseThrow(() -> new BusinessException("Informe um Motivo de Cancelamento válido."));
 
-        // Pesquisar a OS
+        // Pesquisa a OS
         OrdemServico os = findByAttr(OrdemServico.class, "protocolo", params.getProtocolo())
                 .orElseThrow(() -> new BusinessException("Ordem de Serviço não encontrada"));
 
-        // Ja cancelada (evita sobrescrita dos dados)
+        // Valida se já está cancelada (evita sobrescrita dos dados)
         if (os.getDataCancelamento() != null)
             return;
 
-        // Valida
+        // Valida o fluxo
         SituacaoOrdemServico atual = os.getSituacaoOrdemServico();
         if (!fluxo.getDestinos(atual).contains(SituacaoOrdemServico.CANCELADA))
             throw new BusinessException("Ordem de Serviço não pode ser cancelada pois ela está " + atual.getDescricao());

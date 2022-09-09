@@ -14,7 +14,7 @@ public class InativarExecutorServiceV1 extends BaseService {
     @Transactional
     public void inativar(InativarExecutorParamsV1 params) {
 
-        // Pesquisar o executor
+        // Pesquisa o executor
         Executor executor = findByUid(Executor.class, params.getUid())
                 .orElseThrow(() -> new BusinessException("Executor não encontrado"));
 

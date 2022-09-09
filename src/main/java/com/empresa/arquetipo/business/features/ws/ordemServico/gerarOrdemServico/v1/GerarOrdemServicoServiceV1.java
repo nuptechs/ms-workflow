@@ -24,7 +24,7 @@ public class GerarOrdemServicoServiceV1 extends BaseService {
     @Transactional
     public GerarOrdemServicoRetornoV1 gerar(GerarOrdemServicoParamsV1 params) {
 
-        // Faz as validações
+        // Valida
         this.validar(params);
 
         // Gera o protocolo
