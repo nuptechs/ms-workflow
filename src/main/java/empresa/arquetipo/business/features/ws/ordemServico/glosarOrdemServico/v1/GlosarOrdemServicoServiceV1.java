@@ -20,15 +20,15 @@ public class GlosarOrdemServicoServiceV1 extends BaseService {
     @Transactional
     public void glosar(GlosarOrdemServicoParamsV1 params) {
 
-        // Pesquisar a OS
+        // Pesquisa a OS
         OrdemServico os = findByAttr(OrdemServico.class, "protocolo", params.getProtocolo())
                 .orElseThrow(() -> new BusinessException("Ordem de Serviço não encontrada"));
 
-        // Ja glosada (evita sobrescrita dos dados)
+        // Valida se já está glosada (evita sobrescrita dos dados)
         if (os.getDataGlosa() != null)
             return;
 
-        // Fluxo
+        // Valida o fluxo
         SituacaoOrdemServico atual = os.getSituacaoOrdemServico();
         if (!(fluxoComponent.getDestinos(atual).contains(SituacaoOrdemServico.GLOSADA))) {
             throw new BusinessException("Ordem de Serviço não pode ser glosada pois ela está "

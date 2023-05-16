@@ -16,9 +16,9 @@ public class PesquisarExecutoresParamsV2 {
     private String nome;
 
     // Paginacao
-    private Integer de;
-    private Integer qtd;
+    private Integer de = 0;
+    private Integer qtd = 5;
 
-    // Ordenacaao
-    private String ordem;
+    // Ordenacao
+    private String ordem = "+nome";
 }

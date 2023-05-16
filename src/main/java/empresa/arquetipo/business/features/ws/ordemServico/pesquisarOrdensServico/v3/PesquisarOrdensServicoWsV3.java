@@ -22,9 +22,9 @@ public class PesquisarOrdensServicoWsV3 extends BaseWs {
                     "</ul>" +
                     "<p>Paginação e ordenação:</p>" +
                     "<ul>" +
-                    "<li>de: Início da página (começa em 0)</li>" +
-                    "<li>qtd: Tamanho da página (até 100)</li>" +
-                    "<li>ordem: Ordenação, no formato +campo|-campo (ex: -dataAbertura)</li>" +
+                    "<li>de: Início da página (começa em 0, padrão 0)</li>" +
+                    "<li>qtd: Tamanho da página (até 100, padrão 5)</li>" +
+                    "<li>ordem: Ordenação, no formato +campo|-campo (padrão '+dataAbertura')</li>" +
                     "</ul>" +
                     "<p>Valores do campo de ordenação:</p>" +
                     "<ul>" +

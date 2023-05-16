@@ -20,18 +20,18 @@ public class AtestarOrdemServicoServiceV1 extends BaseService {
     @Transactional
     public void atestar(AtestarOrdemServicoParamsV1 params) {
 
-        // Pesquisar a OS
+        // Pesquisa a OS
         OrdemServico os = findByAttr(OrdemServico.class, "protocolo", params.getProtocolo())
                 .orElseThrow(() -> new BusinessException("Ordem de Serviço não encontrada"));
 
-        // Fluxo
+        // Valida o fluxo
         SituacaoOrdemServico atual = os.getSituacaoOrdemServico();
         if (!(fluxoComponent.getDestinos(atual).contains(SituacaoOrdemServico.ATESTADA))) {
             throw new BusinessException("Ordem de Serviço não pode ser atestada pois ela está "
                     + atual.getDescricao());
         }
 
-        // Atestar
+        // Altera
         os.setDataAteste(OffsetDateTime.now());
         os.setSituacaoOrdemServico(SituacaoOrdemServico.ATESTADA);
         os.merge(); // Active Record
