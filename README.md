@@ -54,4 +54,5 @@ Comandos adicionados:
 - `git rlog`: Imprime o log seguindo o percurso raiz dos _merges_. Ou seja, quando 
   existe um _merge_, o `rlog` exibe apenas o _commit_ aplicado no _branch_, sem 
   exibir o histórico de _commits_ do _branch_ que foi reintegrado. Útil para
-  visualizar as alterações no _branch_ principal (`stable`). 
+  visualizar as alterações no _branch_ principal (`stable`).
+- `git prunetags`: Remove as tags locais que não existem no repositório remoto. 
