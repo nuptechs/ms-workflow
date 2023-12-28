@@ -16,7 +16,7 @@ public class GerarOrdemServicoWsV1 extends BaseWs {
 
     @PostMapping
     @Operation(summary = "Abre uma nova Ordem de Serviço.")
-    public void gerar(@RequestBody GerarOrdemServicoParamsV1 params) {
-        serviceV1.gerar(params);
+    public GerarOrdemServicoRetornoV1 gerar(@RequestBody GerarOrdemServicoParamsV1 params) {
+        return serviceV1.gerar(params);
     }
 }
