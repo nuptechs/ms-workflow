@@ -2,47 +2,10 @@
 
 ## Descrição do projeto
 
-Este projeto demonstra um exemplo de *backend* desenvolvido utilizando a arquitetura `Cloudsupport`. 
+Este projeto demonstra um exemplo de _backend_ desenvolvido utilizando a arquitetura `Cloudsupport`.
 
-Destaques:
-
-- `Spring Boot`, como alicerce da arquitetura
-- `Swagger`, para documentação dos endpoints webservice
-- `Lombok`, que reduz código de classes POJO, DTOs e Entidades persistentes
-- `Auditoria` básica, via `Spring JPA Auditing`
-- `OAuth2/OIDC`, provido pela nova *stack* Spring Security
-- `Active Record`, *pattern* oferecido pelo `Cloudsupport`, para acesso simplificado às operações de persistência
-- `Package by Feature`, *pattern* oferecido pelo `Cloudsupport` para a camada de serviços, que permite um código com 
-  melhor legibilidade, mais encapsulado, sem referências cíclicas e organizado por funcionalidades, tão próximas 
-  possíveis de Funções Transacionais (FT) nos termos da APF (Análise de Pontos de Função)
-- `Mapeamento automático de endpoints` webservice, oferecido por anotação do `Cloudsupport`, para alta produtividade e
-  padronização, sem supressão de qualquer recurso do Spring MVC
-- `Versionamento de API` webservice, via convenções do `Cloudsupport`
-- `Rastreamento de falhas`, via tratamento padronizado pelo `Cloudsupport` de exceções não tratadas, com geração
-  de código de rastreamento e não exposição de dados sensíveis para o *frontend*
-- `Motor de jobs` *lightweight* oferecido pelo `Cloudsupport`, inspirado no Spring Batch e padrões Java, para implementação
-  de rotinas *background*, com suporte a vários modelos de execução - Iterativo, Produtor-Consumidor finito e contínuo 
-  (para filas de alta performance) -, persistência de status em banco dade dados, monitoramento, controle de interrupção 
-  e de falhas, dentre outros recursos
-- Geração aprimorada da documentação `OpenAPI/Swagger`, com reconhecimento automático das convenções da arquitetura,
-  incluindo versionamento de API
-- `Logging` enriquecido pelo `Cloudsupport` com dados de ambiente (`build-info.properties`) para incluir versão do 
-  microsserviço nos logs
-- Suporte a `HA (High Availability)` em ambiente Kuberentes provido por endpoints do `Cloudsupport`, via Actuator,
-  que implementam *probes* para o ciclo de *rollout* do K8s
-- `Observabilidade`, com exposição de métricas via `Prometheus`
-
-A arquitetura `Cloudsupport` tem como premissas:
-
-- Prover `durabilidade` e `segurança` nas aplicações desenvolvidas, através da adoção de tecnologias maduras e padrões de mercado.
-- Prover `manutenibilidade` por meio da escolha de ferramentas para as quais se tem maior facilidade de obtenção de recursos de pessoal.
-- Prover `alta produtividade`, através da disponibilização de biblioteca que proverá as configurações comuns às aplicações, 
-  além da definição de padrões e do fornecimento de componentes que permitirão um código-fonte mais enxuto.
-- Permitir `alta disponibilidade` com `zero downtime` durante a atualização de versões da aplicação.
-- Permitir `escalabilidade` através da integração com Kubernetes e adoção de *patterns* relacionados à abordagem de desenvolvimento por microsserviços.
-- `Reduzir custo` com licenças atráves da utilização tecnologias livres.
-
-Consulte a documentação do `Clodusupport` em [https://bernardo-dias.gitlab.io](https://bernardo-dias.gitlab.io).
+Consulte a documentação 
+em [https://bernardo-dias.gitlab.io](https://bernardo-dias.gitlab.io), capítulo Microsserviços.
 
 ## Como executar essa aplicação
 
@@ -108,7 +71,7 @@ Quando via IDE, selecione a classe main (`Application`) e escolha "Run (as Java)
 ### Estender os comandos do Git
 
 `./config` (MacOS, Linux)\
-`config` (Windows)
+`config.sh` (Windows)
 
 Comandos adicionados:
 
