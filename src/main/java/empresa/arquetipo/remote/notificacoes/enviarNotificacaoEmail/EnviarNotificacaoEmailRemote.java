@@ -17,7 +17,7 @@ public class EnviarNotificacaoEmailRemote extends BaseRemote {
     public Uid enviar(EnviarNotificacaoEmailParams params) {
         return new Uid(UidGenerator.get().next());
 //        return webClient
-//                .authenticatedPost("/v1/notificacoes/enviarNotificacaoEmail")
+//                .authenticatedPost("/notificacoes/enviarNotificacaoEmail.v1")
 //                .contentType(MediaType.APPLICATION_JSON)
 //                .bodyValue(params)
 //                .retrieve()
