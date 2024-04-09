@@ -23,9 +23,13 @@ public class AtestarOrdemServicoServiceV1 extends BaseService {
         // Pesquisa a OS
         OrdemServico os = findByAttr(OrdemServico.class, "protocolo", params.getProtocolo())
                 .orElseThrow(() -> new BusinessException("Ordem de Serviço não encontrada"));
+        SituacaoOrdemServico atual = os.getSituacaoOrdemServico();
+
+        // Evita erro se repetição do request (idempotência)
+        if (os.getDataAteste() != null && atual == SituacaoOrdemServico.ATESTADA)
+            return;
 
         // Valida o fluxo
-        SituacaoOrdemServico atual = os.getSituacaoOrdemServico();
         if (!(fluxoComponent.getDestinos(atual).contains(SituacaoOrdemServico.ATESTADA))) {
             throw new BusinessException("Ordem de Serviço não pode ser atestada pois ela está "
                     + atual.getDescricao());

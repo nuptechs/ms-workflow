@@ -24,7 +24,7 @@ public class FluxoOrdemServicoComponent extends BaseComponent {
 
         fluxo.put(SituacaoOrdemServico.EM_ANDAMENTO,
                 Arrays.asList(
-                        SituacaoOrdemServico.EM_ANDAMENTO, // reencaminhamento
+                        SituacaoOrdemServico.EM_ANDAMENTO, // Reencaminhamento
                         SituacaoOrdemServico.CANCELADA,
                         SituacaoOrdemServico.EXECUTADA));
 
@@ -35,8 +35,7 @@ public class FluxoOrdemServicoComponent extends BaseComponent {
                         SituacaoOrdemServico.GLOSADA));
 
         fluxo.put(SituacaoOrdemServico.CANCELADA,
-                Arrays.asList(
-                        SituacaoOrdemServico.EM_ANDAMENTO)); // Reaberta
+                Arrays.asList()); // Situacao final
 
         fluxo.put(SituacaoOrdemServico.ATESTADA,
                 Arrays.asList()); // Situacao final

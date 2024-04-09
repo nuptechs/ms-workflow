@@ -13,6 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.inject.Inject;
 import java.time.OffsetDateTime;
+import java.util.Objects;
 
 @Service
 public class CancelarOrdemServicoServiceV1 extends BaseService {
@@ -33,13 +34,14 @@ public class CancelarOrdemServicoServiceV1 extends BaseService {
         // Pesquisa a OS
         OrdemServico os = findByAttr(OrdemServico.class, "protocolo", params.getProtocolo())
                 .orElseThrow(() -> new BusinessException("Ordem de Serviço não encontrada"));
+        SituacaoOrdemServico atual = os.getSituacaoOrdemServico();
 
-        // Valida se já está cancelada (evita sobrescrita dos dados)
-        if (os.getDataCancelamento() != null)
+        // Evita erro se repetição do request (idempotência)
+        if (os.getDataCancelamento() != null && atual == SituacaoOrdemServico.CANCELADA
+                && Objects.equals(os.getMotivoCancelamento(), mc))
             return;
 
         // Valida o fluxo
-        SituacaoOrdemServico atual = os.getSituacaoOrdemServico();
         if (!fluxo.getDestinos(atual).contains(SituacaoOrdemServico.CANCELADA))
             throw new BusinessException("Ordem de Serviço não pode ser cancelada pois ela está " + atual.getDescricao());
 

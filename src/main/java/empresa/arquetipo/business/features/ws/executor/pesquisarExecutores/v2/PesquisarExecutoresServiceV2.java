@@ -13,7 +13,7 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /**
- * Versão 2 criada para exemplificar consulta paginada utilizando JPQL.
+ * Versão 2 - Exemplo de consulta paginada utilizando JPQL.
  */
 @Service
 public class PesquisarExecutoresServiceV2 extends BaseService {

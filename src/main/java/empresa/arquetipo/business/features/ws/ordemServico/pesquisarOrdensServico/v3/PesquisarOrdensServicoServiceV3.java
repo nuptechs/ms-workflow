@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.function.Function;
 
 /**
- * Versão 3 criada para exemplificar consulta paginada utilizando PageableQuery do Cloudsupport.
+ * Versão 3 - Exemplo de consulta paginada utilizando PageableQuery do Cloudsupport.
  */
 @Service
 public class PesquisarOrdensServicoServiceV3 extends BaseService {
@@ -41,8 +41,8 @@ public class PesquisarOrdensServicoServiceV3 extends BaseService {
                     // Filtro de nome
                     if (StringUtils.isNotEmpty(params.getDescricao())) {
                         predicates.add(cb().like(
-                                from.get("descricao"),
-                                "%"+params.getDescricao()+"%"));
+                                cb().lower(from.get("descricao")),
+                                "%"+params.getDescricao().toLowerCase()+"%"));
                     }
                     if (!predicates.isEmpty()) {
                         criteria.where(predicates.toArray(new Predicate[]{}));
@@ -73,14 +73,18 @@ public class PesquisarOrdensServicoServiceV3 extends BaseService {
     private Function<OrdemServico, PesquisarOrdensServicoOSV3> toDTO() {
         return os -> {
             PesquisarOrdensServicoOSV3 dto = new PesquisarOrdensServicoOSV3();
+            dto.setDescricao(os.getDescricao());
+            dto.setProtocolo(os.getProtocolo());
             dto.setDataAbertura(os.getDataAbertura());
             dto.setDataAteste(os.getDataAteste());
             dto.setDataCancelamento(os.getDataCancelamento());
             dto.setDataEncaminhamento(os.getDataEncaminhamento());
             dto.setDataExecucao(os.getDataExecucao());
             dto.setDataGlosa(os.getDataGlosa());
-            dto.setDescricao(os.getDescricao());
-            dto.setProtocolo(os.getProtocolo());
+            dto.setObservacaoEncaminhamento(os.getObservacaoEncaminhamento());
+            dto.setObservacaoAteste(os.getObservacaoAteste());
+            dto.setObservacaoGlosa(os.getObservacaoGlosa());
+
             if (os.getMotivoCancelamento() != null) {
                 dto.setMotivoCancelamentoId(os.getMotivoCancelamento().getId());
                 dto.setMotivoCancelamentoDescricao(os.getMotivoCancelamento().getDescricao());

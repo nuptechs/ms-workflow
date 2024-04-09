@@ -27,13 +27,13 @@ public class ExecutarOrdemServicoServiceV1 extends BaseService {
         // Pesquisa a OS
         OrdemServico os = findByAttr(OrdemServico.class, "protocolo", params.getProtocolo())
                 .orElseThrow(() -> new BusinessException("Ordem de Serviço não encontrada"));
+        SituacaoOrdemServico atual = os.getSituacaoOrdemServico();
 
-        // Valida se já está executada (evita sobrescrita dos dados)
-        if (os.getDataExecucao() != null)
+        // Evita erro se repetição do request (idempotência)
+        if (os.getDataExecucao() != null && atual == SituacaoOrdemServico.EXECUTADA)
             return;
 
         // Valida o fluxo
-        SituacaoOrdemServico atual = os.getSituacaoOrdemServico();
         if (!(fluxoComponent.getDestinos(atual).contains(SituacaoOrdemServico.EXECUTADA))) {
             throw new BusinessException("Ordem de Serviço não pode ser marcada como executada pois ela está "
                     + atual.getDescricao());

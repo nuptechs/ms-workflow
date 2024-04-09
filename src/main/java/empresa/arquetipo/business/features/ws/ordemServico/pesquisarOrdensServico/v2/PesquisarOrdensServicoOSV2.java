@@ -10,13 +10,15 @@ import java.time.OffsetDateTime;
 public class PesquisarOrdensServicoOSV2 {
     private String                  protocolo;
     private String                  descricao;
+
     private OffsetDateTime          dataAbertura;
     private OffsetDateTime          dataEncaminhamento;
     private OffsetDateTime          dataExecucao;
     private OffsetDateTime          dataCancelamento;
     private OffsetDateTime          dataAteste;
     private OffsetDateTime          dataGlosa;
-    private String                  observacaoCancelamento;
+
     private String                  observacaoEncaminhamento;
     private String                  observacaoGlosa;
+    private String                  observacaoAteste;
 }

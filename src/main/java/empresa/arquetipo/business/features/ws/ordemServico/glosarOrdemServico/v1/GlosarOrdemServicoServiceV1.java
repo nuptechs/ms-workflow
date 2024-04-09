@@ -10,6 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.inject.Inject;
 import java.time.OffsetDateTime;
+import java.util.Objects;
 
 @Service
 public class GlosarOrdemServicoServiceV1 extends BaseService {
@@ -23,13 +24,14 @@ public class GlosarOrdemServicoServiceV1 extends BaseService {
         // Pesquisa a OS
         OrdemServico os = findByAttr(OrdemServico.class, "protocolo", params.getProtocolo())
                 .orElseThrow(() -> new BusinessException("Ordem de Serviço não encontrada"));
+        SituacaoOrdemServico atual = os.getSituacaoOrdemServico();
 
-        // Valida se já está glosada (evita sobrescrita dos dados)
-        if (os.getDataGlosa() != null)
+        // Evita erro se repetição do request (idempotência)
+        if (os.getDataGlosa() != null && atual == SituacaoOrdemServico.GLOSADA
+                && Objects.equals(os.getObservacaoGlosa(), params.getObservacao()))
             return;
 
         // Valida o fluxo
-        SituacaoOrdemServico atual = os.getSituacaoOrdemServico();
         if (!(fluxoComponent.getDestinos(atual).contains(SituacaoOrdemServico.GLOSADA))) {
             throw new BusinessException("Ordem de Serviço não pode ser glosada pois ela está "
                     + atual.getDescricao());

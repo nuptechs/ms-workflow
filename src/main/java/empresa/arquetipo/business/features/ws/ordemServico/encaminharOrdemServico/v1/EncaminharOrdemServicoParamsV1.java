@@ -7,6 +7,6 @@ import lombok.Setter;
 @Setter
 public class EncaminharOrdemServicoParamsV1 {
     private String protocolo;
-    private Long executorId;
+    private Long executorUid;
     private String observacao;
 }

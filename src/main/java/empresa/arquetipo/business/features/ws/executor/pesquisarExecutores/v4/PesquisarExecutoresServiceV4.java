@@ -13,13 +13,15 @@ import java.util.List;
 import java.util.function.Function;
 
 /**
- * Versão 4 criada para exemplificar consulta paginada utilizando PageableQuery do Cloudsupport.
+ * Versão 4 - Exemplo de consulta paginada utilizando PageableQuery do Cloudsupport.
  */
 @Service
 public class PesquisarExecutoresServiceV4 extends BaseService {
 
     public PesquisarExecutoresRetornoV4 pesquisar(PesquisarExecutoresParamsV4 params) {
-        validar(params); // Valida os parâmetros
+
+        // Valida os parâmetros
+        validar(params);
 
         // Faz a pesquisa paginada
         PageableQuery.Result<PesquisarExecutoresExecutorV4> result;
@@ -29,13 +31,15 @@ public class PesquisarExecutoresServiceV4 extends BaseService {
                 .first(params.getDe())
                 .limit(params.getQtd())
                 .order(params.getOrdem())
-                .fetch("empresa")
+                //.fetch("empresa") // Exemplo de fetch
                 .predicate((criteria, from) -> { // WHERE clause
+
                     List<Predicate> predicates = new ArrayList<>();
+
                     // Filtro de tipo executor
                     if (params.getTipoExecutorId() != null) {
                         predicates.add(cb().equal(
-                                from.get("tipoExecutor"), //.get("uid"),
+                                from.get("tipoExecutor"),
                                 params.getTipoExecutorId()));
                     }
                     // Filtro de nome
@@ -47,6 +51,7 @@ public class PesquisarExecutoresServiceV4 extends BaseService {
                     if (!predicates.isEmpty()) {
                         criteria.where(predicates.toArray(new Predicate[]{}));
                     }
+
                 })
                 .converter(toDTO())
                 .build()

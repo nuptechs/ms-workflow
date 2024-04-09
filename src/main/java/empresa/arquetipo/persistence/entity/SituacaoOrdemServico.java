@@ -22,7 +22,7 @@ public enum SituacaoOrdemServico {
 
     public static Optional<SituacaoOrdemServico> getEnum(Integer id) {
         if (id == null)
-            return null;
+            return Optional.empty();
 
         return Stream.of(values())
                 .filter(i -> i.getId().equals(id))

@@ -15,4 +15,6 @@ public class PesquisarExecutoresExecutorV1 {
     private Long uid;
     private String nome;
     private OffsetDateTime dataInativacao;
+    private Integer tipoExecutorId;
+    private String tipoExecutorDescricao;
 }

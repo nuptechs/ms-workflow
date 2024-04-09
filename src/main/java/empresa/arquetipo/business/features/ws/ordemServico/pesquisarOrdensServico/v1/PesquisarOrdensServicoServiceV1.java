@@ -7,6 +7,9 @@ import org.springframework.stereotype.Service;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+/**
+ * Versão 1 - Exemplo de consulta simples, não paginada, via findAll(), utilizando Java 8.
+ */
 @Service
 public class PesquisarOrdensServicoServiceV1 extends BaseService {
 

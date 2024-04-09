@@ -17,25 +17,32 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /**
- * Versão 3 criada para exemplificar consulta paginada utilizando Criteria.
+ * Versão 3 - Exemplo de consulta paginada utilizando Criteria.
  */
 @Service
 public class PesquisarExecutoresServiceV3 extends BaseService {
 
     public PesquisarExecutoresRetornoV3 pesquisar(PesquisarExecutoresParamsV3 params) {
-        validar(params); // Valida os parâmetros
 
-        long total = pesquisarTotal(params); // Total de registros
+        // Valida os parâmetros
+        validar(params);
 
-        List<Long> ids = pesquisarIdsPagina(params); // Pesquisa os IDs da página (SEM fetch)
+        // Total de registros
+        long total = pesquisarTotal(params);
 
-        List<Executor> pagina = pesquisarPagina(ids, params, "empresa"); // Pesquisa a página (COM fetch)
+        // Pesquisa os IDs da página (SEM fetch)
+        List<Long> ids = pesquisarIdsPagina(params);
 
-        List<PesquisarExecutoresExecutorV3> lista = pagina // Converte para DTO
+        // Pesquisa a página (COM fetch)
+        List<Executor> pagina = pesquisarPagina(ids, params, null); // O fetch é informado aqui
+
+        // Converte a página para DTO
+        List<PesquisarExecutoresExecutorV3> lista = pagina
                 .stream()
                 .map(toDTO())
                 .collect(Collectors.toList());
 
+        // Retorna a página (lista de executores) e metadados da paginação
         return new PesquisarExecutoresRetornoV3(total, params.getDe(), params.getQtd(), lista);
     }
 

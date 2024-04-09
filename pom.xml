@@ -17,10 +17,15 @@
             <artifactId>h2</artifactId>
             <scope>runtime</scope>
         </dependency>
-        <dependency>
+        <dependency> <!-- TODO manter? -->
             <groupId>pl.tkowalcz.tjahzi</groupId>
             <artifactId>log4j2-appender-nodep</artifactId>
             <version>0.9.28</version>
+        </dependency>
+        <dependency>
+            <groupId>commons-validator</groupId>
+            <artifactId>commons-validator</artifactId>
+            <version>1.8.0</version>
         </dependency>
     </dependencies>
     <build>

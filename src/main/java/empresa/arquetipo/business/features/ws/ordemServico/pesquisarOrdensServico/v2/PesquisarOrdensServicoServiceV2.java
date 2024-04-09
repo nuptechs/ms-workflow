@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Versão 2 criada para exemplificar consulta utilizando Java 7.
+ * Versão 2 - Exemplo de consulta simples, não paginada, via findAll(), utilizando Java 7.
  */
 @Service
 public class PesquisarOrdensServicoServiceV2 extends BaseService {
@@ -29,14 +29,15 @@ public class PesquisarOrdensServicoServiceV2 extends BaseService {
 
     private PesquisarOrdensServicoOSV2 toDTO(OrdemServico os) {
         PesquisarOrdensServicoOSV2 dto = new PesquisarOrdensServicoOSV2();
+        dto.setProtocolo(os.getProtocolo());
+        dto.setDescricao(os.getDescricao());
         dto.setDataAbertura(os.getDataAbertura());
         dto.setDataAteste(os.getDataAteste());
         dto.setDataCancelamento(os.getDataCancelamento());
         dto.setDataEncaminhamento(os.getDataEncaminhamento());
         dto.setDataExecucao(os.getDataExecucao());
-        dto.setDescricao(os.getDescricao());
-        dto.setProtocolo(os.getProtocolo());
         dto.setObservacaoEncaminhamento(os.getObservacaoEncaminhamento());
+        dto.setObservacaoAteste(os.getObservacaoAteste());
         dto.setObservacaoGlosa(os.getObservacaoGlosa());
         return dto;
     }

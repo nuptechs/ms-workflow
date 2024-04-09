@@ -8,6 +8,7 @@ import empresa.arquetipo.persistence.entity.SituacaoOrdemServico;
 import empresa.arquetipo.remote.notificacoes.enviarNotificacaoEmail.EnviarNotificacaoEmailParams;
 import empresa.arquetipo.remote.notificacoes.enviarNotificacaoEmail.EnviarNotificacaoEmailRemote;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.validator.routines.EmailValidator;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -52,6 +53,13 @@ public class GerarOrdemServicoServiceV1 extends BaseService {
     private void validar(GerarOrdemServicoParamsV1 params) {
         if (StringUtils.isEmpty(params.getDescricao())) {
             throw new BusinessException("Informe a descrição do pedido");
+        }
+
+        if (!StringUtils.isEmpty(params.getEmail())) {
+            // Validador mais restritivo que a RFC
+            // https://gist.github.com/cjaoude/fd9910626629b53c4d25
+            if (!EmailValidator.getInstance().isValid(params.getEmail()))
+                throw new BusinessException("Informe um e-mail válido");
         }
 
         List<Long> protocolo = em().createQuery("SELECT protocolo FROM OrdemServico WHERE descricao = :descricao") // JPQL

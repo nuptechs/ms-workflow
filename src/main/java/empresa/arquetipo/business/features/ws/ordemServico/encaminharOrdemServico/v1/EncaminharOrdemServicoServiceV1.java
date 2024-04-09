@@ -13,6 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.inject.Inject;
 import java.time.OffsetDateTime;
+import java.util.Objects;
 
 @Service
 public class EncaminharOrdemServicoServiceV1 extends BaseService {
@@ -26,7 +27,7 @@ public class EncaminharOrdemServicoServiceV1 extends BaseService {
     public void encaminhar(EncaminharOrdemServicoParamsV1 params) {
 
         // Valida
-        if (params.getExecutorId() == null)
+        if (params.getExecutorUid() == null)
             throw new BusinessException("Informe o executor");
 
         // Pesquisa a OS
@@ -34,15 +35,17 @@ public class EncaminharOrdemServicoServiceV1 extends BaseService {
                 .orElseThrow(() -> new BusinessException("Ordem de Serviço não encontrada"));
 
         // Pesquisa o Executor
-        Executor executor = findByUid(Executor.class, params.getExecutorId())
+        Executor executor = findByUid(Executor.class, params.getExecutorUid())
                 .orElseThrow(() -> new BusinessException("Executor não encontrado"));
+        SituacaoOrdemServico atual = os.getSituacaoOrdemServico();
 
-        // Valida se já está encaminhada para esse mesmo executor (evita sobrescrita dos dados)
-        if (os.getExecutor() != null && executor.equals(os.getExecutor()))
+        // Evita erro se repetição do request (idempotência)
+        if (os.getDataExecucao() != null && atual == SituacaoOrdemServico.EM_ANDAMENTO
+                && Objects.equals(os.getExecutor(),executor)
+                && Objects.equals(os.getObservacaoEncaminhamento(), params.getObservacao()))
             return;
 
         // Valida o fluxo
-        SituacaoOrdemServico atual = os.getSituacaoOrdemServico();
         if (!(fluxoComponent.getDestinos(atual).contains(SituacaoOrdemServico.EM_ANDAMENTO))) {
             throw new BusinessException("Ordem de Serviço não pode ser encaminhada pois ela está "
                     + atual.getDescricao());
