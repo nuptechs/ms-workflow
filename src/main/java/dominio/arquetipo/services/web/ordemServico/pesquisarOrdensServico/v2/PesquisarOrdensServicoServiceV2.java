@@ -1,6 +1,6 @@
 package dominio.arquetipo.services.web.ordemServico.pesquisarOrdensServico.v2;
 
-import cloudsupport.business.BaseService;
+import cloudsupport.services.BaseService;
 import dominio.arquetipo.persistence.entities.OrdemServico;
 import org.springframework.stereotype.Service;
 

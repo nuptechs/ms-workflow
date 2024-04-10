@@ -1,7 +1,7 @@
 package dominio.arquetipo.services.web.executor.pesquisarExecutores.v3;
 
-import cloudsupport.business.ws.BaseWs;
-import cloudsupport.business.ws.Ws;
+import cloudsupport.services.web.BaseWs;
+import cloudsupport.services.web.Ws;
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.web.bind.annotation.GetMapping;
 

@@ -1,9 +1,9 @@
 package dominio.arquetipo.services.jobs.exemploBatch1;
 
-import cloudsupport.business.job.BaseJob;
-import cloudsupport.business.job.Job;
-import cloudsupport.business.job.JobParams;
-import cloudsupport.business.job.RepeatStatus;
+import cloudsupport.services.jobs.BaseJob;
+import cloudsupport.services.jobs.Job;
+import cloudsupport.services.jobs.JobParams;
+import cloudsupport.services.jobs.RepeatStatus;
 
 import javax.inject.Inject;
 

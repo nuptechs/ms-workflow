@@ -1,10 +1,10 @@
 package dominio.arquetipo.remotes.notificacoes.enviarNotificacaoEmail;
 
-import cloudsupport.business.UidGenerator;
-import cloudsupport.business.ws.Uid;
+import cloudsupport.services.UidGenerator;
+import cloudsupport.services.web.Uid;
 import cloudsupport.components.WebClientComponent;
-import cloudsupport.remote.BaseRemote;
-import cloudsupport.remote.Remote;
+import cloudsupport.remotes.BaseRemote;
+import cloudsupport.remotes.Remote;
 
 import javax.inject.Inject;
 

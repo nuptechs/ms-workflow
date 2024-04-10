@@ -1,9 +1,9 @@
 package dominio.arquetipo.services.jobs.exemploBatch4;
 
-import cloudsupport.business.BusinessException;
-import cloudsupport.business.job.BaseBatchProducerConsumerJob;
-import cloudsupport.business.job.Job;
-import cloudsupport.business.job.JobParams;
+import cloudsupport.services.BusinessException;
+import cloudsupport.services.jobs.BaseBatchProducerConsumerJob;
+import cloudsupport.services.jobs.Job;
+import cloudsupport.services.jobs.JobParams;
 
 import javax.inject.Inject;
 import java.util.Collection;

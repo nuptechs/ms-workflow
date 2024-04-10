@@ -1,6 +1,6 @@
 package dominio.arquetipo.persistence.converters.job;
 
-import cloudsupport.business.job.ExitStatus;
+import cloudsupport.services.jobs.ExitStatus;
 import cloudsupport.persistence.UnexpectedEnumValueException;
 
 import javax.persistence.AttributeConverter;

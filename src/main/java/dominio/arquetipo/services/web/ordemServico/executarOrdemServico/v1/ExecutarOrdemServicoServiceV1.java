@@ -1,12 +1,12 @@
 package dominio.arquetipo.services.web.ordemServico.executarOrdemServico.v1;
 
-import cloudsupport.business.BaseService;
-import cloudsupport.business.BusinessException;
-import dominio.arquetipo.services.common.ordemServico.FluxoOrdemServicoComponent;
+import cloudsupport.services.BaseService;
+import cloudsupport.services.BusinessException;
 import dominio.arquetipo.persistence.entities.OrdemServico;
 import dominio.arquetipo.persistence.entities.SituacaoOrdemServico;
 import dominio.arquetipo.remotes.notificacoes.enviarNotificacaoEmail.EnviarNotificacaoEmailParams;
 import dominio.arquetipo.remotes.notificacoes.enviarNotificacaoEmail.EnviarNotificacaoEmailRemote;
+import dominio.arquetipo.services.common.ordemServico.FluxoOrdemServicoComponent;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

@@ -1,6 +1,6 @@
 package dominio.arquetipo.services.common.ordemServico;
 
-import cloudsupport.business.BaseComponent;
+import cloudsupport.services.BaseComponent;
 import dominio.arquetipo.persistence.entities.SituacaoOrdemServico;
 import org.springframework.stereotype.Component;
 

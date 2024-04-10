@@ -1,6 +1,6 @@
 package dominio.arquetipo.services.web.executor.pesquisarExecutores.v1;
 
-import cloudsupport.business.BaseService;
+import cloudsupport.services.BaseService;
 import dominio.arquetipo.persistence.entities.Executor;
 import org.springframework.stereotype.Service;
 

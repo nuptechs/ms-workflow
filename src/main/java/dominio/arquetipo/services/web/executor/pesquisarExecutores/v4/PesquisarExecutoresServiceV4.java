@@ -1,7 +1,7 @@
 package dominio.arquetipo.services.web.executor.pesquisarExecutores.v4;
 
-import cloudsupport.business.BaseService;
-import cloudsupport.business.BusinessException;
+import cloudsupport.services.BaseService;
+import cloudsupport.services.BusinessException;
 import cloudsupport.persistence.PageableQuery;
 import dominio.arquetipo.persistence.entities.Executor;
 import org.apache.commons.lang3.StringUtils;

@@ -1,8 +1,8 @@
 package dominio.arquetipo.services.web.ordemServico.gerarOrdemServico.v1;
 
-import cloudsupport.business.BaseService;
-import cloudsupport.business.BusinessException;
-import cloudsupport.business.UidGenerator;
+import cloudsupport.services.BaseService;
+import cloudsupport.services.BusinessException;
+import cloudsupport.services.UidGenerator;
 import dominio.arquetipo.persistence.entities.OrdemServico;
 import dominio.arquetipo.persistence.entities.SituacaoOrdemServico;
 import dominio.arquetipo.remotes.notificacoes.enviarNotificacaoEmail.EnviarNotificacaoEmailParams;

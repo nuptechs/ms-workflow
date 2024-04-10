@@ -1,7 +1,7 @@
 package dominio.arquetipo.services.jobs.exemploBatch5;
 
-import cloudsupport.business.BaseService;
-import cloudsupport.business.job.JobManager;
+import cloudsupport.services.BaseService;
+import cloudsupport.services.jobs.JobManager;
 import org.apache.commons.lang3.RandomUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

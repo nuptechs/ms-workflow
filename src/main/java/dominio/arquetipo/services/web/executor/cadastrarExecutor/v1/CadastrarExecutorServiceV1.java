@@ -1,9 +1,9 @@
 package dominio.arquetipo.services.web.executor.cadastrarExecutor.v1;
 
-import cloudsupport.business.BaseService;
-import cloudsupport.business.BusinessException;
-import cloudsupport.business.UidGenerator;
-import cloudsupport.business.ws.Uid;
+import cloudsupport.services.BaseService;
+import cloudsupport.services.BusinessException;
+import cloudsupport.services.UidGenerator;
+import cloudsupport.services.web.Uid;
 import dominio.arquetipo.persistence.entities.Executor;
 import dominio.arquetipo.persistence.entities.TipoExecutor;
 import dominio.arquetipo.remotes.notificacoes.enviarNotificacaoEmail.EnviarNotificacaoEmailParams;

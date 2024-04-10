@@ -1,7 +1,7 @@
 package dominio.arquetipo.services.web.executor.inativarExecutor.v1;
 
-import cloudsupport.business.BaseService;
-import cloudsupport.business.BusinessException;
+import cloudsupport.services.BaseService;
+import cloudsupport.services.BusinessException;
 import dominio.arquetipo.persistence.entities.Executor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

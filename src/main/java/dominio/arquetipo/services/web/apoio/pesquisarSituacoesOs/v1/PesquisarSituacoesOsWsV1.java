@@ -1,7 +1,7 @@
 package dominio.arquetipo.services.web.apoio.pesquisarSituacoesOs.v1;
 
-import cloudsupport.business.ws.BaseWs;
-import cloudsupport.business.ws.Ws;
+import cloudsupport.services.web.BaseWs;
+import cloudsupport.services.web.Ws;
 import dominio.arquetipo.persistence.entities.SituacaoOrdemServico;
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.web.bind.annotation.GetMapping;

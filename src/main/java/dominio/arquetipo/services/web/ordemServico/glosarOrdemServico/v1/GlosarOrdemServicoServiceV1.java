@@ -1,10 +1,10 @@
 package dominio.arquetipo.services.web.ordemServico.glosarOrdemServico.v1;
 
-import cloudsupport.business.BaseService;
-import cloudsupport.business.BusinessException;
-import dominio.arquetipo.services.common.ordemServico.FluxoOrdemServicoComponent;
+import cloudsupport.services.BaseService;
+import cloudsupport.services.BusinessException;
 import dominio.arquetipo.persistence.entities.OrdemServico;
 import dominio.arquetipo.persistence.entities.SituacaoOrdemServico;
+import dominio.arquetipo.services.common.ordemServico.FluxoOrdemServicoComponent;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

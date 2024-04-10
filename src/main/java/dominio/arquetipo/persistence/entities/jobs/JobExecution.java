@@ -1,7 +1,7 @@
 package dominio.arquetipo.persistence.entities.jobs;
 
-import cloudsupport.business.job.ExecutionStatus;
-import cloudsupport.business.job.ExitStatus;
+import cloudsupport.services.jobs.ExecutionStatus;
+import cloudsupport.services.jobs.ExitStatus;
 import cloudsupport.persistence.BaseGenericEntity;
 import lombok.Getter;
 import lombok.Setter;

@@ -1,7 +1,7 @@
 package dominio.arquetipo.services.jobs.exemploBatch4;
 
-import cloudsupport.business.BaseService;
-import cloudsupport.business.BusinessException;
+import cloudsupport.services.BaseService;
+import cloudsupport.services.BusinessException;
 import org.apache.commons.lang3.RandomUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

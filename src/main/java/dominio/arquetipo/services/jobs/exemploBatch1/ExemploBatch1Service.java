@@ -1,6 +1,6 @@
 package dominio.arquetipo.services.jobs.exemploBatch1;
 
-import cloudsupport.business.BaseService;
+import cloudsupport.services.BaseService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

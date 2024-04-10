@@ -1,6 +1,6 @@
 package dominio.arquetipo.services.jobs.exemploContinuo2;
 
-import cloudsupport.business.BaseService;
+import cloudsupport.services.BaseService;
 import org.apache.commons.lang3.RandomUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
