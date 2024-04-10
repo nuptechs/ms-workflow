@@ -1,0 +1,11 @@
+package empresa.arquetipo.services.web.ordemServico.glosarOrdemServico.v1;
+
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
+public class GlosarOrdemServicoParamsV1 {
+    private String protocolo;
+    private String observacao;
+}

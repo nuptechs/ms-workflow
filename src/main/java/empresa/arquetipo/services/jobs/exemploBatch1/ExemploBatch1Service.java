@@ -1,0 +1,14 @@
+package empresa.arquetipo.services.jobs.exemploBatch1;
+
+import cloudsupport.business.BaseService;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+public class ExemploBatch1Service extends BaseService {
+
+    @Transactional
+    public void processar(long sequence) {
+        logger.info("Processando item " + sequence + "...");
+    }
+}
