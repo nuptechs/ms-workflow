@@ -4,11 +4,33 @@ Este projeto demonstra um exemplo de _backend_ desenvolvido utilizando a arquite
 
 Consulte a documentação <https://bernardo-dias.gitlab.io>, capítulo Microsserviços.
 
-## Como executar a aplicação
+## Pré-requisitos
+
+Pré-requisitos para execução local ou desenvolvimento:
+
+1. Java 11 ou superior
+
+1. Um provedor OIDC
+
+Pré-requisitos para execução via Docker ou publicação de imagem:
+
+1. Docker Engine
+
+   Recomenda-se a distribuição oficial com motor `dockerd` em vez de `containerd`.
+   Kubernetes pode ser desativado.
+
+O Git por padrão converte scripts shell (.sh) de LF para CRLF, o que inviabiliza sua execução.
+Configure o Git conforme:
+
+```sh
+git config core.autocrlf false
+```
+
+## Executando localmente
 
 Via IntelliJ:
 
-- Na aba `Project - Packages`, clique com botão direito na classe `Application`
+- Na aba `Project - Packages`, clique com botão direito na classe `cloudsupport.apigw.Application`
 - Escolha `Run` ou `Debug`.
 
 Via Maven:
@@ -17,16 +39,45 @@ Via Maven:
 ./mvnw spring-boot:run
 ```
 
-## Como utilizar a aplicação
+> Para executar via Docker, utilize os comandos `docker-start/stop.sh` constantes na pasta `docker`.
 
-A documentação dos _endpoints_ REST está disponível na URL do Swagger:
+**Testando esta aplicação:**
 
-- <http://localhost:8080/swagger-ui>
+A documentação OpenAPI dos _endpoints webservice_ está disponível na URL do Swagger:
+
+- <http://localhost:8282/swagger-ui>
 
 Para inspecionar o banco de dados:
 
-- Acesse <http://localhost:8080/h2-console>
+- Acesse <http://localhost:8282/h2-console>
 
 - Informe *JDBC URL*, *Username* e *Password* conforme arquivo `application-local.properties`.
 
 > Esta aplicação de exemplo utiliza um banco de dados local em memória (H2)
+
+## Publicando imagem Docker
+
+O _script_ `docker-deploy.sh` faz o _build_ da imagem Docker, em arquitetura x86, e envia a imagem
+para o _container registry_. O parâmetro único do _script_ é a URI completa da imagem, no
+formato "registry/image:tag".
+
+Exemplo:
+
+```bash
+./docker-deploy.sh registry.gitlab.com/bernardo-dias/registry/cloudsupport-archetype-backend:0001
+```
+
+O _script_ `docker-deploy-ecr.sh` é semelhante ao primeiro, porém adaptado para _push_ para o Amazon ECR.
+
+Exemplo:
+
+```bash
+./docker-deploy-ecr.sh 111222333444.dkr.ecr.us-east-1.amazonaws.com/cloudsupport-archetype-backend:0001 ACCESS_KEY "SECRET_KEY" PROFILE
+```
+
+> É necessário instalar o [AWS CLI 2](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
+>
+> Os parâmetros adicionais `ACCESS_KEY` e `SECRET_KEY` são as credenciais IAM.
+> `PROFILE` é o nome do _profile_ local que será criado para armazenar as credenciais IAM.
+>
+> A região AWS (ex: us-east-1) considerada na autenticação AWS CLI será extraída da URI.

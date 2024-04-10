@@ -6,21 +6,17 @@
     <parent>
         <groupId>cloudsupport</groupId>
         <artifactId>cloudsupport-parent</artifactId>
-        <version>1.3.0</version>
+        <version>1.4.0</version>
+        <relativePath/> <!-- lookup parent from repository -->
     </parent>
-    <groupId>empresa</groupId>
-    <artifactId>arquetipo-service</artifactId>
-    <version>0000</version>
+    <groupId>dominio</groupId>
+    <artifactId>cloudsupport-archetype-backend</artifactId>
+    <version>0001</version>
     <dependencies>
         <dependency> <!-- Demo only -->
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>
             <scope>runtime</scope>
-        </dependency>
-        <dependency> <!-- TODO manter? -->
-            <groupId>pl.tkowalcz.tjahzi</groupId>
-            <artifactId>log4j2-appender-nodep</artifactId>
-            <version>0.9.28</version>
         </dependency>
         <dependency>
             <groupId>commons-validator</groupId>
