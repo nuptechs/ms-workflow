@@ -26,6 +26,7 @@ WORKDIR /app
 COPY pom.xml .
 COPY .mvn ./.mvn
 COPY mvn* .
+RUN chmod +x mvnw
 RUN ./mvnw dependency:resolve
 
 # Copy the app
