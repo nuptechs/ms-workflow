@@ -7,6 +7,7 @@
         <groupId>cloudsupport</groupId>
         <artifactId>cloudsupport-parent</artifactId>
         <version>1.4.0</version>
+        <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>dominio</groupId>
     <artifactId>cloudsupport-archetype-backend</artifactId>
