@@ -2,7 +2,7 @@
 
 Este projeto demonstra um exemplo de _backend_ desenvolvido utilizando a arquitetura `Cloudsupport`.
 
-Consulte a documentação <https://bernardo-dias.gitlab.io>, capítulo Microsserviços.
+Consulte a documentação <https://cloudsupport.dev>, capítulo Microsserviços.
 
 ## Pré-requisitos
 
