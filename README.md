@@ -6,31 +6,27 @@ Consulte a documentação <https://cloudsupport.dev>, capítulo Microsserviços.
 
 ## Pré-requisitos
 
-Pré-requisitos para execução local ou desenvolvimento:
+1. Java 11 ou superior (para execução local)
 
-1. Java 11 ou superior
-
-1. Um provedor OIDC
-
-Pré-requisitos para execução via Docker ou publicação de imagem:
-
-1. Docker Engine
+1. Docker Engine (para publicação de imagem apenas)
 
    Recomenda-se a distribuição oficial com motor `dockerd` em vez de `containerd`.
    Kubernetes pode ser desativado.
 
-O Git por padrão converte scripts shell (.sh) de LF para CRLF, o que inviabiliza sua execução.
-Configure o Git conforme:
+1. Configurar o Git:
 
-```sh
-git config core.autocrlf false
-```
+   O Git por padrão converte scripts shell (.sh) de LF para CRLF, o que inviabiliza sua execução.
+   Configure o Git conforme:
+
+   ```sh
+   git config core.autocrlf false
+   ```
 
 ## Executando localmente
 
 Via IntelliJ:
 
-- Na aba `Project - Packages`, clique com botão direito na classe `cloudsupport.apigw.Application`
+- Na aba `Project - Packages`, clique com botão direito na classe `dominio.arquetipo.Application`
 - Escolha `Run` ou `Debug`.
 
 Via Maven:
