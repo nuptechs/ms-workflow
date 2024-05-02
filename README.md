@@ -63,6 +63,14 @@ Exemplo:
 ./docker-deploy.sh registry.gitlab.com/bernardo-dias/registry/cloudsupport-archetype-backend:0001
 ```
 
+Se a compilação for interrompida, por exemplo via Ctrl+C, pode ser necessário limpar os _caches_ caso 
+ocorrerem erros aleatórios no próximo build:
+
+```bash
+docker builder prune -a -f
+docker buildx prune -a -f
+```
+
 O _script_ `docker-deploy-ecr.sh` é semelhante ao primeiro, porém adaptado para _push_ para o Amazon ECR.
 
 Exemplo:
