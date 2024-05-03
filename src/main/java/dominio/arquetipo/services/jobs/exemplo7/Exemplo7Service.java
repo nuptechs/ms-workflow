@@ -1,4 +1,4 @@
-package dominio.arquetipo.services.jobs.exemploContinuo2;
+package dominio.arquetipo.services.jobs.exemplo7;
 
 import cloudsupport.services.BaseService;
 import org.apache.commons.lang3.RandomUtils;
@@ -11,13 +11,13 @@ import java.util.stream.Collectors;
 import java.util.stream.LongStream;
 
 @Service
-public class ExemploContinuo2Service extends BaseService {
+public class Exemplo7Service extends BaseService {
 
     private int offset = 0;
 
     public Collection<Long> produzirMais() {
         if (RandomUtils.nextInt(1, 10) <= 6) { // 60% de probabilidade
-            logger.info("Produção vazia - o produtor irá dormir por 10s");
+            logger.info("Job 7 teve produção vazia - o produtor irá dormir por 10s");
             return null; // Nulo ou lista vazia são equivalentes
         }
         Collection<Long> itens = LongStream.rangeClosed(1, RandomUtils.nextInt(5,10))
@@ -25,13 +25,13 @@ public class ExemploContinuo2Service extends BaseService {
                 .map(i -> i + offset)
                 .collect(Collectors.toList());
         offset += itens.size();
-        logger.info("Produzindo mais " + itens.size() + " item(ns)...");
+        logger.info("Job 7 produzindo mais " + itens.size() + " item(ns)...");
         return itens;
     }
 
     @Transactional
     public void consumir(Long item) {
-        logger.info("Consumindo item " + item + "...");
+        logger.info("Job 7 consumindo item " + item + "...");
 
         // Simula um tempo de processamento
         try {

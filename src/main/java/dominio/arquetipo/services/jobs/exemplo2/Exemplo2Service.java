@@ -1,4 +1,4 @@
-package dominio.arquetipo.services.jobs.exemploBatch2;
+package dominio.arquetipo.services.jobs.exemplo2;
 
 import cloudsupport.services.BaseService;
 import org.springframework.stereotype.Service;
@@ -10,7 +10,7 @@ import java.util.stream.Collectors;
 import java.util.stream.LongStream;
 
 @Service
-public class ExemploBatch2Service extends BaseService {
+public class Exemplo2Service extends BaseService {
 
     public Collection<Long> produzir() {
         return LongStream.rangeClosed(1, 10).boxed().collect(Collectors.toList());
@@ -18,7 +18,7 @@ public class ExemploBatch2Service extends BaseService {
 
     @Transactional
     public void consumir(Long item) {
-        logger.info("Consumindo item " + item + "...");
+        logger.info("Job 2 consumindo item " + item + "...");
 
         // Simula um tempo de processamento
         try {

@@ -1,4 +1,4 @@
-package dominio.arquetipo.services.jobs.exemploBatch4;
+package dominio.arquetipo.services.jobs.exemplo4;
 
 import cloudsupport.services.BusinessException;
 import cloudsupport.services.jobs.BaseBatchProducerConsumerJob;
@@ -10,13 +10,13 @@ import java.util.Collection;
 
 /**
  * Exemplo de processo produtor-consumidor do tipo batch com tratamento de
- * BusinessException lançado pelo consumido.
+ * BusinessException lançado pelo consumidor.
  */
 @Job
-public class ExemploBatch4Job extends BaseBatchProducerConsumerJob<Long> {
+public class Exemplo4Job extends BaseBatchProducerConsumerJob<Long> {
 
     @Inject
-    private ExemploBatch4Service service;
+    private Exemplo4Service service;
 
     @Override
     protected Collection<Long> produceAll(JobParams jobParams) {
@@ -31,17 +31,17 @@ public class ExemploBatch4Job extends BaseBatchProducerConsumerJob<Long> {
     // O batch não para se o BusinessException for tratado
     @Override
     protected void onConsumerBusinessException(Long item, BusinessException ex) {
-        logger.warn("Erro negocial tratado relativo ao item " + item);
+        logger.warn("Job 4 teve erro negocial tratado relativo ao item " + item);
     }
 
     @Override
     protected void terminate(JobParams jobParams) {
-        logger.info("Processo concluído");
+        logger.info("Job 4 concluído");
     }
 
     @Override
     protected void onStateChange(State state) {
-        logger.info(String.format("Evento %-25s Andamento: %d / %d (%d com erro negocial)",
+        logger.info(String.format("Job 4 evento %-25s andamento: %d / %d (%d com erro negocial)",
                 state.getEvent().toString(),
                 state.getCountItemsConsumed(),
                 state.getCountItemsProduced(),

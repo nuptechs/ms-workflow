@@ -1,4 +1,4 @@
-package dominio.arquetipo.services.jobs.exemploContinuo1;
+package dominio.arquetipo.services.jobs.exemplo6;
 
 import cloudsupport.services.jobs.BaseContinuousProducerConsumerJob;
 import cloudsupport.services.jobs.Job;
@@ -18,12 +18,12 @@ import java.util.Collection;
  * </ul>
  */
 @Job
-public class ExemploContinuo1Job extends BaseContinuousProducerConsumerJob<Long> {
+public class Exemplo6Job extends BaseContinuousProducerConsumerJob<Long> {
 
     @Inject
-    private ExemploContinuo1Service service;
+    private Exemplo6Service service;
 
-    public ExemploContinuo1Job() {
+    public Exemplo6Job() {
         super(3); // threshold: O produceChunk() será chamado se o buffer atingir esse mínimo
     }
 
@@ -39,7 +39,7 @@ public class ExemploContinuo1Job extends BaseContinuousProducerConsumerJob<Long>
 
     @Override
     protected void onStateChange(State state) {
-        logger.info(String.format("Evento %-25s Produzido: %d \tConsumido: %d\tFila: %d\tProcessando: %d",
+        logger.info(String.format("Job 6 evento %-25s produzido: %d \tconsumido: %d\tfila: %d\tprocessando: %d",
                 state.getEvent().toString(),
                 state.getCountItemsProduced(),
                 state.getCountItemsConsumed(),

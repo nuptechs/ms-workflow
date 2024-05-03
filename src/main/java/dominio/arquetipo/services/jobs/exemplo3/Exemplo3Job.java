@@ -1,4 +1,4 @@
-package dominio.arquetipo.services.jobs.exemploBatch3;
+package dominio.arquetipo.services.jobs.exemplo3;
 
 import cloudsupport.services.jobs.BaseBatchProducerConsumerJob;
 import cloudsupport.services.jobs.Job;
@@ -12,10 +12,10 @@ import java.util.Collection;
  * de mudança de estado, que contém totalizadores do andamento do processo.
  */
 @Job
-public class ExemploBatch3Job extends BaseBatchProducerConsumerJob<Long> {
+public class Exemplo3Job extends BaseBatchProducerConsumerJob<Long> {
 
     @Inject
-    private ExemploBatch3Service service;
+    private Exemplo3Service service;
 
     @Override
     protected Collection<Long> produceAll(JobParams jobParams) {
@@ -29,7 +29,7 @@ public class ExemploBatch3Job extends BaseBatchProducerConsumerJob<Long> {
 
     @Override
     protected void onStateChange(State state) {
-        logger.info(String.format("Evento %-25s Andamento: %d / %d",
+        logger.info(String.format("Job 3 evento %-25s andamento: %d / %d",
                 state.getEvent().toString(),
                 state.getCountItemsConsumed(),
                 state.getCountItemsProduced()

@@ -1,4 +1,4 @@
-package dominio.arquetipo.services.jobs.exemploBatch2;
+package dominio.arquetipo.services.jobs.exemplo2;
 
 import cloudsupport.services.jobs.BaseBatchProducerConsumerJob;
 import cloudsupport.services.jobs.Job;
@@ -8,18 +8,18 @@ import javax.inject.Inject;
 import java.util.Collection;
 
 /**
- * Exemplo de processo produtor-consumidor do tipo batch:
+ * Exemplo de processo produtor-consumidor do tipo batch (processa um lote de itens):
  * <ol>
- *     <li>Primeiramente é produzida a lista de elementos a serem processados (consumidos).</li>
- *     <li>Os itens são consumidos de maneira multithread.</li>
+ *     <li>Primeiramente é produzida a lista de elementos a serem processados.</li>
+ *     <li>Os itens são consumidos (processados) de maneira multithread.</li>
  *     <li>Após consumo de todos os itens, é executado o método de término.</li>
  * </ol>
  */
 @Job
-public class ExemploBatch2Job extends BaseBatchProducerConsumerJob<Long> {
+public class Exemplo2Job extends BaseBatchProducerConsumerJob<Long> {
 
     @Inject
-    private ExemploBatch2Service service;
+    private Exemplo2Service service;
 
     @Override
     protected Collection<Long> produceAll(JobParams jobParams) {

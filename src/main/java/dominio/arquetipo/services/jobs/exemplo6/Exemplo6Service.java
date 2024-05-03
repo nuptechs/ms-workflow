@@ -1,4 +1,4 @@
-package dominio.arquetipo.services.jobs.exemploContinuo1;
+package dominio.arquetipo.services.jobs.exemplo6;
 
 import cloudsupport.services.BaseService;
 import org.apache.commons.lang3.RandomUtils;
@@ -11,7 +11,7 @@ import java.util.stream.Collectors;
 import java.util.stream.LongStream;
 
 @Service
-public class ExemploContinuo1Service extends BaseService {
+public class Exemplo6Service extends BaseService {
 
     private int offset = 0;
 
@@ -21,13 +21,13 @@ public class ExemploContinuo1Service extends BaseService {
                 .map(i -> i + offset)
                 .collect(Collectors.toList());
         offset += itens.size();
-        logger.info("Produzindo mais " + itens.size() + " item(ns)...");
+        logger.info("Job 6 produzindo mais " + itens.size() + " item(ns)...");
         return itens;
     }
 
     @Transactional
     public void consumir(Long item) {
-        logger.info("Consumindo item " + item + "...");
+        logger.info("Job 6 consumindo item " + item + "...");
 
         // Simula um tempo de processamento
         try {

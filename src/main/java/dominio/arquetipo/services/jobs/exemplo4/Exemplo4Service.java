@@ -1,22 +1,18 @@
-package dominio.arquetipo.services.jobs.exemploBatch5;
+package dominio.arquetipo.services.jobs.exemplo4;
 
 import cloudsupport.services.BaseService;
-import cloudsupport.services.jobs.JobManager;
+import cloudsupport.services.BusinessException;
 import org.apache.commons.lang3.RandomUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.inject.Inject;
 import java.util.Collection;
 import java.util.Random;
 import java.util.stream.Collectors;
 import java.util.stream.LongStream;
 
 @Service
-public class ExemploBatch5Service extends BaseService {
-
-    @Inject
-    private JobManager jobManager;
+public class Exemplo4Service extends BaseService {
 
     public Collection<Long> produzir() {
         return LongStream.rangeClosed(1, 10).boxed().collect(Collectors.toList());
@@ -24,14 +20,12 @@ public class ExemploBatch5Service extends BaseService {
 
     @Transactional
     public void consumir(Long item) {
-        logger.info("Consumindo item " + item + "...");
+        logger.info("Job 4 consumindo item " + item + "...");
 
-        // Simula que alguma classe solicitou a parada do batch
-        boolean simularStop = RandomUtils.nextInt(0, 100) < 30;
-        if (simularStop) {
-            jobManager.requestStop(jobManager.getRunningJobs().keySet().iterator().next());
-            logger.info("Processo recebeu pedido de stop durante o item " + item);
-        }
+        // Simula um erro de BusinessException com probabilidade de 40%
+        boolean simularBusinessException = RandomUtils.nextInt(0, 100) < 40;
+        if (simularBusinessException)
+            throw new BusinessException("Job 4 obteve erro negocial ao consumir item " + item);
 
         // Simula um tempo de processamento
         try {

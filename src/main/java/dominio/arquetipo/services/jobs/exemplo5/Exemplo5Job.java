@@ -1,4 +1,4 @@
-package dominio.arquetipo.services.jobs.exemploBatch5;
+package dominio.arquetipo.services.jobs.exemplo5;
 
 import cloudsupport.services.jobs.BaseBatchProducerConsumerJob;
 import cloudsupport.services.jobs.Job;
@@ -12,10 +12,10 @@ import java.util.Collection;
  * de parada (Stop Request) durante o processamento.
  */
 @Job
-public class ExemploBatch5Job extends BaseBatchProducerConsumerJob<Long> {
+public class Exemplo5Job extends BaseBatchProducerConsumerJob<Long> {
 
     @Inject
-    private ExemploBatch5Service service;
+    private Exemplo5Service service;
 
     @Override
     protected Collection<Long> produceAll(JobParams jobParams) {
