@@ -18,7 +18,7 @@ public class Exemplo3Service extends BaseService {
 
     @Transactional
     public void consumir(Long item) {
-        logger.info("Job 3 consumindo item " + item + "...");
+        logger.info("Job Exemplo3 consumindo item " + item + "...");
 
         // Simula um tempo de processamento
         try {

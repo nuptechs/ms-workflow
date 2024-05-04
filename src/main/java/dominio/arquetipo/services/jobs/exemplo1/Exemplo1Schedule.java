@@ -18,10 +18,9 @@ import javax.inject.Inject;
 @Schedule
 public class Exemplo1Schedule extends BaseSchedule {
 
-    @Scheduled(fixedRate = 30000) // A cada 30s
+    // A cada 30s
+    @Scheduled(fixedRate = 30000)
     public void schedule() {
-		runJob("Exemplo1",
-                "parametro1=valor1,parametro2=valor2",
-                3);
+		runJob("parametro1=valor1,parametro2=valor2",3);
     }
 }

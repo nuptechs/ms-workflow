@@ -24,13 +24,13 @@ public class Exemplo5Service extends BaseService {
 
     @Transactional
     public void consumir(Long item) {
-        logger.info("Job 5 consumindo item " + item + "...");
+        logger.info("Job Exemplo5 consumindo item " + item + "...");
 
         // Simula que alguma classe solicitou a parada do batch
         boolean simularStop = RandomUtils.nextInt(0, 100) < 30;
         if (simularStop) {
             jobManager.requestStop(jobManager.getRunningJobs().keySet().iterator().next());
-            logger.info("Job 5 recebeu pedido de parada durante processamento do item " + item);
+            logger.info("Job Exemplo5 recebeu pedido de parada durante processamento do item " + item);
         }
 
         // Simula um tempo de processamento

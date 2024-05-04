@@ -20,12 +20,12 @@ public class Exemplo4Service extends BaseService {
 
     @Transactional
     public void consumir(Long item) {
-        logger.info("Job 4 consumindo item " + item + "...");
+        logger.info("Job Exemplo4 consumindo item " + item + "...");
 
         // Simula um erro de BusinessException com probabilidade de 40%
         boolean simularBusinessException = RandomUtils.nextInt(0, 100) < 40;
         if (simularBusinessException)
-            throw new BusinessException("Job 4 obteve erro negocial ao consumir item " + item);
+            throw new BusinessException("Job Exemplo4 obteve erro negocial ao consumir item " + item);
 
         // Simula um tempo de processamento
         try {

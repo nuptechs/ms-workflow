@@ -17,7 +17,7 @@ public class Exemplo7Service extends BaseService {
 
     public Collection<Long> produzirMais() {
         if (RandomUtils.nextInt(1, 10) <= 6) { // 60% de probabilidade
-            logger.info("Job 7 teve produção vazia - o produtor irá dormir por 10s");
+            logger.info("Job Exemplo7 teve produção vazia - o produtor irá dormir por 10s");
             return null; // Nulo ou lista vazia são equivalentes
         }
         Collection<Long> itens = LongStream.rangeClosed(1, RandomUtils.nextInt(5,10))
@@ -25,13 +25,13 @@ public class Exemplo7Service extends BaseService {
                 .map(i -> i + offset)
                 .collect(Collectors.toList());
         offset += itens.size();
-        logger.info("Job 7 produzindo mais " + itens.size() + " item(ns)...");
+        logger.info("Job Exemplo7 produzindo mais " + itens.size() + " item(ns)...");
         return itens;
     }
 
     @Transactional
     public void consumir(Long item) {
-        logger.info("Job 7 consumindo item " + item + "...");
+        logger.info("Job Exemplo7 consumindo item " + item + "...");
 
         // Simula um tempo de processamento
         try {

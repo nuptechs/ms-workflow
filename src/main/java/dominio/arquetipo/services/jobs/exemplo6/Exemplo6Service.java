@@ -21,13 +21,13 @@ public class Exemplo6Service extends BaseService {
                 .map(i -> i + offset)
                 .collect(Collectors.toList());
         offset += itens.size();
-        logger.info("Job 6 produzindo mais " + itens.size() + " item(ns)...");
+        logger.info("Job Exemplo6 produzindo mais " + itens.size() + " item(ns)...");
         return itens;
     }
 
     @Transactional
     public void consumir(Long item) {
-        logger.info("Job 6 consumindo item " + item + "...");
+        logger.info("Job Exemplo6 consumindo item " + item + "...");
 
         // Simula um tempo de processamento
         try {

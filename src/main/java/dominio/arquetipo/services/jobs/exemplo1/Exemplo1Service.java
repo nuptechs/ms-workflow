@@ -12,9 +12,6 @@ public class Exemplo1Service extends BaseService {
 
     @Transactional
     public void processar(Map<String, String> params, long sequence) {
-
-        // Apenas emite um log
-        logger.info("Job 1 processando iteração " + sequence +
-                " com parâmetros " + StringUtils.join("; ", params));
+        logger.info("Job Exemplo1 processando iteração " + sequence);
     }
 }

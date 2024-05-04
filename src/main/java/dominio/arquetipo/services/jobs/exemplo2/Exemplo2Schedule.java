@@ -13,10 +13,17 @@ import org.springframework.scheduling.annotation.Scheduled;
 @Schedule
 public class Exemplo2Schedule extends BaseSchedule {
 
-    @Scheduled(cron = "* 0/4 * * * ?") // Minuto 0 de cada hora e repete a cada 4min.
+    // Minuto 0 de cada hora e repete a cada 4min.
+    //
+    // Atenção: Cuidado com a primeira posição da Cron! Se for "*", significa que a Cron está
+    // ativa durante todos os segundos do minuto, fazendo o Job ser executado repetidamente
+    // até que a Cron se torne inativa (final do minuto).
+    //
+    // Sobre Cron no Spring:
+    // https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/scheduling/support/CronExpression.html
+    @Scheduled(cron = "0 0/4 * * * *")
     public void schedule() {
-        runJob("Exemplo2",
-                null,
-                3);
+        runJob(3);
     }
+
 }
