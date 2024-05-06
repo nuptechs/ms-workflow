@@ -42,7 +42,7 @@ public class Exemplo4Job extends BaseProducerConsumerJob<Long> {
         return 10;
     }
 
-    // Nova produção ocorrerá se a fila estive igual ou abaixo deste threshold. A implementação
+    // Nova produção ocorrerá se a fila estiver igual ou abaixo deste threshold. A implementação
     // deste método é opcional. O valor padrão é 1.
     @Override
     protected int queueThreshold() {
