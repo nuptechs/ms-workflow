@@ -24,6 +24,6 @@ public class Exemplo2Service extends BaseService {
         try {
             Thread.sleep(100 + (new Random()).nextInt(1900));
         }
-        catch (Exception e) {}
+        catch (InterruptedException e) {}
     }
 }

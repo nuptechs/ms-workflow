@@ -8,10 +8,9 @@ import cloudsupport.services.jobs.RepeatStatus;
 import javax.inject.Inject;
 
 /**
- * Exemplo de processo simples, iterado, e com recebimento de parâmetros.
- * <p>
- * A iteração pode ser multithread, então cuidado com variáveis de classe.
- * </p>
+ * <p>Exemplo de processo simples, iterado, e com recebimento de parâmetros.</p>
+ *
+ * <p>A iteração pode ser multithread, então cuidado com variáveis de classe.</p>
  */
 @Job
 public class Exemplo1Job extends BaseJob {
@@ -27,7 +26,6 @@ public class Exemplo1Job extends BaseJob {
             return RepeatStatus.FINISHED;
         }
         else {
-
             // Executa a lógica de negócio
             service.processar(parameters.getParamList(), sequence);
 

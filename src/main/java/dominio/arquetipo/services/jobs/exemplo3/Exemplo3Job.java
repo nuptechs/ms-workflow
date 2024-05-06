@@ -1,6 +1,7 @@
 package dominio.arquetipo.services.jobs.exemplo3;
 
-import cloudsupport.services.jobs.BaseBatchProducerConsumerJob;
+import cloudsupport.services.BusinessException;
+import cloudsupport.services.jobs.BaseProducerConsumerJob;
 import cloudsupport.services.jobs.Job;
 import cloudsupport.services.jobs.JobParams;
 
@@ -8,17 +9,19 @@ import javax.inject.Inject;
 import java.util.Collection;
 
 /**
- * Exemplo de processo produtor-consumidor do tipo batch com implementação do evento
- * de mudança de estado, que contém totalizadores do andamento do processo.
+ * <p>Exemplo de processo produtor-consumidor que trata BusinessException lançado pelo
+ * consumidor. Nesse caso, como o erro é tratado, o processo continua consumindo os
+ * demais itens produzidos. Foi implementado o evento onStateChange para fazer log
+ * do andamento e exemplificar esse recurso.</p>
  */
 @Job
-public class Exemplo3Job extends BaseBatchProducerConsumerJob<Long> {
+public class Exemplo3Job extends BaseProducerConsumerJob<Long> {
 
     @Inject
     private Exemplo3Service service;
 
     @Override
-    protected Collection<Long> produceAll(JobParams jobParams) {
+    protected Collection<Long> produce(JobParams jobParams) {
         return service.produzir();
     }
 
@@ -27,12 +30,24 @@ public class Exemplo3Job extends BaseBatchProducerConsumerJob<Long> {
         service.consumir(item);
     }
 
+    // O batch não para se o BusinessException for tratado
+    @Override
+    protected void onConsumerBusinessException(Long item, BusinessException ex) {
+        logger.warn("Job Exemplo3 teve erro negocial tratado relativo ao item " + item);
+    }
+
+    @Override
+    protected void terminate(JobParams jobParams) {
+        logger.info("Job Exemplo3 concluído");
+    }
+
     @Override
     protected void onStateChange(State state) {
-        logger.info(String.format("Job 3 evento %-25s andamento: %d / %d",
+        logger.info(String.format("Job Exemplo3 evento %-25s andamento: %d / %d (%d com erro negocial)",
                 state.getEvent().toString(),
                 state.getCountItemsConsumed(),
-                state.getCountItemsProduced()
+                state.getCountItemsProduced(),
+                state.getCountItemsConsumedWithErrorHandled()
         ));
     }
 }

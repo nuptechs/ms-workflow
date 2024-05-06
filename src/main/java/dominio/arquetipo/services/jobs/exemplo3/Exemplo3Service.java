@@ -1,6 +1,8 @@
 package dominio.arquetipo.services.jobs.exemplo3;
 
 import cloudsupport.services.BaseService;
+import cloudsupport.services.BusinessException;
+import org.apache.commons.lang3.RandomUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -19,6 +21,11 @@ public class Exemplo3Service extends BaseService {
     @Transactional
     public void consumir(Long item) {
         logger.info("Job Exemplo3 consumindo item " + item + "...");
+
+        // Simula um erro de BusinessException com probabilidade de 40%
+        boolean simularBusinessException = RandomUtils.nextInt(0, 100) < 40;
+        if (simularBusinessException)
+            throw new BusinessException("Job Exemplo3 obteve erro negocial ao consumir item " + item);
 
         // Simula um tempo de processamento
         try {

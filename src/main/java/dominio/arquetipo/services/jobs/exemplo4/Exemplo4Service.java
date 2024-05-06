@@ -1,7 +1,6 @@
 package dominio.arquetipo.services.jobs.exemplo4;
 
 import cloudsupport.services.BaseService;
-import cloudsupport.services.BusinessException;
 import org.apache.commons.lang3.RandomUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -14,22 +13,25 @@ import java.util.stream.LongStream;
 @Service
 public class Exemplo4Service extends BaseService {
 
+    private int offset = 0;
+
     public Collection<Long> produzir() {
-        return LongStream.rangeClosed(1, 10).boxed().collect(Collectors.toList());
+        Collection<Long> itens = LongStream.rangeClosed(1, RandomUtils.nextInt(0,5))
+                .boxed()
+                .map(i -> i + offset)
+                .collect(Collectors.toList());
+        offset += itens.size();
+        logger.info("Job Exemplo4 produzindo mais " + itens.size() + " item(ns)...");
+        return itens;
     }
 
     @Transactional
     public void consumir(Long item) {
         logger.info("Job Exemplo4 consumindo item " + item + "...");
 
-        // Simula um erro de BusinessException com probabilidade de 40%
-        boolean simularBusinessException = RandomUtils.nextInt(0, 100) < 40;
-        if (simularBusinessException)
-            throw new BusinessException("Job Exemplo4 obteve erro negocial ao consumir item " + item);
-
         // Simula um tempo de processamento
         try {
-            Thread.sleep(100 + (new Random()).nextInt(3900));
+            Thread.sleep(1000 + (new Random()).nextInt(7000));
         }
         catch (Exception e) {}
     }

@@ -1,25 +1,56 @@
 package dominio.arquetipo.services.jobs.exemplo4;
 
-import cloudsupport.services.BusinessException;
-import cloudsupport.services.jobs.BaseBatchProducerConsumerJob;
+import cloudsupport.services.jobs.BaseProducerConsumerJob;
 import cloudsupport.services.jobs.Job;
 import cloudsupport.services.jobs.JobParams;
+import cloudsupport.services.jobs.JobManager;
 
 import javax.inject.Inject;
 import java.util.Collection;
 
 /**
- * Exemplo de processo produtor-consumidor do tipo batch com tratamento de
- * BusinessException lançado pelo consumidor.
+ * <p>Exemplo de processo produtor-consumidor no modo "infinito" (nunca termina).
+ * Neste exemplo, ocorrerá a produção mais itens sempre que a fila de processamento
+ * ficar abaixo de um "threshold". Foi implementado o evento onStateChange para fazer log
+ * do andamento da fila (buffer).</p>
+ *
+ * <p>É possível parar o processo via API Java {@link JobManager#requestStop(long)} ou
+ * via endpoint do Actuator, ex:
+ * <pre>http://localhost:8282/actuator/cloudsupportjobs/stop?instanceUid=Xxxx</pre></p>
+ *
+ * <p>O instanceUid pode ser obtido a partir do log no console, via API Java
+ * {@link JobManager#listRunningJobs()} ou via endpoint do Actuator:
+ * <pre>http://localhost:8282/actuator/cloudsupportjobs/registry</pre></p>
  */
 @Job
-public class Exemplo4Job extends BaseBatchProducerConsumerJob<Long> {
+public class Exemplo4Job extends BaseProducerConsumerJob<Long> {
 
     @Inject
     private Exemplo4Service service;
 
+    // Habilita o modo "infinito"
     @Override
-    protected Collection<Long> produceAll(JobParams jobParams) {
+    protected boolean shouldProduceMore() {
+        return true;
+    }
+
+    // Se eventualmente o método produzir retornar nulo ou lista vazia, o motor de jobs
+    // tentará produzir novamente após este delay (10 segundos). A implementação deste método
+    // é opcional. Por padrão são 5 segundos.
+    @Override
+    protected int productionRetryDelay() {
+        return 10;
+    }
+
+    // Nova produção ocorrerá se a fila estive igual ou abaixo deste threshold. A implementação
+    // deste método é opcional. O valor padrão é 1.
+    @Override
+    protected int queueThreshold() {
+        return 3;
+    }
+
+    @Override
+    protected Collection<Long> produce(JobParams jobParams) {
         return service.produzir();
     }
 
@@ -28,24 +59,14 @@ public class Exemplo4Job extends BaseBatchProducerConsumerJob<Long> {
         service.consumir(item);
     }
 
-    // O batch não para se o BusinessException for tratado
-    @Override
-    protected void onConsumerBusinessException(Long item, BusinessException ex) {
-        logger.warn("Job 4 teve erro negocial tratado relativo ao item " + item);
-    }
-
-    @Override
-    protected void terminate(JobParams jobParams) {
-        logger.info("Job 4 concluído");
-    }
-
     @Override
     protected void onStateChange(State state) {
-        logger.info(String.format("Job 4 evento %-25s andamento: %d / %d (%d com erro negocial)",
+        logger.info(String.format("Job Exemplo4 evento %-25s produzido: %d \tconsumido: %d\tfila: %d\tprocessando: %d",
                 state.getEvent().toString(),
-                state.getCountItemsConsumed(),
                 state.getCountItemsProduced(),
-                state.getCountItemsConsumedWithErrorHandled()
+                state.getCountItemsConsumed(),
+                state.getCurrentQueueSize(),
+                state.getCurrentProcessingCount()
         ));
     }
 }
