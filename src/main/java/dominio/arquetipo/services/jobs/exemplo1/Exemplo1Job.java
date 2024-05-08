@@ -21,13 +21,13 @@ public class Exemplo1Job extends BaseJob {
     @Override
     protected RepeatStatus execute(JobParams parameters, long sequence) {
 
-        // Para o processo após 10 iteracoes
+        // Para o processo após 10 iterações
         if (sequence > 10) {
             return RepeatStatus.FINISHED;
         }
         else {
             // Executa a lógica de negócio
-            service.processar(parameters.getParamList(), sequence);
+            service.processar(parameters.getParamMap(), sequence);
 
             return RepeatStatus.CONTINUABLE;
         }

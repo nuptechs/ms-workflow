@@ -14,13 +14,26 @@ import java.util.Collection;
  * ficar abaixo de um "threshold". Foi implementado o evento onStateChange para fazer log
  * do andamento da fila (buffer).</p>
  *
- * <p>É possível parar o processo via API Java {@link JobManager#requestStop(long)} ou
- * via endpoint do Actuator, ex:
- * <pre>http://localhost:8282/actuator/cloudsupportjobs/stop?instanceUid=Xxxx</pre></p>
+ * <p>Para gerenciar os processos via API Java:</p>
+ * <ul>
+ *     <li>{@link JobManager#start(String, String, int)}</li>
+ *     <li>{@link JobManager#requestStop(long)}</li>
+ *     <li>{@link JobManager#listRunningJobs()}</li>
+ *     <li>{@link JobManager#wakeUp(long)}</li>
+ *     <li>{@link JobManager#awaitTermination(long)}</li>
+ *     <li>Consulte o manual do Cloudsupport ou JavaDoc para mais opções</li>
+ * </ul>
  *
- * <p>O instanceUid pode ser obtido a partir do log no console, via API Java
- * {@link JobManager#listRunningJobs()} ou via endpoint do Actuator:
- * <pre>http://localhost:8282/actuator/cloudsupportjobs/registry</pre></p>
+ * <p>Para gerenciar os processos via Actuator:</p>
+ * <ul>
+ *     <li><a href="#">http://localhost:8282/actuator/cloudsupportjobs/start?jobName=Xxxx&jobParams=Yyyy&concurrency=K</a></li>
+ *     <li><a href="#">http://localhost:8282/actuator/cloudsupportjobs/stop?instanceUid=Xxxx</a></li>
+ *     <li><a href="#">http://localhost:8282/actuator/cloudsupportjobs/running</a></li>
+ *     <li><a href="#">http://localhost:8282/actuator/cloudsupportjobs/wakeup?jobName=Xxxx</a></li>
+ *     <li><a href="#">http://localhost:8282/actuator/cloudsupportjobs/configurations</a></li>
+ *     <li><a href="#">http://localhost:8282/actuator/cloudsupportjobs/configuration?jobName=Xxxx&key=scheduling&value=false</a></li>
+ *     <li>Consulte o manual do Cloudsupport para mais opções</li>
+ * </ul>
  */
 @Job
 public class Exemplo4Job extends BaseProducerConsumerJob<Long> {
