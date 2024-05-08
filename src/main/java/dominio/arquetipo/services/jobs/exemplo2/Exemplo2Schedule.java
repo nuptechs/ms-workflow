@@ -24,5 +24,4 @@ public class Exemplo2Schedule extends BaseSchedule {
     public void schedule() {
         runJob(3);
     }
-
 }
