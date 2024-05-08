@@ -51,6 +51,19 @@ Para inspecionar o banco de dados:
 
 > Esta aplicação de exemplo utiliza um banco de dados local em memória (H2)
 
+Para testar os _jobs_:
+
+- Descomente as anotações de agendamento `@Scheduled` nas classes com sufixo `Schedule`, ou:
+
+- Utilize a API Java disponível na classe `JobManager`, que pode ser injetada na class `main`, ou:
+
+- Utilize a API _webservice_ disponível via Actuator, por exemplo:
+
+    - Iniciar um Job: <http://localhost:8282/actuator/cloudsupportjobs/start?jobName=Exemplo4&concurrency=4>
+    - Listar os Jobs em andamento: <http://localhost:8282/actuator/cloudsupportjobs/running>
+    - Parar um Job: <http://localhost:8282/actuator/cloudsupportjobs/stop?instanceUid=Xxxx>
+    - Consulte o manual do Cloudsupport para mais opções
+  
 ## Publicando imagem Docker
 
 O _script_ `docker-deploy.sh` faz o _build_ da imagem Docker, em arquitetura x86, e envia a imagem
