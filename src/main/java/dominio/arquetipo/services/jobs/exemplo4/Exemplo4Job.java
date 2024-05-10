@@ -74,12 +74,14 @@ public class Exemplo4Job extends BaseProducerConsumerJob<Long> {
 
     @Override
     protected void onStateChange(State state) {
-        logger.info(String.format("Job Exemplo4 evento %-25s produzido: %d \tconsumido: %d\tfila: %d\tprocessando: %d",
-                state.getEvent().toString(),
-                state.getCountItemsProduced(),
-                state.getCountItemsConsumed(),
-                state.getCurrentQueueSize(),
-                state.getCurrentProcessingCount()
-        ));
+        if (state.getEvent() == Event.ITEM_DISPATCHED || state.getEvent() == Event.ITEM_CONSUMED) {
+            logger.info(String.format("Job Exemplo4 evento %-25s produzido: %d \tconsumido: %d\tfila: %d\tprocessando: %d",
+                    state.getEvent().toString(),
+                    state.getCountItemsProduced(),
+                    state.getCountItemsConsumed(),
+                    state.getCurrentQueueSize(),
+                    state.getCurrentProcessingCount()
+            ));
+        }
     }
 }

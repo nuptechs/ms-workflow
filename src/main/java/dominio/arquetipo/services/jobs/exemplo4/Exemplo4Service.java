@@ -2,6 +2,7 @@ package dominio.arquetipo.services.jobs.exemplo4;
 
 import cloudsupport.services.BaseService;
 import org.apache.commons.lang3.RandomUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,6 +17,7 @@ public class Exemplo4Service extends BaseService {
     private int offset = 0;
 
     public Collection<Long> produzir() {
+        // Produz uma lista com certa probabilidade de produzir 0 itens
         Collection<Long> itens = LongStream.rangeClosed(1, RandomUtils.nextInt(0,5))
                 .boxed()
                 .map(i -> i + offset)
@@ -27,8 +29,6 @@ public class Exemplo4Service extends BaseService {
 
     @Transactional
     public void consumir(Long item) {
-        logger.info("Job Exemplo4 consumindo item " + item + "...");
-
         // Simula um tempo de processamento
         try {
             Thread.sleep(1000 + (new Random()).nextInt(7000));

@@ -16,6 +16,6 @@ public class Exemplo4Schedule extends BaseSchedule {
 
     //@Scheduled(fixedDelay = 30000)
     public void schedule() {
-		runJob(4);
+		runJob(5);
     }
 }

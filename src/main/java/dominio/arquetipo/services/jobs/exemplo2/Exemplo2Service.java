@@ -19,11 +19,5 @@ public class Exemplo2Service extends BaseService {
     @Transactional
     public void consumir(Long item) {
         logger.info("Job Exemplo2 consumindo item " + item + "...");
-
-        // Simula um tempo de processamento
-        try {
-            Thread.sleep(100 + (new Random()).nextInt(1900));
-        }
-        catch (InterruptedException e) {}
     }
 }

@@ -43,11 +43,13 @@ public class Exemplo3Job extends BaseProducerConsumerJob<Long> {
 
     @Override
     protected void onStateChange(State state) {
-        logger.info(String.format("Job Exemplo3 evento %-25s andamento: %d / %d (%d com erro negocial)",
-                state.getEvent().toString(),
-                state.getCountItemsConsumed(),
-                state.getCountItemsProduced(),
-                state.getCountItemsConsumedWithErrorHandled()
-        ));
+        if (state.getEvent() == Event.ITEM_CONSUMED) {
+            logger.info(String.format("Job Exemplo3 evento %-25s andamento: %d / %d (%d com erro negocial)",
+                    state.getEvent().toString(),
+                    state.getCountItemsConsumed(),
+                    state.getCountItemsProduced(),
+                    state.getCountItemsConsumedWithErrorHandled()
+            ));
+        }
     }
 }

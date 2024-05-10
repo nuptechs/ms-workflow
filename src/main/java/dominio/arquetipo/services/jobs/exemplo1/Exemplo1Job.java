@@ -25,11 +25,9 @@ public class Exemplo1Job extends BaseJob {
         if (sequence > 10) {
             return RepeatStatus.FINISHED;
         }
-        else {
-            // Executa a lógica de negócio
-            service.processar(parameters.getParamMap(), sequence);
 
-            return RepeatStatus.CONTINUABLE;
-        }
+        // Executa a lógica de negócio
+        service.processar(parameters.getParamMap(), sequence);
+        return RepeatStatus.CONTINUABLE;
     }
 }

@@ -22,6 +22,6 @@ public class Exemplo2Schedule extends BaseSchedule {
 
     //@Scheduled(cron = "0 0/4 * * * *")
     public void schedule() {
-        runJob(3);
+        runJob(5);
     }
 }
