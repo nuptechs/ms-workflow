@@ -17,6 +17,6 @@ public class ReativarExecutorWsV1 extends BaseWs {
     @PostMapping
     @Operation(summary = "Permite que novas OS possam ser encaminhadas para o Executor")
     public void reativar(@RequestBody ReativarExecutorParamsV1 params) {
-        serviceV1.renativar(params);
+        serviceV1.reativar(params);
     }
 }

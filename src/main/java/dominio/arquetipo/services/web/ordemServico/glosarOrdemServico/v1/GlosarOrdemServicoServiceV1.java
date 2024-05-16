@@ -26,10 +26,9 @@ public class GlosarOrdemServicoServiceV1 extends BaseService {
                 .orElseThrow(() -> new BusinessException("Ordem de Serviço não encontrada"));
         SituacaoOrdemServico atual = os.getSituacaoOrdemServico();
 
-        // Evita erro se repetição do request (idempotência)
-        if (os.getDataGlosa() != null && atual == SituacaoOrdemServico.GLOSADA
-                && Objects.equals(os.getObservacaoGlosa(), params.getObservacao()))
-            return;
+        // Valida repetição
+        if (atual == SituacaoOrdemServico.GLOSADA)
+            throw new BusinessException("Ordem de Serviço já foi glosada");
 
         // Valida o fluxo
         if (!(fluxoComponent.getDestinos(atual).contains(SituacaoOrdemServico.GLOSADA))) {

@@ -39,11 +39,9 @@ public class EncaminharOrdemServicoServiceV1 extends BaseService {
                 .orElseThrow(() -> new BusinessException("Executor não encontrado"));
         SituacaoOrdemServico atual = os.getSituacaoOrdemServico();
 
-        // Evita erro se repetição do request (idempotência)
-        if (os.getDataExecucao() != null && atual == SituacaoOrdemServico.EM_ANDAMENTO
-                && Objects.equals(os.getExecutor(),executor)
-                && Objects.equals(os.getObservacaoEncaminhamento(), params.getObservacao()))
-            return;
+        // Valida repetição
+        if (atual == SituacaoOrdemServico.EM_ANDAMENTO && Objects.equals(os.getExecutor(),executor))
+            throw new BusinessException("Ordem de Serviço já foi encaminhada para o executor informado");
 
         // Valida o fluxo
         if (!(fluxoComponent.getDestinos(atual).contains(SituacaoOrdemServico.EM_ANDAMENTO))) {

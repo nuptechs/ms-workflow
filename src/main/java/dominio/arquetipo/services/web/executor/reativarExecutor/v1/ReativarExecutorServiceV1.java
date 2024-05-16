@@ -10,7 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class ReativarExecutorServiceV1 extends BaseService {
 
     @Transactional
-    public void renativar(ReativarExecutorParamsV1 params) {
+    public void reativar(ReativarExecutorParamsV1 params) {
 
         // Pesquisa o executor
         Executor executor = findByUid(Executor.class, params.getUid())

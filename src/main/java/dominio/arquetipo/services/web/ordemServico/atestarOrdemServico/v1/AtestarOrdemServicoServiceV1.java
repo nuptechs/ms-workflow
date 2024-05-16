@@ -25,9 +25,9 @@ public class AtestarOrdemServicoServiceV1 extends BaseService {
                 .orElseThrow(() -> new BusinessException("Ordem de Serviço não encontrada"));
         SituacaoOrdemServico atual = os.getSituacaoOrdemServico();
 
-        // Evita erro se repetição do request (idempotência)
-        if (os.getDataAteste() != null && atual == SituacaoOrdemServico.ATESTADA)
-            return;
+        // Valida repetição
+        if (atual == SituacaoOrdemServico.ATESTADA)
+            throw new BusinessException("Ordem de Serviço já foi atestada");
 
         // Valida o fluxo
         if (!(fluxoComponent.getDestinos(atual).contains(SituacaoOrdemServico.ATESTADA))) {

@@ -29,9 +29,9 @@ public class ExecutarOrdemServicoServiceV1 extends BaseService {
                 .orElseThrow(() -> new BusinessException("Ordem de Serviço não encontrada"));
         SituacaoOrdemServico atual = os.getSituacaoOrdemServico();
 
-        // Evita erro se repetição do request (idempotência)
-        if (os.getDataExecucao() != null && atual == SituacaoOrdemServico.EXECUTADA)
-            return;
+        // Valida repetição
+        if (atual == SituacaoOrdemServico.EXECUTADA)
+            throw new BusinessException("Ordem de Serviço já foi marcada como executada");
 
         // Valida o fluxo
         if (!(fluxoComponent.getDestinos(atual).contains(SituacaoOrdemServico.EXECUTADA))) {

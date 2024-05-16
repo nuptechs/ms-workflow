@@ -36,10 +36,9 @@ public class CancelarOrdemServicoServiceV1 extends BaseService {
                 .orElseThrow(() -> new BusinessException("Ordem de Serviço não encontrada"));
         SituacaoOrdemServico atual = os.getSituacaoOrdemServico();
 
-        // Evita erro se repetição do request (idempotência)
-        if (os.getDataCancelamento() != null && atual == SituacaoOrdemServico.CANCELADA
-                && Objects.equals(os.getMotivoCancelamento(), mc))
-            return;
+        // Valida repetição
+        if (atual == SituacaoOrdemServico.CANCELADA)
+            throw new BusinessException("Ordem de Serviço já foi cancelada");
 
         // Valida o fluxo
         if (!fluxo.getDestinos(atual).contains(SituacaoOrdemServico.CANCELADA))
