@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.4.xsd">
+
+    <changeSet id="CloudsupportJobs" author="bernardo.dias@gmail.com">
+        <createTable tableName="JobInstance">
+            <column name="uid" type="BIGINT">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="jobName" type="VARCHAR(255)"/>
+            <column name="jobParams" type="VARCHAR(255)"/>
+            <column name="concurrency" type="INT"/>
+        </createTable>
+        <createTable tableName="JobParam">
+            <column name="jobInstance_uid" type="BIGINT"/>
+            <column name="key" type="VARCHAR(255)"/>
+            <column name="value" type="VARCHAR(255)"/>
+        </createTable>
+        <createTable tableName="JobExecution">
+            <column name="uid" type="BIGINT">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="jobInstance_uid" type="BIGINT"/>
+            <column name="executionStatus" type="VARCHAR(255)"/>
+            <column name="startDate" type="TIMESTAMP"/>
+            <column name="lastRepeatDate" type="TIMESTAMP"/>
+            <column name="stopRequestDate" type="TIMESTAMP"/>
+            <column name="terminationDate" type="TIMESTAMP"/>
+            <column name="repeatCount" type="BIGINT"/>
+            <column name="exitStatus" type="VARCHAR(255)"/>
+            <column name="exitMessage" type="VARCHAR(255)"/>
+            <column name="errorDetails" type="CLOB"/>
+        </createTable>
+        <createTable tableName="JobConfigurations">
+            <column name="jobName" type="VARCHAR(255)">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="configurations" type="VARCHAR(255)"/>
+            <column name="lastUpdate" type="TIMESTAMP"/>
+        </createTable>
+        <addForeignKeyConstraint constraintName="fk_JobParam_JobInstance"
+                                 baseTableName="JobParam" baseColumnNames="jobInstance_uid"
+                                 referencedTableName="JobInstance" referencedColumnNames="uid"/>
+        <addForeignKeyConstraint constraintName="fk_JobExecution_JobInstance"
+                                 baseTableName="JobExecution" baseColumnNames="jobInstance_uid"
+                                 referencedTableName="JobInstance" referencedColumnNames="uid"/>
+    </changeSet>
+</databaseChangeLog>
