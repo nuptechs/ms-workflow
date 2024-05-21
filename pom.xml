@@ -23,12 +23,12 @@
             <artifactId>commons-validator</artifactId>
             <version>1.8.0</version>
         </dependency>
-        <dependency>
+        <dependency> <!-- Liquibase -->
             <groupId>org.liquibase</groupId>
             <artifactId>liquibase-core</artifactId>
             <version>4.27.0</version>
         </dependency>
-        <dependency> <!-- Required by liquibase -->
+        <dependency> <!-- Required by Liquibase -->
             <groupId>org.yaml</groupId>
             <artifactId>snakeyaml</artifactId>
             <version>2.2</version>
