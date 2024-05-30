@@ -15,7 +15,7 @@ public class PesquisarOrdensServicoWsV2 extends BaseWs {
 
     @GetMapping
     @Operation(summary = "Lista todas as Ordens de Serviço (exemplo Java 7)")
-    public PesquisarOrdensServicoRetornoV2 pesquisar2() {
+    public PesquisarOrdensServicoRetornoV2 pesquisar() {
         return serviceV2.pesquisar();
     }
 }

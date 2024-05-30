@@ -3,6 +3,7 @@ package dominio.arquetipo.services.web.ordemServico.pesquisarOrdensServico.v3;
 import cloudsupport.services.web.BaseWs;
 import cloudsupport.services.web.Ws;
 import io.swagger.v3.oas.annotations.Operation;
+import org.springdoc.api.annotations.ParameterObject;
 import org.springframework.web.bind.annotation.GetMapping;
 
 import javax.inject.Inject;
@@ -33,7 +34,7 @@ public class PesquisarOrdensServicoWsV3 extends BaseWs {
                     "<li>dataAbertura</li>" +
                     "<li>dataExecucao</li>" +
                     "</ul>")
-    public PesquisarOrdensServicoRetornoV3 pesquisar3(PesquisarOrdensServicoParamsV3 params) {
+    public PesquisarOrdensServicoRetornoV3 pesquisar(@ParameterObject PesquisarOrdensServicoParamsV3 params) {
         return serviceV3.pesquisar(params);
     }
 }

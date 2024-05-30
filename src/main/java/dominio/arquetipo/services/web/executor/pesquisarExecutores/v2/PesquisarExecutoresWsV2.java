@@ -3,6 +3,7 @@ package dominio.arquetipo.services.web.executor.pesquisarExecutores.v2;
 import cloudsupport.services.web.BaseWs;
 import cloudsupport.services.web.Ws;
 import io.swagger.v3.oas.annotations.Operation;
+import org.springdoc.api.annotations.ParameterObject;
 import org.springframework.web.bind.annotation.GetMapping;
 
 import javax.inject.Inject;
@@ -32,7 +33,7 @@ public class PesquisarExecutoresWsV2 extends BaseWs {
                     "<li>nome</li>" +
                     "<li>dataInativacao</li>" +
                     "</ul>")
-    public PesquisarExecutoresRetornoV2 pesquisar2(PesquisarExecutoresParamsV2 params) {
+    public PesquisarExecutoresRetornoV2 pesquisar(@ParameterObject PesquisarExecutoresParamsV2 params) {
         return serviceV2.pesquisar(params);
     }
 }
