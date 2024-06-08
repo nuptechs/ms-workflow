@@ -1,5 +1,6 @@
 package dominio.arquetipo.services.web.executor.pesquisarExecutores.v1;
 
+import cloudsupport.security.HasAuthority;
 import cloudsupport.services.web.BaseWs;
 import cloudsupport.services.web.Ws;
 import io.swagger.v3.oas.annotations.Operation;
@@ -14,6 +15,7 @@ public class PesquisarExecutoresWsV1 extends BaseWs {
 
     @GetMapping
     @Operation(summary = "Lista todos os Executores")
+    @HasAuthority("atend")
     public PesquisarExecutoresRetornoV1 pesquisar() {
         return serviceV1.pesquisar();
     }

@@ -4,6 +4,7 @@ import cloudsupport.services.web.BaseWs;
 import cloudsupport.services.web.Ws;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.inject.Inject;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
@@ -15,7 +16,7 @@ public class ReativarExecutorWsV1 extends BaseWs {
 
     @PostMapping
     @Operation(summary = "Permite que novas OS possam ser encaminhadas para o Executor")
-    public void reativar(@RequestBody ReativarExecutorParamsV1 params) {
+    public void reativar(@Valid @RequestBody ReativarExecutorParamsV1 params) {
         serviceV1.reativar(params);
     }
 }

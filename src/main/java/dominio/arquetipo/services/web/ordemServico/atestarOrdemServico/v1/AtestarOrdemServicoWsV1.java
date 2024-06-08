@@ -4,6 +4,7 @@ import cloudsupport.services.web.BaseWs;
 import cloudsupport.services.web.Ws;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.inject.Inject;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
@@ -15,7 +16,7 @@ public class AtestarOrdemServicoWsV1 extends BaseWs {
 
     @PostMapping
     @Operation(summary = "Finaliza uma Ordem de Serviço como atestada pelo fiscal")
-    public void atestar(@RequestBody AtestarOrdemServicoParamsV1 params) {
+    public void atestar(@Valid @RequestBody AtestarOrdemServicoParamsV1 params) {
         serviceV1.atestar(params);
     }
 }

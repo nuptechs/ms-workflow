@@ -4,6 +4,7 @@ import cloudsupport.services.web.BaseWs;
 import cloudsupport.services.web.Ws;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.inject.Inject;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
@@ -15,7 +16,7 @@ public class ExecutarOrdemServicoWsV1 extends BaseWs {
 
     @PostMapping
     @Operation(summary = "Marca uma Ordem de Serviço como executada (atendida).")
-    public void executar(@RequestBody ExecutarOrdemServicoParamsV1 params) {
+    public void executar(@Valid @RequestBody ExecutarOrdemServicoParamsV1 params) {
         serviceV1.executar(params);
     }
 }

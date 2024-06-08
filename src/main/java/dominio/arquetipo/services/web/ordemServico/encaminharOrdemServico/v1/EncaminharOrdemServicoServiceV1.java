@@ -26,10 +26,6 @@ public class EncaminharOrdemServicoServiceV1 extends BaseService {
     @Transactional
     public void encaminhar(EncaminharOrdemServicoParamsV1 params) {
 
-        // Valida
-        if (params.getExecutorUid() == null)
-            throw new BusinessException("Informe o executor");
-
         // Pesquisa a OS
         OrdemServico os = findByAttr(OrdemServico.class, "protocolo", params.getProtocolo())
                 .orElseThrow(() -> new BusinessException("Ordem de Serviço não encontrada"));

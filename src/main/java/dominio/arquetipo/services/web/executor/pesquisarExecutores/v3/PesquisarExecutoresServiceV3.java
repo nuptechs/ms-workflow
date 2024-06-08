@@ -46,6 +46,7 @@ public class PesquisarExecutoresServiceV3 extends BaseService {
         return new PesquisarExecutoresRetornoV3(total, params.getDe(), params.getQtd(), lista);
     }
 
+    // Pode ser suprimido, em função do @Valid
     private void validar(PesquisarExecutoresParamsV3 params) {
         if (params.getQtd() == null || params.getQtd() > 100 || params.getQtd() <= 0)
             throw new BusinessException("Tamanho inválido da página (informe entre 0 e 100).");

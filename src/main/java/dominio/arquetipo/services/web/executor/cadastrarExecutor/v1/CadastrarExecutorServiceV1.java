@@ -48,7 +48,7 @@ public class CadastrarExecutorServiceV1 extends BaseService {
     }
 
     private void validar(CadastrarExecutorParamsV1 params) {
-        // Valida campos obrigatórios
+        // Valida campos obrigatórios (pode ser suprimido, em função do @Valid)
         if (StringUtils.isEmpty(params.getNome())) {
             throw new BusinessException("Informe o nome do executor");
         }
