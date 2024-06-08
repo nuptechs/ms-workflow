@@ -4,8 +4,7 @@ import cloudsupport.services.jobs.BaseJob;
 import cloudsupport.services.jobs.Job;
 import cloudsupport.services.jobs.JobParams;
 import cloudsupport.services.jobs.RepeatStatus;
-
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 
 /**
  * <p>Exemplo de processo simples, iterado, e com recebimento de parâmetros.</p>

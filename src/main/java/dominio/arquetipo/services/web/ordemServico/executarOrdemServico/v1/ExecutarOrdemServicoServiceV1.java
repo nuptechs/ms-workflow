@@ -7,10 +7,10 @@ import dominio.arquetipo.persistence.entities.SituacaoOrdemServico;
 import dominio.arquetipo.remotes.notificacoes.enviarNotificacaoEmail.EnviarNotificacaoEmailParams;
 import dominio.arquetipo.remotes.notificacoes.enviarNotificacaoEmail.EnviarNotificacaoEmailRemote;
 import dominio.arquetipo.services.common.ordemServico.FluxoOrdemServicoComponent;
+import jakarta.inject.Inject;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.inject.Inject;
 import java.time.OffsetDateTime;
 
 @Service

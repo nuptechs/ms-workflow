@@ -2,9 +2,8 @@ package dominio.arquetipo.persistence.converters;
 
 import cloudsupport.persistence.UnexpectedEnumValueException;
 import dominio.arquetipo.persistence.entities.MotivoCancelamento;
-
-import javax.persistence.AttributeConverter;
-import javax.persistence.Converter;
+import jakarta.persistence.AttributeConverter;
+import jakarta.persistence.Converter;
 
 @Converter(autoApply = true)
 public class MotivoCancelamentoConverter implements AttributeConverter<MotivoCancelamento, Integer> {

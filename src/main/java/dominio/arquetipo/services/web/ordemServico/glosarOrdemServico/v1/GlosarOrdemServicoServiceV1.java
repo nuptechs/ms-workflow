@@ -5,12 +5,11 @@ import cloudsupport.services.BusinessException;
 import dominio.arquetipo.persistence.entities.OrdemServico;
 import dominio.arquetipo.persistence.entities.SituacaoOrdemServico;
 import dominio.arquetipo.services.common.ordemServico.FluxoOrdemServicoComponent;
+import jakarta.inject.Inject;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.inject.Inject;
 import java.time.OffsetDateTime;
-import java.util.Objects;
 
 @Service
 public class GlosarOrdemServicoServiceV1 extends BaseService {

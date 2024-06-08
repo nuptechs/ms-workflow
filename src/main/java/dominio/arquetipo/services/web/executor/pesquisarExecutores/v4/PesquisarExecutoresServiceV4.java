@@ -1,13 +1,13 @@
 package dominio.arquetipo.services.web.executor.pesquisarExecutores.v4;
 
+import cloudsupport.persistence.PageableQuery;
 import cloudsupport.services.BaseService;
 import cloudsupport.services.BusinessException;
-import cloudsupport.persistence.PageableQuery;
 import dominio.arquetipo.persistence.entities.Executor;
+import jakarta.persistence.criteria.Predicate;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 
-import javax.persistence.criteria.Predicate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;

@@ -3,9 +3,8 @@ package dominio.arquetipo.services.web.ordemServico.pesquisarOrdensServico.v2;
 import cloudsupport.services.web.BaseWs;
 import cloudsupport.services.web.Ws;
 import io.swagger.v3.oas.annotations.Operation;
+import jakarta.inject.Inject;
 import org.springframework.web.bind.annotation.GetMapping;
-
-import javax.inject.Inject;
 
 @Ws
 public class PesquisarOrdensServicoWsV2 extends BaseWs {

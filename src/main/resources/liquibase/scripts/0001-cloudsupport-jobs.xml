@@ -14,8 +14,8 @@
         </createTable>
         <createTable tableName="JobParam">
             <column name="jobInstance_uid" type="BIGINT"/>
-            <column name="key" type="VARCHAR(255)"/>
-            <column name="value" type="VARCHAR(255)"/>
+            <column name="paramKey" type="VARCHAR(255)"/>
+            <column name="paramValue" type="VARCHAR(255)"/>
         </createTable>
         <createTable tableName="JobExecution">
             <column name="uid" type="BIGINT">

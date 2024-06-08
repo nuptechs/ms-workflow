@@ -7,12 +7,12 @@ import dominio.arquetipo.persistence.entities.OrdemServico;
 import dominio.arquetipo.persistence.entities.SituacaoOrdemServico;
 import dominio.arquetipo.remotes.notificacoes.enviarNotificacaoEmail.EnviarNotificacaoEmailParams;
 import dominio.arquetipo.remotes.notificacoes.enviarNotificacaoEmail.EnviarNotificacaoEmailRemote;
+import jakarta.inject.Inject;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.validator.routines.EmailValidator;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.inject.Inject;
 import java.time.OffsetDateTime;
 import java.util.List;
 
@@ -29,7 +29,7 @@ public class GerarOrdemServicoServiceV1 extends BaseService {
         this.validar(params);
 
         // Gera o protocolo
-        String protocolo = "OS" + Long.toHexString(UidGenerator.get().next()).toUpperCase();
+        String protocolo = "OS" + Long.toHexString(UidGenerator.nextLong()).toUpperCase();
 
         // Cadastra
         OrdemServico os = new OrdemServico();

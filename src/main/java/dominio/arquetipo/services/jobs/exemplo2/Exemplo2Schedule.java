@@ -2,7 +2,6 @@ package dominio.arquetipo.services.jobs.exemplo2;
 
 import cloudsupport.services.jobs.BaseSchedule;
 import cloudsupport.services.jobs.Schedule;
-import org.springframework.scheduling.annotation.Scheduled;
 
 /**
  * Executa o Job conforme expressão Cron.

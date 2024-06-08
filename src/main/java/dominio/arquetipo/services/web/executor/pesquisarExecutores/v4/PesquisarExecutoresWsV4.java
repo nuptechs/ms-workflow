@@ -3,10 +3,9 @@ package dominio.arquetipo.services.web.executor.pesquisarExecutores.v4;
 import cloudsupport.services.web.BaseWs;
 import cloudsupport.services.web.Ws;
 import io.swagger.v3.oas.annotations.Operation;
-import org.springdoc.api.annotations.ParameterObject;
+import jakarta.inject.Inject;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.web.bind.annotation.GetMapping;
-
-import javax.inject.Inject;
 
 @Ws
 public class PesquisarExecutoresWsV4 extends BaseWs {

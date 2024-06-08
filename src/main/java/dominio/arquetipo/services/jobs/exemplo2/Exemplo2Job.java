@@ -3,8 +3,8 @@ package dominio.arquetipo.services.jobs.exemplo2;
 import cloudsupport.services.jobs.BaseProducerConsumerJob;
 import cloudsupport.services.jobs.Job;
 import cloudsupport.services.jobs.JobParams;
+import jakarta.inject.Inject;
 
-import javax.inject.Inject;
 import java.util.Collection;
 
 /**
