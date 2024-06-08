@@ -43,6 +43,9 @@ A documentação OpenAPI dos _endpoints webservice_ está disponível na URL do 
 
 - <http://localhost:8282/swagger-ui>
 
+Um _token_ JWT para teste, com todas as permissões, está disponível no arquivo
+`test/resources/jwt/User1.md`.
+
 Para inspecionar o banco de dados:
 
 - Acesse <http://localhost:8282/h2-console>
