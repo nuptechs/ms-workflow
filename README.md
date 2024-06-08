@@ -6,7 +6,7 @@ Consulte a documentação <https://cloudsupport.dev>, capítulo Microsserviços.
 
 ## Pré-requisitos
 
-1. Java 11 ou superior (para execução local)
+1. Java 17 ou superior (para execução local)
 
 1. Docker Engine (para publicação de imagem apenas)
 
