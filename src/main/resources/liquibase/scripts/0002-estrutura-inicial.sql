@@ -15,6 +15,10 @@ CREATE TABLE MotivoCancelamento (
 
 CREATE TABLE Executor (
     id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    createdBy VARCHAR(255),
+    createdDate TIMESTAMP,
+    lastModifiedBy VARCHAR(255),
+    lastModifiedDate TIMESTAMP,
     uid BIGINT UNIQUE,
     nome VARCHAR(255),
     dataInativacao TIMESTAMP,
@@ -24,6 +28,10 @@ CREATE TABLE Executor (
 
 CREATE TABLE OrdemServico (
     id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    createdBy VARCHAR(255),
+    createdDate TIMESTAMP,
+    lastModifiedBy VARCHAR(255),
+    lastModifiedDate TIMESTAMP,
     protocolo VARCHAR(255) UNIQUE,
     descricao VARCHAR(255),
     email VARCHAR(255),

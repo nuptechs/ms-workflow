@@ -1,5 +1,6 @@
 package dominio.arquetipo.services.web.ordemServico.glosarOrdemServico.v1;
 
+import cloudsupport.security.HasAuthority;
 import cloudsupport.services.web.BaseWs;
 import cloudsupport.services.web.Ws;
 import io.swagger.v3.oas.annotations.Operation;
@@ -16,6 +17,7 @@ public class GlosarOrdemServicoWsV1 extends BaseWs {
 
     @PostMapping
     @Operation(summary = "Finaliza uma Ordem de Serviço como glosada pelo fiscal")
+    @HasAuthority("atend:os:glosar")
     public void glosar(@Valid @RequestBody GlosarOrdemServicoParamsV1 params) {
         serviceV1.glosar(params);
     }

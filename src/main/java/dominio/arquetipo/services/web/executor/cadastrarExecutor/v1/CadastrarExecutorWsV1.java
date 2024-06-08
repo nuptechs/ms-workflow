@@ -1,5 +1,6 @@
 package dominio.arquetipo.services.web.executor.cadastrarExecutor.v1;
 
+import cloudsupport.security.HasAuthority;
 import cloudsupport.services.Uid;
 import cloudsupport.services.web.BaseWs;
 import cloudsupport.services.web.Ws;
@@ -35,6 +36,7 @@ public class CadastrarExecutorWsV1 extends BaseWs {
                     "Regras:\n\n" +
 
                     "- Não é permitido cadastrar dois Executores com o mesmo nome.\n\n")
+    @HasAuthority("atend:executor:manter")
     public Uid cadastrar(@Valid @RequestBody CadastrarExecutorParamsV1 params) {
         return serviceV1.cadastrar(params);
     }

@@ -1,5 +1,6 @@
 package dominio.arquetipo.services.web.executor.reativarExecutor.v1;
 
+import cloudsupport.security.HasAuthority;
 import cloudsupport.services.web.BaseWs;
 import cloudsupport.services.web.Ws;
 import io.swagger.v3.oas.annotations.Operation;
@@ -16,6 +17,7 @@ public class ReativarExecutorWsV1 extends BaseWs {
 
     @PostMapping
     @Operation(summary = "Permite que novas OS possam ser encaminhadas para o Executor")
+    @HasAuthority("atend:executor:manter")
     public void reativar(@Valid @RequestBody ReativarExecutorParamsV1 params) {
         serviceV1.reativar(params);
     }

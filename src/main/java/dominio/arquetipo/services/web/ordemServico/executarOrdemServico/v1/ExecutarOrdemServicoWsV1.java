@@ -1,5 +1,6 @@
 package dominio.arquetipo.services.web.ordemServico.executarOrdemServico.v1;
 
+import cloudsupport.security.HasAuthority;
 import cloudsupport.services.web.BaseWs;
 import cloudsupport.services.web.Ws;
 import io.swagger.v3.oas.annotations.Operation;
@@ -16,6 +17,7 @@ public class ExecutarOrdemServicoWsV1 extends BaseWs {
 
     @PostMapping
     @Operation(summary = "Marca uma Ordem de Serviço como executada (atendida).")
+    @HasAuthority("atend:os:executar")
     public void executar(@Valid @RequestBody ExecutarOrdemServicoParamsV1 params) {
         serviceV1.executar(params);
     }

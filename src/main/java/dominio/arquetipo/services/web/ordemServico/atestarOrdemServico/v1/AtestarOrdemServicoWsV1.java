@@ -1,5 +1,6 @@
 package dominio.arquetipo.services.web.ordemServico.atestarOrdemServico.v1;
 
+import cloudsupport.security.HasAuthority;
 import cloudsupport.services.web.BaseWs;
 import cloudsupport.services.web.Ws;
 import io.swagger.v3.oas.annotations.Operation;
@@ -16,6 +17,7 @@ public class AtestarOrdemServicoWsV1 extends BaseWs {
 
     @PostMapping
     @Operation(summary = "Finaliza uma Ordem de Serviço como atestada pelo fiscal")
+    @HasAuthority("atend:os:atestar")
     public void atestar(@Valid @RequestBody AtestarOrdemServicoParamsV1 params) {
         serviceV1.atestar(params);
     }

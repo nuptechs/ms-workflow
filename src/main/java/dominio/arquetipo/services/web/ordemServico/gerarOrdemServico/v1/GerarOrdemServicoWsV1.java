@@ -1,5 +1,6 @@
 package dominio.arquetipo.services.web.ordemServico.gerarOrdemServico.v1;
 
+import cloudsupport.security.HasAuthority;
 import cloudsupport.services.web.BaseWs;
 import cloudsupport.services.web.Ws;
 import io.swagger.v3.oas.annotations.Operation;
@@ -16,6 +17,7 @@ public class GerarOrdemServicoWsV1 extends BaseWs {
 
     @PostMapping
     @Operation(summary = "Abre uma nova Ordem de Serviço.")
+    @HasAuthority("atend:os:gerar")
     public GerarOrdemServicoRetornoV1 gerar(@Valid @RequestBody GerarOrdemServicoParamsV1 params) {
         return serviceV1.gerar(params);
     }

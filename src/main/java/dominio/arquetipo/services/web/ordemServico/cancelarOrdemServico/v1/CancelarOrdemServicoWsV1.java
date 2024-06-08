@@ -1,5 +1,6 @@
 package dominio.arquetipo.services.web.ordemServico.cancelarOrdemServico.v1;
 
+import cloudsupport.security.HasAuthority;
 import cloudsupport.services.web.BaseWs;
 import cloudsupport.services.web.Ws;
 import io.swagger.v3.oas.annotations.Operation;
@@ -16,6 +17,7 @@ public class CancelarOrdemServicoWsV1 extends BaseWs {
 
     @PostMapping
     @Operation(summary = "Finaliza uma Ordem de Serviço como cancelada pelo operador")
+    @HasAuthority("atend:os:cancelar")
     public void cancelar(@Valid @RequestBody CancelarOrdemServicoParamsV1 params) {
         serviceV1.cancelar(params);
     }

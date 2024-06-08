@@ -12,7 +12,7 @@ public class PesquisarOrdensServicoOSV2 {
     private String                  descricao;
 
     private OffsetDateTime          dataAbertura;
-    private OffsetDateTime          dataEncaminhamento;
+    private OffsetDateTime          dataEncaminhamento; // data de encaminhamento para o executor atual
     private OffsetDateTime          dataExecucao;
     private OffsetDateTime          dataCancelamento;
     private OffsetDateTime          dataAteste;
@@ -21,4 +21,13 @@ public class PesquisarOrdensServicoOSV2 {
     private String                  observacaoEncaminhamento;
     private String                  observacaoGlosa;
     private String                  observacaoAteste;
+
+    private Long                    executorUid;
+    private String                  executorNome;
+
+    private Integer                 motivoCancelamentoId;
+    private String                  motivoCancelamentoDescricao;
+
+    private Integer                 situacaoId;
+    private String                  situacaoDescricao;
 }

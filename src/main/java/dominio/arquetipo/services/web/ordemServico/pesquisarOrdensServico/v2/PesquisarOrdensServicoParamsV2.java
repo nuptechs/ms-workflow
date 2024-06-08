@@ -1,4 +1,4 @@
-package dominio.arquetipo.services.web.ordemServico.pesquisarOrdensServico.v3;
+package dominio.arquetipo.services.web.ordemServico.pesquisarOrdensServico.v2;
 
 
 import io.swagger.v3.oas.annotations.Parameter;
@@ -13,7 +13,7 @@ import org.hibernate.validator.constraints.Range;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class PesquisarOrdensServicoParamsV3 {
+public class PesquisarOrdensServicoParamsV2 {
     // Filtros
     @Parameter(description = "Pesquisa pela situação")
     private Integer situacaoId;

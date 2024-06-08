@@ -1,44 +1,103 @@
 package dominio.arquetipo.services.web.ordemServico.pesquisarOrdensServico.v2;
 
+import cloudsupport.persistence.PageableQuery;
 import cloudsupport.services.BaseService;
+import cloudsupport.services.BusinessException;
 import dominio.arquetipo.persistence.entities.OrdemServico;
+import jakarta.persistence.criteria.Predicate;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Function;
 
 /**
- * Versão 2 - Exemplo de consulta simples, não paginada, via findAll(), utilizando Java 7.
+ * Versão 3 - Exemplo de consulta paginada utilizando PageableQuery do Cloudsupport.
  */
 @Service
 public class PesquisarOrdensServicoServiceV2 extends BaseService {
 
-    public PesquisarOrdensServicoRetornoV2 pesquisar() {
-        List<OrdemServico> oss = findAll(OrdemServico.class);
-        List<PesquisarOrdensServicoOSV2> dtos = new ArrayList<>();
+    public PesquisarOrdensServicoRetornoV2 pesquisar(PesquisarOrdensServicoParamsV2 params) {
+        validar(params); // Valida os parâmetros
 
-        for (int i = 0; i < oss.size(); i++) {
-            OrdemServico os = oss.get(i);
-            PesquisarOrdensServicoOSV2 dto = toDTO(os);
-            dtos.add(dto);
-        }
+        // Faz a pesquisa paginada
+        PageableQuery.Result<PesquisarOrdensServicoOSV2> result;
+        result = PageableQuery.<OrdemServico, PesquisarOrdensServicoOSV2>builder()
+                .clazz(OrdemServico.class)
+                .entityManager(em())
+                .first(params.getDe())
+                .limit(params.getQtd())
+                .order(params.getOrdem())
+                .fetch("executor")
+                .predicate((criteria, from) -> { // WHERE clause
+                    List<Predicate> predicates = new ArrayList<>();
+                    // Filtro de tipo executor
+                    if (params.getSituacaoId() != null) {
+                        predicates.add(cb().equal(
+                                from.get("situacaoOrdemServico"), //.get("uid"),
+                                params.getSituacaoId()));
+                    }
+                    // Filtro de nome
+                    if (StringUtils.isNotEmpty(params.getDescricao())) {
+                        predicates.add(cb().like(
+                                cb().lower(from.get("descricao")),
+                                "%"+params.getDescricao().toLowerCase()+"%"));
+                    }
+                    if (!predicates.isEmpty()) {
+                        criteria.where(predicates.toArray(new Predicate[]{}));
+                    }
+                })
+                .converter(toDTO())
+                .build()
+                .query();
 
-        PesquisarOrdensServicoRetornoV2 retorno = new PesquisarOrdensServicoRetornoV2(dtos);
-        return retorno;
+        return new PesquisarOrdensServicoRetornoV2(
+                result.getTotal(),
+                params.getDe(),
+                params.getQtd(),
+                result.getList());
     }
 
-    private PesquisarOrdensServicoOSV2 toDTO(OrdemServico os) {
-        PesquisarOrdensServicoOSV2 dto = new PesquisarOrdensServicoOSV2();
-        dto.setProtocolo(os.getProtocolo());
-        dto.setDescricao(os.getDescricao());
-        dto.setDataAbertura(os.getDataAbertura());
-        dto.setDataAteste(os.getDataAteste());
-        dto.setDataCancelamento(os.getDataCancelamento());
-        dto.setDataEncaminhamento(os.getDataEncaminhamento());
-        dto.setDataExecucao(os.getDataExecucao());
-        dto.setObservacaoEncaminhamento(os.getObservacaoEncaminhamento());
-        dto.setObservacaoAteste(os.getObservacaoAteste());
-        dto.setObservacaoGlosa(os.getObservacaoGlosa());
-        return dto;
+    private void validar(PesquisarOrdensServicoParamsV2 params) {
+        if (params.getQtd() == null || params.getQtd() > 100 || params.getQtd() <= 0)
+            throw new BusinessException("Tamanho inválido da página (informe entre 0 e 100).");
+
+        if (params.getDe() == null || params.getDe() < 0)
+            throw new BusinessException("Início inválido da página (informe >= 0).");
+
+        if (StringUtils.isEmpty(params.getOrdem()))
+            throw new BusinessException("Informe a ordenação.");
+    }
+
+    private Function<OrdemServico, PesquisarOrdensServicoOSV2> toDTO() {
+        return os -> {
+            PesquisarOrdensServicoOSV2 dto = new PesquisarOrdensServicoOSV2();
+            dto.setDescricao(os.getDescricao());
+            dto.setProtocolo(os.getProtocolo());
+            dto.setDataAbertura(os.getDataAbertura());
+            dto.setDataAteste(os.getDataAteste());
+            dto.setDataCancelamento(os.getDataCancelamento());
+            dto.setDataEncaminhamento(os.getDataEncaminhamento());
+            dto.setDataExecucao(os.getDataExecucao());
+            dto.setDataGlosa(os.getDataGlosa());
+            dto.setObservacaoEncaminhamento(os.getObservacaoEncaminhamento());
+            dto.setObservacaoAteste(os.getObservacaoAteste());
+            dto.setObservacaoGlosa(os.getObservacaoGlosa());
+
+            if (os.getMotivoCancelamento() != null) {
+                dto.setMotivoCancelamentoId(os.getMotivoCancelamento().getId());
+                dto.setMotivoCancelamentoDescricao(os.getMotivoCancelamento().getDescricao());
+            }
+            if (os.getSituacaoOrdemServico() != null) {
+                dto.setSituacaoId(os.getSituacaoOrdemServico().getId());
+                dto.setSituacaoDescricao(os.getSituacaoOrdemServico().getDescricao());
+            }
+            if (os.getExecutor() != null) {
+                dto.setExecutorUid(os.getExecutor().getUid());
+                dto.setExecutorNome(os.getExecutor().getNome());
+            }
+            return dto;
+        };
     }
 }

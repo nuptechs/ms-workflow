@@ -13,5 +13,8 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 public class PesquisarOrdensServicoRetornoV2 {
+    private Long total;
+    private Integer de;
+    private Integer qtd;
     private List<PesquisarOrdensServicoOSV2> lista;
 }

@@ -1,5 +1,6 @@
 package dominio.arquetipo.services.web.ordemServico.encaminharOrdemServico.v1;
 
+import cloudsupport.security.HasAuthority;
 import cloudsupport.services.web.BaseWs;
 import cloudsupport.services.web.Ws;
 import io.swagger.v3.oas.annotations.Operation;
@@ -16,6 +17,7 @@ public class EncaminharOrdemServicoWsV1 extends BaseWs {
 
     @PostMapping
     @Operation(summary = "Encaminha uma Ordem de Serviço para um Executor")
+    @HasAuthority("atend:os:encaminhar")
     public void encaminhar(@Valid @RequestBody EncaminharOrdemServicoParamsV1 params) {
         serviceV1.encaminhar(params);
     }
