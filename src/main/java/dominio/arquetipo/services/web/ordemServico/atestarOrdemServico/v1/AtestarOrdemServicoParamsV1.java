@@ -7,6 +7,7 @@ import lombok.Setter;
 @Getter
 @Setter
 public class AtestarOrdemServicoParamsV1 {
-    @NotEmpty
+
+    @NotEmpty(message = "Informe o protocolo")
     private String protocolo;
 }

@@ -8,9 +8,12 @@ import lombok.Setter;
 @Getter
 @Setter
 public class EncaminharOrdemServicoParamsV1 {
-    @NotEmpty
+
+    @NotEmpty(message = "Informe o protocolo")
     private String protocolo;
-    @NotNull
+
+    @NotNull(message = "Informe o executor")
     private Long executorUid;
+
     private String observacao;
 }

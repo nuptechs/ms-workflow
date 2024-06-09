@@ -1,14 +1,18 @@
 package dominio.arquetipo.services.web.executor.cadastrarExecutor.v1;
 
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
 
 @Getter
 @Setter
 public class CadastrarExecutorParamsV1 {
-    @Schema(description = "Nome do executor (obrigatório)")
+
+    @NotEmpty(message = "Informe o nome do executor")
     private String nome;
-    @Schema(description = "ID do tipo do executor (obrigatório)")
+
+    @NotNull(message = "Informe o tipo do executor")
     private Integer tipoExecutorId;
 }

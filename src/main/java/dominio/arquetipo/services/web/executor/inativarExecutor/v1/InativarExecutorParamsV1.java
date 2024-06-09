@@ -8,7 +8,7 @@ import lombok.Setter;
 @Getter
 @Setter
 public class InativarExecutorParamsV1 {
-    @NotNull
-    @Schema(description = "UID do executor")
+
+    @NotNull(message = "Informe o UID")
     private Long uid;
 }

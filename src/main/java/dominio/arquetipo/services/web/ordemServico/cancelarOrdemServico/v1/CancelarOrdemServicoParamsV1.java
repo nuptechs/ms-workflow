@@ -8,8 +8,10 @@ import lombok.Setter;
 @Getter
 @Setter
 public class CancelarOrdemServicoParamsV1 {
-    @NotEmpty
+
+    @NotEmpty(message = "Informe o protocolo")
     private String protocolo;
-    @NotNull
+
+    @NotNull(message = "Informe o motivo do cancelamento")
     private Integer motivoCancelamentoId;
 }

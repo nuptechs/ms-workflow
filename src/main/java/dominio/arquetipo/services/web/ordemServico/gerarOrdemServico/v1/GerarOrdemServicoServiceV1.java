@@ -51,10 +51,6 @@ public class GerarOrdemServicoServiceV1 extends BaseService {
     }
 
     private void validar(GerarOrdemServicoParamsV1 params) {
-        if (StringUtils.isEmpty(params.getDescricao())) {
-            throw new BusinessException("Informe a descrição do pedido");
-        }
-
         if (!StringUtils.isEmpty(params.getEmail())) {
             // Validador mais restritivo que a RFC
             // https://gist.github.com/cjaoude/fd9910626629b53c4d25
