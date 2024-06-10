@@ -22,7 +22,7 @@ public class CadastrarExecutorServiceV1 extends BaseService {
 
         // Obtém o TipoExecutor
         TipoExecutor tipoExecutor = TipoExecutor.getEnum(params.getTipoExecutorId())
-                .orElseThrow(() -> new BusinessException("Tipo executor inválido"));
+                .orElseThrow(() -> new BusinessException("O tipo de executor é inválido"));
 
         // Cadastra
         Executor e = new Executor();
