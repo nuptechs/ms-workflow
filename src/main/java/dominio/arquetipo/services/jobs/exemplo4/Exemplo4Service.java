@@ -15,6 +15,15 @@ public class Exemplo4Service extends BaseService {
 
     private int offset = 0;
 
+    public void preparar() {
+        // Simula um tempo de processamento
+        logger.info("Job Exemplo4 preparando os dados...");
+        try {
+            Thread.sleep(3000 + (new Random()).nextInt(7000));
+        }
+        catch (Exception e) {}
+    }
+
     public Collection<Long> produzir() {
         // Produz uma lista com certa probabilidade de produzir 0 itens
         Collection<Long> itens = LongStream.rangeClosed(1, RandomUtils.nextInt(0,5))

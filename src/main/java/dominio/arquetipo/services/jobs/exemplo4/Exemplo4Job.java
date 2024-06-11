@@ -10,9 +10,10 @@ import java.util.Collection;
 
 /**
  * <p>Exemplo de processo produtor-consumidor no modo "infinito" (nunca termina).
- * Neste exemplo, ocorrerá a produção mais itens sempre que a fila de processamento
+ * Neste exemplo, ocorrerá a produção de mais itens sempre que a fila de processamento
  * ficar abaixo de um "threshold". Foi implementado o evento onStateChange para fazer log
- * do andamento da fila (buffer).</p>
+ * do andamento da fila (buffer). Também foi implementado o método start, executado uma vez
+ * antes da primeira produção.</p>
  *
  * <p>Para gerenciar os processos via API Java:</p>
  * <ul>
@@ -48,11 +49,11 @@ public class Exemplo4Job extends BaseProducerConsumerJob<Long> {
     }
 
     // Se eventualmente o método produzir retornar nulo ou lista vazia, o motor de jobs
-    // tentará produzir novamente após este delay (10 segundos). A implementação deste método
+    // tentará produzir novamente após este delay (20 segundos). A implementação deste método
     // é opcional. Por padrão são 5 segundos.
     @Override
     protected int productionRetryDelay() {
-        return 10;
+        return 20;
     }
 
     // Nova produção ocorrerá se a fila estiver igual ou abaixo deste threshold. A implementação
@@ -60,6 +61,11 @@ public class Exemplo4Job extends BaseProducerConsumerJob<Long> {
     @Override
     protected int queueThreshold() {
         return 3;
+    }
+
+    @Override
+    protected void start(JobParams jobParams) {
+        service.preparar();
     }
 
     @Override
