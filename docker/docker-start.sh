@@ -23,4 +23,4 @@ sleep 1
 docker run -d --name cloudsupport-archetype-backend -p 8282:8282 cloudsupport-archetype-backend || error
 
 # FINISH
-echo -e "\nAcesse: http://localhost:8282:8282\n"
+echo -e "\nAcesse: http://localhost:8282\n"
