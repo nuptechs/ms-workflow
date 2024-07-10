@@ -17,7 +17,7 @@ import java.util.Collection;
  *
  * <p>Para gerenciar os processos via API Java:</p>
  * <ul>
- *     <li>{@link JobManager#start(String, String, int)}</li>
+ *     <li>{@link JobManager#start(String, String, Integer)}</li>
  *     <li>{@link JobManager#requestStop(long)}</li>
  *     <li>{@link JobManager#listRunningJobs()}</li>
  *     <li>{@link JobManager#wakeUp(long)}</li>
@@ -31,6 +31,7 @@ import java.util.Collection;
  *     <li><a href="#">http://localhost:8282/actuator/cloudsupportjobs/stop?instanceUid=Xxxx</a></li>
  *     <li><a href="#">http://localhost:8282/actuator/cloudsupportjobs/running</a></li>
  *     <li><a href="#">http://localhost:8282/actuator/cloudsupportjobs/wakeup?jobName=Xxxx</a></li>
+ *     <li><a href="#">http://localhost:8282/actuator/cloudsupportjobs/schedules</a></li>
  *     <li><a href="#">http://localhost:8282/actuator/cloudsupportjobs/configurations</a></li>
  *     <li><a href="#">http://localhost:8282/actuator/cloudsupportjobs/configuration?jobName=Xxxx&key=scheduling&value=false</a></li>
  *     <li>Consulte o manual do Cloudsupport para mais opções</li>
@@ -41,6 +42,12 @@ public class Exemplo4Job extends BaseProducerConsumerJob<Long> {
 
     @Inject
     private Exemplo4Service service;
+
+    // Fixa a quantidade de threads
+    @Override
+    protected Integer concurrency() {
+        return 5;
+    }
 
     // Habilita o modo "infinito"
     @Override
@@ -57,7 +64,9 @@ public class Exemplo4Job extends BaseProducerConsumerJob<Long> {
     }
 
     // Nova produção ocorrerá se a fila estiver igual ou abaixo deste threshold. A implementação
-    // deste método é opcional. O valor padrão é 1.
+    // deste método é opcional. O valor padrão é -1, que significa que o motor de rotinas irá
+    // aguardar o esvaziamento da fila bem como a conclusão de todos os consumos antes de realizar
+    // nova produção. Neste caso não há paralelismo entre produtor e consumidor.
     @Override
     protected int queueThreshold() {
         return 3;

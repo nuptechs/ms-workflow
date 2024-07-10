@@ -22,6 +22,12 @@ public class Exemplo2Job extends BaseProducerConsumerJob<Long> {
     @Inject
     private Exemplo2Service service;
 
+    // Fixa a quantidade de threads
+    @Override
+    protected Integer concurrency() {
+        return 5;
+    }
+
     @Override
     protected Collection<Long> produce(JobParams jobParams) {
         return service.produzir();
