@@ -12,6 +12,10 @@
     <groupId>dominio</groupId>
     <artifactId>cloudsupport-archetype-backend</artifactId>
     <version>0001</version>
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+    </properties>
     <dependencies>
         <dependency> <!-- Demo only -->
             <groupId>com.h2database</groupId>
