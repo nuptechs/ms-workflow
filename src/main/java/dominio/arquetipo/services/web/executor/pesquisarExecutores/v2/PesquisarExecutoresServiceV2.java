@@ -54,7 +54,7 @@ public class PesquisarExecutoresServiceV2 extends BaseService {
                         "       (:tipoExecutorId1 is null OR tipoExecutor_id = :tipoExecutorId2) ",
                         Long.class)
                 .setParameter("nome1", params.getNome())
-                .setParameter("nome2", "%"+params.getNome() + "%")
+                .setParameter("nome2", "%" + params.getNome() + "%")
                 .setParameter("tipoExecutorId1", params.getTipoExecutorId())
                 .setParameter("tipoExecutorId2", params.getTipoExecutorId())
                 .getSingleResult();
@@ -71,7 +71,7 @@ public class PesquisarExecutoresServiceV2 extends BaseService {
                         "ORDER BY " + order.getOrderBy() + (order.isOrderAsc() ? " ASC" : " DESC"),
                         Long.class)
                 .setParameter("nome1", params.getNome())
-                .setParameter("nome2", "%"+params.getNome() + "%")
+                .setParameter("nome2", "%" + params.getNome() + "%")
                 .setParameter("tipoExecutorId1", params.getTipoExecutorId())
                 .setParameter("tipoExecutorId2", params.getTipoExecutorId())
                 .setMaxResults(params.getQtd())
