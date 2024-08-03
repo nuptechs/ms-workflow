@@ -17,8 +17,8 @@ public enum SituacaoOrdemServico {
     ATESTADA     (5, "Atestada"),
     GLOSADA      (6, "Glosada");
 
-    private Integer    id;
-    private String     descricao;
+    private Integer id;
+    private String descricao;
 
     public static Optional<SituacaoOrdemServico> getEnum(Integer id) {
         if (id == null)

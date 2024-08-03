@@ -13,35 +13,34 @@ import java.time.OffsetDateTime;
 public class OrdemServico extends BaseEntity {
 
     @Column(unique = true)
-    private String                  protocolo;
+    private String protocolo;
 
-    private String                  descricao;
-    private String                  email;
+    private String descricao;
+    private String email;
 
-    private OffsetDateTime          dataAbertura;
-    private OffsetDateTime          dataEncaminhamento;
-    private OffsetDateTime          dataExecucao;
-    private OffsetDateTime          dataCancelamento;
-    private OffsetDateTime          dataAteste;
-    private OffsetDateTime          dataGlosa;
+    private OffsetDateTime dataAbertura;
+    private OffsetDateTime dataEncaminhamento;
+    private OffsetDateTime dataExecucao;
+    private OffsetDateTime dataCancelamento;
+    private OffsetDateTime dataAteste;
+    private OffsetDateTime dataGlosa;
 
-    private String                  observacaoEncaminhamento;
-    private String                  observacaoGlosa;
-    private String                  observacaoAteste;
+    private String observacaoEncaminhamento;
+    private String observacaoGlosa;
+    private String observacaoAteste;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    private Executor                executor;
+    private Executor executor;
 
-    @Column(name="motivoCancelamento_id")
-    private MotivoCancelamento      motivoCancelamento;
+    @Column(name = "motivoCancelamento_id")
+    private MotivoCancelamento motivoCancelamento;
 
-    @Column(name="situacaoOrdemServico_id")
-    private SituacaoOrdemServico    situacaoOrdemServico;
+    @Column(name = "situacaoOrdemServico_id")
+    private SituacaoOrdemServico situacaoOrdemServico;
 
     @Transient
-    public boolean isFechada()
-    {
-        switch (situacaoOrdemServico){
+    public boolean isFechada() {
+        switch (situacaoOrdemServico) {
             case ABERTA:
             case EM_ANDAMENTO:
             case EXECUTADA:
@@ -51,7 +50,7 @@ public class OrdemServico extends BaseEntity {
             case CANCELADA:
                 return true;
             default:
-                throw new RuntimeException("A situacaoOrdemServico "+situacaoOrdemServico+" não foi mapeada.");
+                throw new RuntimeException("A situacaoOrdemServico " + situacaoOrdemServico + " não foi mapeada.");
         }
     }
 }

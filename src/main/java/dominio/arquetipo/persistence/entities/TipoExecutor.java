@@ -14,7 +14,7 @@ public enum TipoExecutor {
     EXTERNO   (2, "Terceirizado");
 
     private Integer id;
-    private String  descricao;
+    private String descricao;
 
     public static Optional<TipoExecutor> getEnum(Integer id) {
         if (id == null) {

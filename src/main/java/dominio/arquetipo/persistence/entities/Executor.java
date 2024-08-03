@@ -14,10 +14,10 @@ import java.time.OffsetDateTime;
 public class Executor extends BaseEntity {
 
     @Column(unique = true)
-    private Long              uid;
+    private Long uid;
 
-    private String            nome;
-    private OffsetDateTime    dataInativacao;
+    private String nome;
+    private OffsetDateTime dataInativacao;
 
     @Column(name = "tipoExecutor_id")
     private TipoExecutor tipoExecutor;

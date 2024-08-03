@@ -10,13 +10,13 @@ import java.util.stream.Stream;
 @AllArgsConstructor
 public enum MotivoCancelamento {
 
-    DUPLICIDADE   (1, "Duplicidade"),
-    DESISTENCIA   (2, "Desistência do cliente"),
-    RECURSOS      (3, "Indisponibilidade de recursos"),
-    REQUISITOS    (4, "Alteração de requisitos");
+    DUPLICIDADE (1, "Duplicidade"),
+    DESISTENCIA (2, "Desistência do cliente"),
+    RECURSOS    (3, "Indisponibilidade de recursos"),
+    REQUISITOS  (4, "Alteração de requisitos");
 
-    private Integer    id;
-    private String     descricao;
+    private Integer id;
+    private String descricao;
 
     public static Optional<MotivoCancelamento> getEnum(Integer id) {
         if (id == null)
