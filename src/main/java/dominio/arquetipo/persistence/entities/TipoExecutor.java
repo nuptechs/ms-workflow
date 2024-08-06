@@ -21,7 +21,7 @@ public enum TipoExecutor {
             return Optional.empty();
         }
         return Stream.of(values())
-                .filter(tipoExecutor -> tipoExecutor.getId().equals(id))
+                .filter(i -> i.getId().equals(id))
                 .findFirst();
     }
 }
