@@ -24,6 +24,8 @@ Consulte a documentação <https://cloudsupport.dev>, capítulo Microsserviços.
 
 ## Executando localmente
 
+Certifique-se nas configurações do IntelliJ que o "Maven home path" está selecionado como "Bundled".
+
 Via IntelliJ:
 
 - Na aba `Project - Packages`, clique com botão direito na classe `dominio.arquetipo.Application`
