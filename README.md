@@ -28,7 +28,7 @@ Certifique-se nas configurações do IntelliJ que o "Maven home path" está sele
 
 Via IntelliJ:
 
-- Na aba `Project - Packages`, clique com botão direito na classe `dominio.arquetipo.Application`
+- Na aba `Project - Packages`, clique com botão direito na classe `easynup.workflow.Application`
 - Escolha `Run` ou `Debug`.
 
 Via Maven:

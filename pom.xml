@@ -9,9 +9,9 @@
         <version>1.12.0</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
-    <groupId>dominio</groupId>
-    <artifactId>cloudsupport-archetype-backend</artifactId>
-    <version>0001</version>
+    <groupId>easynup</groupId>
+    <artifactId>ms-workflow</artifactId>
+    <version>0000</version>
     <properties>
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
