@@ -1,28 +1,29 @@
-# Etapa 1: Build da aplicação (usando Maven)
-FROM maven:3.8.5-openjdk-17 AS builder
+# Etapa 1: Build da aplicação (usando Maven Wrapper)
+FROM eclipse-temurin:17-jdk-focal AS builder
 
 WORKDIR /app
 
-# Copia apenas o arquivo pom.xml e baixa as dependências offline
-COPY pom.xml .
-RUN mvn dependency:go-offline
+# Copia apenas o Maven Wrapper e o pom.xml para download de dependências
+COPY .mvn/ .mvn
+COPY mvnw pom.xml ./
 
-# Copia o restante dos arquivos da aplicação
+# Baixa as dependências Maven para cache
+RUN ./mvnw dependency:go-offline
+
+# Copia o código fonte para o container e realiza o build do projeto
 COPY src ./src
+RUN ./mvnw package -DskipTests
 
-# Gera o JAR do projeto (verifique se o pom.xml gera um JAR corretamente)
-RUN mvn package -DskipTests
-
-# Etapa 2: Imagem otimizada para produção
-FROM eclipse-temurin:17-jre AS production
+# Etapa 2: Imagem otimizada para execução em produção
+FROM eclipse-temurin:17-jre-focal
 
 WORKDIR /app
 
-# Copia o JAR gerado na etapa anterior para a imagem de produção
+# Copia o JAR gerado na etapa de build
 COPY --from=builder /app/target/*.jar app.jar
 
-# Define variáveis de ambiente para otimizar o Java em containers
+# Define variáveis de ambiente para otimização
 ENV JAVA_OPTS="-XX:+UseContainerSupport -XX:MaxRAMPercentage=75.0 -Djava.security.egd=file:/dev/./urandom"
 
-# Executa a aplicação com as opções otimizadas
+# Executa a aplicação
 ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -jar app.jar"]
