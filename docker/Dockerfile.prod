@@ -12,6 +12,6 @@ RUN ./mvnw dependency:go-offline
 
 COPY src ./src
 
-ENV JAVA_OPTS="-Xmx200m -XX:+UseContainerSupport"
+ENV JAVA_OPTS="-Xmx25m -XX:+UseContainerSupport"
 
 CMD ["sh", "-c", "./mvnw spring-boot:run -Dspring-boot.run.jvmArguments=\"$JAVA_OPTS\""]
