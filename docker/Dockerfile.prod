@@ -1,29 +1,17 @@
-# Etapa 1: Build da aplicação (usando Maven Wrapper)
-FROM eclipse-temurin:17-jdk-focal AS builder
+FROM eclipse-temurin:17-jdk-focal
 
 WORKDIR /app
 
-# Copia apenas o Maven Wrapper e o pom.xml para download de dependências
 COPY .mvn/ .mvn
+
 COPY mvnw pom.xml ./
 
-# Baixa as dependências Maven para cache
+RUN chmod +x mvnw
+
 RUN ./mvnw dependency:go-offline
 
-# Copia o código fonte para o container e realiza o build do projeto
 COPY src ./src
-RUN ./mvnw package -DskipTests
 
-# Etapa 2: Imagem otimizada para execução em produção
-FROM eclipse-temurin:17-jre-focal AS production
+ENV JAVA_OPTS="-Xmx200m -XX:+UseContainerSupport"
 
-WORKDIR /app
-
-# Copia o JAR gerado na etapa de build
-COPY --from=builder /app/target/*.jar app.jar
-
-# Define variáveis de ambiente para otimização
-ENV JAVA_OPTS="-XX:+UseContainerSupport -XX:MaxRAMPercentage=75.0 -Djava.security.egd=file:/dev/./urandom"
-
-# Executa a aplicação
-ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -jar app.jar"]
+CMD ["sh", "-c", "./mvnw spring-boot:run -Dspring-boot.run.jvmArguments=\"$JAVA_OPTS\""]
