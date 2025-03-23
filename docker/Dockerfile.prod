@@ -1,21 +1,28 @@
+# Etapa 1: Build da aplicação (usando Maven)
 FROM maven:3.8.5-openjdk-17 AS builder
 
 WORKDIR /app
 
+# Copia apenas o arquivo pom.xml e baixa as dependências offline
 COPY pom.xml .
-
 RUN mvn dependency:go-offline
 
+# Copia o restante dos arquivos da aplicação
 COPY src ./src
 
+# Gera o JAR do projeto (verifique se o pom.xml gera um JAR corretamente)
 RUN mvn package -DskipTests
 
+# Etapa 2: Imagem otimizada para produção
 FROM eclipse-temurin:17-jre AS production
 
 WORKDIR /app
 
+# Copia o JAR gerado na etapa anterior para a imagem de produção
 COPY --from=builder /app/target/*.jar app.jar
 
+# Define variáveis de ambiente para otimizar o Java em containers
 ENV JAVA_OPTS="-XX:+UseContainerSupport -XX:MaxRAMPercentage=75.0 -Djava.security.egd=file:/dev/./urandom"
 
-ENTRYPOINT ["java", "-jar", "app.jar"]
+# Executa a aplicação com as opções otimizadas
+ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -jar app.jar"]
