@@ -20,6 +20,6 @@ public class CreateStatusParamsV1 {
     @Schema(description = "If set, this status is a closed state.")
     private Boolean closed = false;
 
-    @Schema(description = "If set, this status applies for all trackers.")
+    @Schema(description = "If set, this status applies to all trackers.")
     private Boolean allTrackers = false;
 }

@@ -41,11 +41,11 @@ public class Field extends BaseEntity {
     // Indicates whether this field can be indexed
     private Boolean searchable;
 
-    // Applies for all roles / trackers
+    // Applies to all roles / trackers
     private Boolean allRoles;
     private Boolean allTrackers;
 
-    // External applications will define the meaning of this attribute.
+    // Client applications will define the meaning of this attribute.
     //
     // Suggested use:
     //
@@ -71,7 +71,7 @@ public class Field extends BaseEntity {
     // 'int' or 'decimal    | holds value limits           |            |                  |               |
     private String format;
 
-    // Built-in fields can not be edited or removed via API.
+    // Built-in fields can not be removed via API.
     private Boolean builtIn;
 
     private String description;

@@ -18,7 +18,7 @@ public class FindTrackersWsV1 extends BaseWs {
     @GetMapping
     @Operation(summary = "List all trackers.",
             description = """            
-                    Tracker can be identified either by UID or by the combination of name and scope.
+                    Trackers can be identified either by UID or by the combination of name and scope.
                     """)
     @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:tracker'", "'workflow:tracker:find'"})
     public FindTrackersReturnV1 handle(@Valid @ParameterObject FindTrackersParamsV1 params) {

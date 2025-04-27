@@ -4,6 +4,7 @@ import cloudsupport.services.BaseService;
 import cloudsupport.services.BusinessException;
 import easynup.workflow.persistence.entities.Status;
 import easynup.workflow.persistence.entities.Tracker;
+import org.apache.logging.log4j.util.Strings;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -26,20 +27,24 @@ public class UpdateTrackerServiceV1 extends BaseService {
     @Transactional
     public void handle(UpdateTrackerParamsV1 params) {
 
-        // Standardize
-        params.setName(params.getName().trim());
-
         // Find
         Tracker tracker = findByUid(Tracker.class, params.getUid())
                 .orElseThrow(() -> new BusinessException(STATUS_NOT_FOUND.name()));
 
-        // Check if name is unique within the scope
-        this.validateNameUniquenessInScope(params.getName(), tracker.getScope(), tracker.getUid());
+        // Update name (optional)
+        if (Strings.isNotBlank(params.getName())) {
 
-        // Update
-        tracker.setName(params.getName());
+            // Standardize
+            params.setName(params.getName().trim());
 
-        // Update optional fields if they are provided
+            // Check if name is unique within the scope
+            this.validateNameUniquenessInScope(params.getName(), tracker.getScope(), tracker.getUid());
+
+            // Update
+            tracker.setName(params.getName());
+        }
+
+        // Update default status (optional)
         if (params.getDefaultStatusUid() != null) {
 
             // Find status
@@ -65,8 +70,8 @@ public class UpdateTrackerServiceV1 extends BaseService {
         Long count = em().createQuery("""
                         SELECT COUNT(1)
                         FROM   Tracker
-                        WHERE  name = :name 
-                               AND scope = :scope 
+                        WHERE  name = :name
+                               AND scope = :scope
                                AND uid != :currentUid
                                AND deletedBy IS NULL
                         """, Long.class)

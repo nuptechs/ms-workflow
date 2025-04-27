@@ -23,6 +23,6 @@ public class FindStatusesReturnStatusV1 {
     @Schema(description = "Indicates a final state.")
     private Boolean closed;
 
-    @Schema(description = "Indicates whether the status applies for all the trackers of the scope.")
+    @Schema(description = "Indicates whether the status applies to all the trackers of the scope.")
     private Boolean allTrackers;
 }

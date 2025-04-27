@@ -72,7 +72,7 @@ public class RearrangeStatusServiceV1 extends BaseService {
 
         return em().createQuery("""
                         FROM     Status
-                        WHERE    scope = :scope 
+                        WHERE    scope = :scope
                         ORDER BY position
                         """, Status.class)
                 .setParameter("scope", scope)
@@ -84,9 +84,9 @@ public class RearrangeStatusServiceV1 extends BaseService {
 
         em().createQuery("""
                         UPDATE Status
-                        SET    position = position + 1 
-                        WHERE  scope = :scope 
-                               AND position >= :startPosition 
+                        SET    position = position + 1
+                        WHERE  scope = :scope
+                               AND position >= :startPosition
                                AND position <= :endPosition
                         """)
                 .setParameter("scope", scope)
@@ -100,9 +100,9 @@ public class RearrangeStatusServiceV1 extends BaseService {
 
         em().createQuery("""
                         UPDATE Status
-                        SET    position = position - 1 
-                        WHERE  scope = :scope 
-                               AND position >= :startPosition 
+                        SET    position = position - 1
+                        WHERE  scope = :scope
+                               AND position >= :startPosition
                                AND position <= :endPosition
                         """)
                 .setParameter("scope", scope)

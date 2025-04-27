@@ -34,7 +34,7 @@ public class Status extends BaseEntity {
     // Indicates a "final" state
     private Boolean closed;
 
-    // Applies for all trackers
+    // Applies to all trackers
     private Boolean allTrackers;
 
     // Soft delete

@@ -61,7 +61,7 @@ public class CreateStatusServiceV1 extends BaseService {
 
         // Name must be unique within a scope
         Long count = em().createQuery("""
-                        SELECT COUNT(s) 
+                        SELECT COUNT(1)
                         FROM   Status
                         WHERE  scope = :scope AND name = :name AND deletedBy IS NULL
                         """, Long.class)

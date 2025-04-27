@@ -78,7 +78,7 @@ public class RearrangeTrackersServiceV1 extends BaseService {
 
         return em().createQuery("""
                         FROM     Tracker
-                        WHERE    scope = :scope 
+                        WHERE    scope = :scope
                         ORDER BY position
                         """, Tracker.class)
                 .setParameter("scope", scope)
@@ -90,9 +90,9 @@ public class RearrangeTrackersServiceV1 extends BaseService {
 
         em().createQuery("""
                         UPDATE Tracker
-                        SET    position = position + 1 
-                        WHERE  scope = :scope 
-                               AND position >= :startPosition 
+                        SET    position = position + 1
+                        WHERE  scope = :scope
+                               AND position >= :startPosition
                                AND position <= :endPosition
                         """)
                 .setParameter("scope", scope)
@@ -106,9 +106,9 @@ public class RearrangeTrackersServiceV1 extends BaseService {
 
         em().createQuery("""
                         UPDATE Tracker
-                        SET    position = position - 1 
-                        WHERE  scope = :scope 
-                               AND position >= :startPosition 
+                        SET    position = position - 1
+                        WHERE  scope = :scope
+                               AND position >= :startPosition
                                AND position <= :endPosition
                         """)
                 .setParameter("scope", scope)

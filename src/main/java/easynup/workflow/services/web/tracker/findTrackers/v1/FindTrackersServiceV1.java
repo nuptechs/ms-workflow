@@ -9,6 +9,14 @@ import java.util.stream.Collectors;
 @Service
 public class FindTrackersServiceV1 extends BaseService {
 
+    /**
+     * Handles the operation to retrieve a list of active trackers that have not been soft-deleted.
+     * The trackers are ordered by their scope and name in ascending order.
+     *
+     * @param params the parameters for finding trackers (currently not populated with any specific criteria)
+     * @return an instance of {@code FindTrackersReturnV1}, containing a list of tracker data represented by
+     *         {@code FindTrackersReturnTrackerV1}.
+     */
     public FindTrackersReturnV1 handle(FindTrackersParamsV1 params) {
 
         return FindTrackersReturnV1.builder()

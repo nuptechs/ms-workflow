@@ -3,11 +3,11 @@ package easynup.workflow.services.web.status.updateStatus.v1;
 import cloudsupport.services.BaseService;
 import cloudsupport.services.BusinessException;
 import easynup.workflow.persistence.entities.Status;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import static easynup.workflow.messages.ServiceError.STATUS_NAME_MUST_BE_UNIQUE_IN_SCOPE;
-import static easynup.workflow.messages.ServiceError.STATUS_NOT_FOUND;
+import static easynup.workflow.messages.ServiceError.*;
 
 @Service
 public class UpdateStatusServiceV1 extends BaseService {
@@ -29,24 +29,33 @@ public class UpdateStatusServiceV1 extends BaseService {
     @Transactional
     public void handle(UpdateStatusParamsV1 params) {
 
-        // Standardize
-        params.setName(params.getName().trim());
-
         // Find
         Status status = findByUid(Status.class, params.getUid())
                 .orElseThrow(() -> new BusinessException(STATUS_NOT_FOUND.name()));
 
-        // Check if name is unique within the scope
-        this.validateNameUniquenessInScope(params.getName(), status.getScope(), status.getUid());
+        // Update name (optional)
+        if (params.getName() != null) {
 
-        // Update
-        status.setName(params.getName());
-        
-        // Update optional fields if they are provided
+            // Standardize
+            params.setName(params.getName().trim());
+
+            // Must not be blank
+            if (StringUtils.isBlank(params.getName()))
+                throw new BusinessException(STATUS_NAME_MUST_NOT_BE_BLANK.name());
+
+            // Check if name is unique within the scope
+            this.validateNameUniquenessInScope(params.getName(), status.getScope(), status.getUid());
+
+            // Update
+            status.setName(params.getName());
+        }
+
+        // Update closed flag (optional)
         if (params.getClosed() != null) {
             status.setClosed(params.getClosed());
         }
-        
+
+        // Update allTrackers flag (optional)
         if (params.getAllTrackers() != null) {
             status.setAllTrackers(params.getAllTrackers());
         }
@@ -56,7 +65,7 @@ public class UpdateStatusServiceV1 extends BaseService {
 
     /**
      * Validates that the status name is unique within the given scope.
-     * 
+     *
      * @param name The name to validate
      * @param scope The scope in which the name should be unique
      * @param currentUid The UID of the current status (to exclude from uniqueness check)
@@ -67,8 +76,8 @@ public class UpdateStatusServiceV1 extends BaseService {
         Long count = em().createQuery("""
                         SELECT COUNT(1)
                         FROM   Status
-                        WHERE  name = :name 
-                               AND scope = :scope 
+                        WHERE  name = :name
+                               AND scope = :scope
                                AND uid != :currentUid
                                AND deletedBy IS NULL
                         """, Long.class)

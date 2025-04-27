@@ -3,6 +3,7 @@ package easynup.workflow.services.web.role.updateRole.v1;
 import cloudsupport.services.BaseService;
 import cloudsupport.services.BusinessException;
 import easynup.workflow.persistence.entities.Role;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -28,12 +29,6 @@ public class UpdateRoleServiceV1 extends BaseService {
     @Transactional
     public void handle(UpdateRoleParamsV1 params) {
 
-        // Standardize
-        params.setName(params.getName().trim());
-
-        // Check params
-        this.validate(params);
-
         // Find
         Role role = findByUid(Role.class, params.getUid())
                 .orElseThrow(() -> new BusinessException(ROLE_NOT_FOUND.name()));
@@ -42,20 +37,44 @@ public class UpdateRoleServiceV1 extends BaseService {
         if (Boolean.TRUE.equals(role.getImported()))
             throw new BusinessException(CANNOT_MODIFY_IMPORTED_ROLE.name());
 
-        // Update
-        role.setName(params.getName());
+        // Update name (optional)
+        if (params.getName() != null) {
+
+            // Standardize
+            params.setName(params.getName().trim());
+
+            // Must not be blank
+            if (StringUtils.isBlank(params.getName()))
+                throw new BusinessException(ROLE_NAME_MUST_NOT_BE_BLANK.name());
+
+            // Check if name is unique
+            this.validateNameUniqueness(params.getName(), role.getUid());
+
+            // Update
+            role.setName(params.getName());
+        }
+
         role.merge();
     }
 
-    private void validate(UpdateRoleParamsV1 params) {
+    /**
+     * Validates that the role name is unique.
+     *
+     * @param name The name to validate
+     * @param currentUid The UID of the current role (to exclude from uniqueness check)
+     * @throws BusinessException if another role with the same name exists
+     */
+    private void validateNameUniqueness(String name, Long currentUid) {
 
-        // Name must be unique
         Long count = em().createQuery("""
                         SELECT COUNT(1)
                         FROM   Role
-                        WHERE  name = :name AND deletedBy IS NULL
+                        WHERE  name = :name
+                               AND uid != :currentUid
+                               AND deletedBy IS NULL
                         """, Long.class)
-                .setParameter("name", params.getName())
+                .setParameter("name", name)
+                .setParameter("currentUid", currentUid)
                 .getSingleResult();
 
         if (count > 0)
