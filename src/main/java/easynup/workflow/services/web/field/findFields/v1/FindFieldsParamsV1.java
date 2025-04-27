@@ -1,5 +1,6 @@
 package easynup.workflow.services.web.field.findFields.v1;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -7,5 +8,6 @@ import lombok.Setter;
 @Setter
 public class FindFieldsParamsV1 {
 
-    // No param yet
+    @Schema(description = "Scope of the trackers. The scope serves as a tenant discriminator.")
+    private String scope;
 }

@@ -2,12 +2,20 @@ package easynup.workflow.services.web.field.findFields.v1;
 
 import cloudsupport.services.BaseService;
 import easynup.workflow.persistence.entities.Field;
+import jakarta.persistence.TypedQuery;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
 public class FindFieldsServiceV1 extends BaseService {
+
+    private static final String TEMPLATE = """
+                FROM       Field
+                WHERE      deletedBy IS NULL #scopeFilter#
+                ORDER BY   scope, name ASC
+                """;
 
     /**
      * Handles the input parameters to fetch and construct a list of fields that are not deleted,
@@ -21,31 +29,39 @@ public class FindFieldsServiceV1 extends BaseService {
      */
     public FindFieldsReturnV1 handle(FindFieldsParamsV1 params) {
 
+        // Filters
+        String jpql = TEMPLATE.replace("#scopeFilter#",
+                params.getScope() != null ? "AND scope = :scope" : "");
+
+        // Bind
+        TypedQuery<Field> query = em().createQuery(jpql, Field.class);
+        if (params.getScope() != null) {
+            query.setParameter("scope", params.getScope());
+        }
+
+        // Query
+        List<Field> items = query.getResultList();
+
+        // Convert
         return FindFieldsReturnV1.builder()
-                .list(
-                        em().createQuery("""
-                                        FROM       Field
-                                        WHERE      deletedBy IS NULL
-                                        ORDER BY   scope, name ASC
-                                        """, Field.class)
-                                .getResultList()
-                                .stream()
-                                .map(f -> FindFieldsReturnFieldV1.builder()
-                                        .uid(f.getUid())
-                                        .scope(f.getScope())
-                                        .name(f.getName())
-                                        .position(f.getPosition())
-                                        .required(f.getRequired())
-                                        .filter(f.getFilter())
-                                        .searchable(f.getSearchable())
-                                        .allRoles(f.getAllRoles())
-                                        .allTrackers(f.getAllTrackers())
-                                        .format(f.getFormat())
-                                        .description(f.getDescription())
-                                        .builtIn(f.getBuiltIn())
-                                        .build()
-                                )
-                                .collect(Collectors.toList())
+                .list(items
+                        .stream()
+                        .map(f -> FindFieldsReturnFieldV1.builder()
+                                .uid(f.getUid())
+                                .scope(f.getScope())
+                                .name(f.getName())
+                                .position(f.getPosition())
+                                .required(f.getRequired())
+                                .filter(f.getFilter())
+                                .searchable(f.getSearchable())
+                                .allRoles(f.getAllRoles())
+                                .allTrackers(f.getAllTrackers())
+                                .format(f.getFormat())
+                                .description(f.getDescription())
+                                .builtIn(f.getBuiltIn())
+                                .build()
+                        )
+                        .collect(Collectors.toList())
                 )
                 .build();
     }
