@@ -3,6 +3,8 @@ package easynup.workflow.persistence.entities;
 import cloudsupport.persistence.BaseEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -13,6 +15,8 @@ import java.time.OffsetDateTime;
 // custom (user-defined).
 
 @Entity
+@Table(uniqueConstraints = {
+        @UniqueConstraint(name = "uk_field_scope_name_position", columnNames = "scope, name, position")})
 @Getter
 @Setter
 public class Field extends BaseEntity {
@@ -29,10 +33,10 @@ public class Field extends BaseEntity {
 
     private String name;
     private Integer position;
-    private Boolean isRequired;
+    private Boolean required;
 
     // Indicates whether the UI can offer this field in search forms
-    private Boolean isFilter;
+    private Boolean filter;
 
     // Indicates whether this field can be indexed
     private Boolean searchable;

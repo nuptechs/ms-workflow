@@ -1,0 +1,27 @@
+package easynup.workflow.services.web.status.createStatus.v1;
+
+import cloudsupport.security.HasAnyAuthority;
+import cloudsupport.services.Uid;
+import cloudsupport.services.web.BaseWs;
+import cloudsupport.services.web.Ws;
+import io.swagger.v3.oas.annotations.Operation;
+import jakarta.inject.Inject;
+import jakarta.validation.Valid;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
+@Ws
+public class CreateStatusWsV1 extends BaseWs {
+
+    @Inject
+    private CreateStatusServiceV1 serviceV1;
+
+    @PostMapping
+    @Operation(summary = "Create a status.",
+            description = """
+                    """)
+    @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:status'", "'workflow:role:status'"})
+    public Uid handle(@Valid @RequestBody CreateStatusParamsV1 params) {
+        return serviceV1.handle(params);
+    }
+}

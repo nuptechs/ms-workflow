@@ -1,7 +1,6 @@
 package easynup.workflow.persistence.entities;
 
 import cloudsupport.persistence.BaseEntity;
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.ManyToOne;

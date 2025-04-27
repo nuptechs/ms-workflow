@@ -1,10 +1,7 @@
 package easynup.workflow.persistence.entities;
 
 import cloudsupport.persistence.BaseEntity;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.ManyToOne;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -14,6 +11,8 @@ import java.time.OffsetDateTime;
 // fine-grained control over transitions and field rules within the workflow.
 
 @Entity
+@Table(uniqueConstraints = {
+        @UniqueConstraint(name = "uk_tracker_scope_name_position", columnNames = "scope, name, position")})
 @Getter
 @Setter
 public class Tracker extends BaseEntity {

@@ -21,13 +21,13 @@ public class Role extends BaseEntity {
 
     // If the role is imported (not managed by this service), the role name
     // serves as a key, and the internal UID may be irrelevant
+    @Column(unique = true)
     private String name;
-    private Integer position;
 
     // Indicates whether this role is managed externally to this service
-    private Boolean isImported;
+    private Boolean imported;
 
-    // Date of the last synchronization
+    // Date of the first insertion or the last synchronization
     private OffsetDateTime lastImportDate;
 
     // Soft delete
