@@ -13,19 +13,18 @@ import static easynup.workflow.messages.ServiceError.STATUS_NOT_FOUND;
 public class UpdateStatusServiceV1 extends BaseService {
 
     /**
-     * Updates an existing status identified by its unique identifier (UID).
-     * The status name must be unique within the same scope.
-     * 
-     * @param params An object containing the details of the status to be updated,
-     *               including the UID of the status and the new values to assign.
-     *               - The `uid` represents the unique identifier of the status.
-     *               - The `name` represents the new name to assign to the status.
-     *               - The `closed` indicates whether this status is final.
-     *               - The `allTrackers` indicates whether this status applies to all trackers.
-     *               All string values are trimmed for standardization.
-     *               If the status with the specified UID is not found,
-     *               or the new name is not unique within the scope,
-     *               appropriate exceptions are thrown.
+     * Updates the details of an existing status identified by the provided parameters.
+     *
+     * The method performs the following operations:
+     * - Standardizes and trims the status name.
+     * - Validates the uniqueness of the status name within the identified scope.
+     * - Updates the status name and other optional fields like "closed" and "allTrackers".
+     * - Merges the updated status entity into the persistence context.
+     *
+     * @param params The parameters containing the details for updating the status.
+     *               Must include a non-null UID to identify the status and a non-blank name.
+     *               Optional fields like "closed" and "allTrackers" can also be provided for update.
+     * @throws BusinessException If the status is not found or the provided name is not unique within the scope.
      */
     @Transactional
     public void handle(UpdateStatusParamsV1 params) {
