@@ -16,9 +16,9 @@ public class RearrangeStatusWsV1 extends BaseWs {
     private RearrangeStatusServiceV1 serviceV1;
 
     @PostMapping
-    @Operation(summary = "Rearrange status items within its scope",
+    @Operation(summary = "Rearrange status entry within its scope",
         description = """
-                Allows reordering of existing status items within the same scope.
+                Allows reordering of existing statuses within the same scope.
                 """)
     @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:status'", "'workflow:status:rearrange'"})
     public void handle(@Valid @RequestBody RearrangeStatusParamsV1 params) {

@@ -8,7 +8,7 @@ import easynup.workflow.persistence.entities.Status;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
-import static easynup.workflow.messages.ServiceError.STATUS_NAME_MUST_BE_UNIQUE;
+import static easynup.workflow.messages.ServiceError.STATUS_NAME_MUST_BE_UNIQUE_IN_SCOPE;
 
 @Service
 public class CreateStatusServiceV1 extends BaseService {
@@ -70,7 +70,7 @@ public class CreateStatusServiceV1 extends BaseService {
                 .getSingleResult();
 
         if (count > 0) {
-            throw new BusinessException(STATUS_NAME_MUST_BE_UNIQUE.name());
+            throw new BusinessException(STATUS_NAME_MUST_BE_UNIQUE_IN_SCOPE.name());
         }
     }
 }

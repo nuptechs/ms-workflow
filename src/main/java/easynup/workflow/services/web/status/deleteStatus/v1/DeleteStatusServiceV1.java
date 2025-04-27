@@ -31,7 +31,7 @@ public class DeleteStatusServiceV1 extends BaseService {
     @Transactional
     public void handle(DeleteStatusParamsV1 params) {
 
-        // Find status
+        // Find
         Status status = findByUid(Status.class, params.getUid())
                     .orElseThrow(() -> new BusinessException(STATUS_NOT_FOUND.name()));
 

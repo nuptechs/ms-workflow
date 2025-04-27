@@ -24,7 +24,7 @@ public class CreateStatusWsV1 extends BaseWs {
             Scope serves as a tenant discriminator and enables logical data isolation.
             Position is assigned automatically (starting at 1 and incremented for each new status in the same scope).
             'closed' marks the status as a final state.
-            'allTrackers' makes the status available to all tracker types.
+            'allTrackers' makes the status available to all trackers.
             Statuses define the possible states and govern workflow transitions for items in the specified scope.
             """)
     @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:status'", "'workflow:status:create'"})

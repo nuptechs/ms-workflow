@@ -16,7 +16,12 @@ public class FindStatusesWsV1 extends BaseWs {
     private FindStatusesServiceV1 serviceV1;
 
     @GetMapping
-    @Operation(summary = "List all statuses.")
+    @Operation(summary = "List all statuses.",
+            description = """            
+                    Status can be identified either by UID or by the combination of name and scope.
+                    `Closed` statuses indicate final state.
+                    Status can be applied for all the trackers of the scope (flag `allTrackers`).
+                    """)
     @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:status'", "'workflow:status:find'"})
     public FindStatusesReturnV1 handle(@Valid @ParameterObject FindStatusesParamsV1 params) {
         return serviceV1.handle(params);

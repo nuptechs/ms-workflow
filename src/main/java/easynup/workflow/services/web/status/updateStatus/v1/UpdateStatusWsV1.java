@@ -16,9 +16,12 @@ public class UpdateStatusWsV1 extends BaseWs {
     private UpdateStatusServiceV1 serviceV1;
 
     @PostMapping
-    @Operation(summary = " .",
+    @Operation(summary = "Update the status.",
             description = """
-                    .""")
+                    The new status name must unique within the same scope.
+                    'closed' marks the status as a final state.
+                    'allTrackers' makes the status available to all trackers.
+                    """)
     @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:status'", "'workflow:status:update'"})
     public void handle(@Valid @RequestBody UpdateStatusParamsV1 params) {
         serviceV1.handle(params);

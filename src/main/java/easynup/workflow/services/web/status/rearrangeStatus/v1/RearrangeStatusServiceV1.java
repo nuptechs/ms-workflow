@@ -28,7 +28,7 @@ public class RearrangeStatusServiceV1 extends BaseService {
     @Transactional
     public void handle(RearrangeStatusParamsV1 params) {
 
-        // Find status
+        // Find
         Status statusToRearrange = findByUid(Status.class, params.getUid())
                 .orElseThrow(() -> new BusinessException(STATUS_NOT_FOUND.name()));
 
