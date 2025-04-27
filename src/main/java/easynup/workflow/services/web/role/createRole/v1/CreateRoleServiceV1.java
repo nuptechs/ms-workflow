@@ -13,6 +13,15 @@ import static easynup.workflow.messages.ServiceError.ROLE_NAME_MUST_BE_UNIQUE;
 @Service
 public class CreateRoleServiceV1 extends BaseService {
 
+    /**
+     * Creates a new role with the specified parameters and assigns it a unique identifier.
+     * The role name must be unique among both imported and locally managed roles.
+     *
+     * @param params the parameters containing the name of the role to be created.
+     *               The role name must not be blank and will be trimmed during processing.
+     * @return a {@code Uid} representing the unique identifier of the newly created role.
+     * @throws BusinessException if the role name is not unique.
+     */
     @Transactional
     public Uid handle(CreateRoleParamsV1 params) {
 

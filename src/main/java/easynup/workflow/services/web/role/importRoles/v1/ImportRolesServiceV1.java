@@ -23,6 +23,18 @@ public class ImportRolesServiceV1 extends BaseService {
     @Inject
     private AuditingComponent auditingComponent;
 
+    /**
+     * Handles the import of roles based on the given parameters, enabling synchronization and reporting.
+     * The method ensures that the role names are standardized and validated, existing roles are updated as
+     * per the provided sync parameter, new roles are inserted, and old roles (if applicable) are soft deleted.
+     * Finally, a detailed report is returned outlining the inserted, already existing, and deleted roles.
+     *
+     * @param params The parameters specifying the roles to be imported, including options for synchronization
+     *               and validation. Contains a list of role names and an optional sync flag to manage existing
+     *               and deleted roles.
+     * @return An {@link ImportRolesReturnV1} instance containing details of the newly inserted roles, already
+     * existing roles, and roles that were deleted due to the sync operation.
+     */
     @Transactional
     public ImportRolesReturnV1 handle(ImportRolesParamsV1 params) {
 

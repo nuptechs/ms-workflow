@@ -20,6 +20,15 @@ public class DeleteRoleServiceV1 extends BaseService {
     @Inject
     private AuditingComponent auditingComponent;
 
+    /**
+     * Handles the deletion of a role. The deletion is performed as a "soft delete",
+     * by updating the deleted date and deleted by fields for the specified role.
+     * The role can be identified either by its unique identifier (UID) or its name.
+     * Throws a {@link BusinessException} if the role is not found or if mandatory parameters are missing.
+     *
+     * @param params The parameters containing the necessary information to identify
+     *               the role to be deleted. Either the UID or the name must be provided.
+     */
     @Transactional
     public void handle(DeleteRoleParamsV1 params) {
 

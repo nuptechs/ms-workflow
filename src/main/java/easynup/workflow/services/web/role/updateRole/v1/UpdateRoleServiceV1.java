@@ -11,6 +11,20 @@ import static easynup.workflow.messages.ServiceError.*;
 @Service
 public class UpdateRoleServiceV1 extends BaseService {
 
+    /**
+     * Updates the name of a locally managed role identified by its unique identifier (UID).
+     * The new role name must be unique among both imported and locally created roles.
+     * Note that roles marked as imported cannot be updated.
+     *
+     * @param params An object containing the details of the role to be updated,
+     *               including the UID of the role and the desired new name.
+     *               - The `uid` represents the unique identifier of the role.
+     *               - The `nameAfter` represents the new name to assign to the role.
+     *               The `nameAfter` is trimmed for standardization.
+     *               If the role with the specified UID is not found,
+     *               or the new name is not unique, or the role is imported,
+     *               appropriate exceptions are thrown.
+     */
     @Transactional
     public void handle(UpdateRoleParamsV1 params) {
 
