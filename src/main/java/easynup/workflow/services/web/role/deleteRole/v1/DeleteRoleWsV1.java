@@ -18,8 +18,10 @@ public class DeleteRoleWsV1 extends BaseWs {
     @PostMapping
     @Operation(summary = "Delete a locally managed or imported role.",
             description = """
-                    It is performed a soft delete. Associated status transitions, field custom visibilities and
-                    field status rules will be permanently deleted.""")
+                    Performs a soft delete on the role.
+                    Associated status transitions, field custom visibilities and field status rules will 
+                    be permanently deleted.
+                    """)
     @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:role'", "'workflow:role:delete'"})
     public void handle(@Valid @RequestBody DeleteRoleParamsV1 params) {
         serviceV1.handle(params);

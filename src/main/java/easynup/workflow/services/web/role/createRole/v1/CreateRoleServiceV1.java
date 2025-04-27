@@ -45,7 +45,10 @@ public class CreateRoleServiceV1 extends BaseService {
 
         // Name must be unique
         Long count = em().createQuery("""
-                SELECT COUNT(1) FROM Role WHERE name = :name AND deletedBy IS NULL """, Long.class) // JPQL
+                SELECT COUNT(1)
+                FROM   Role
+                WHERE  name = :name AND deletedBy IS NULL
+                """, Long.class)
                 .setParameter("name", params.getName())
                 .getSingleResult();
 

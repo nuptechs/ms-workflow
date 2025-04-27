@@ -17,10 +17,17 @@ public class CreateStatusWsV1 extends BaseWs {
     private CreateStatusServiceV1 serviceV1;
 
     @PostMapping
-    @Operation(summary = "Create a status.",
-            description = """
-                    """)
-    @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:status'", "'workflow:role:status'"})
+    @Operation(
+        summary = "Create a new status within the given scope.",
+        description = """
+            The status name must be unique within its scope.
+            Scope serves as a tenant discriminator and enables logical data isolation.
+            Position is assigned automatically (starting at 1 and incremented for each new status in the same scope).
+            'closed' marks the status as a final state.
+            'allTrackers' makes the status available to all tracker types.
+            Statuses define the possible states and govern workflow transitions for items in the specified scope.
+            """)
+    @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:status'", "'workflow:status:create'"})
     public Uid handle(@Valid @RequestBody CreateStatusParamsV1 params) {
         return serviceV1.handle(params);
     }

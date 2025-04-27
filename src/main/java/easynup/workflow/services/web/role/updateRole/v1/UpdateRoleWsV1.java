@@ -19,7 +19,8 @@ public class UpdateRoleWsV1 extends BaseWs {
     @Operation(summary = "Update the name of a locally managed role.",
             description = """
                     The new role name must unique among both imported and locally created roles.
-                    Imported roles can not be changed.""")
+                    Imported roles can not be changed.
+                    """)
     @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:role'", "'workflow:role:update'"})
     public void handle(@Valid @RequestBody UpdateRoleParamsV1 params) {
         serviceV1.handle(params);

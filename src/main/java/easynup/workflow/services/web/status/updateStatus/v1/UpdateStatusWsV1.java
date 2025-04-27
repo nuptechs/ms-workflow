@@ -16,11 +16,10 @@ public class UpdateStatusWsV1 extends BaseWs {
     private UpdateStatusServiceV1 serviceV1;
 
     @PostMapping
-    @Operation(summary = "Update the name of a locally managed role.",
+    @Operation(summary = " .",
             description = """
-                    The new role name must unique among both imported and locally created roles.
-                    Imported roles can not be changed.""")
-    @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:role'", "'workflow:role:update'"})
+                    .""")
+    @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:status'", "'workflow:status:update'"})
     public void handle(@Valid @RequestBody UpdateStatusParamsV1 params) {
         serviceV1.handle(params);
     }

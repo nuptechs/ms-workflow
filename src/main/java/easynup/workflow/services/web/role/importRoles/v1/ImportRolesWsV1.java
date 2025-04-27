@@ -23,7 +23,8 @@ public class ImportRolesWsV1 extends BaseWs {
                     If the option 'sync' is enabled, the previously imported roles that are not
                     present in the current import will be deleted.
                     A report will be returned containing the list of newly inserted roles, deleted roles
-                    and the roles that already existed before the operation.""")
+                    and the roles that already existed before the operation.
+                    """)
     @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:role'", "'workflow:role:import'"})
     public ImportRolesReturnV1 handle(@Valid @RequestBody ImportRolesParamsV1 params) {
         return serviceV1.handle(params);

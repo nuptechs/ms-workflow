@@ -29,7 +29,7 @@ public class UpdateRoleServiceV1 extends BaseService {
     public void handle(UpdateRoleParamsV1 params) {
 
         // Standardize
-        params.setNameAfter(params.getNameAfter().trim());
+        params.setName(params.getName().trim());
 
         // Check params
         this.validate(params);
@@ -43,7 +43,7 @@ public class UpdateRoleServiceV1 extends BaseService {
             throw new BusinessException(CANNOT_MODIFY_IMPORTED_ROLE.name());
 
         // Update
-        role.setName(params.getNameAfter());
+        role.setName(params.getName());
         role.merge();
     }
 
@@ -51,8 +51,11 @@ public class UpdateRoleServiceV1 extends BaseService {
 
         // Name must be unique
         Long count = em().createQuery("""
-                SELECT COUNT(1) FROM Role WHERE name = :name AND deletedBy IS NULL""", Long.class) // JPQL
-                .setParameter("name", params.getNameAfter())
+                        SELECT COUNT(1)
+                        FROM   Role
+                        WHERE  name = :name AND deletedBy IS NULL
+                        """, Long.class)
+                .setParameter("name", params.getName())
                 .getSingleResult();
 
         if (count > 0)

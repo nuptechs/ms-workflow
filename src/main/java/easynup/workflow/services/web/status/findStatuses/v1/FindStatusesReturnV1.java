@@ -9,5 +9,5 @@ import java.util.List;
 @Builder
 public class FindStatusesReturnV1 {
 
-    List<FindStatusesReturnRoleV1> list;
+    List<FindStatusesReturnStatusV1> list;
 }

@@ -47,9 +47,9 @@ public class ImportRolesServiceV1 extends BaseService {
 
         // List current imported roles
         List<Role> currentRoles = em().createQuery("""
-                FROM Role 
-                WHERE deletedBy IS NULL AND imported = true """,
-                        Role.class) // JPQL
+                        FROM  Role
+                        WHERE deletedBy IS NULL AND imported = true
+                        """, Role.class)
                 .getResultList();
 
         // Map by name
@@ -125,9 +125,10 @@ public class ImportRolesServiceV1 extends BaseService {
 
         // Name must be unique
         Long count = em().createQuery("""
-                SELECT COUNT(1) FROM Role 
-                WHERE name in (:names) AND deletedBy IS NULL AND imported = false """,
-                        Long.class) // JPQL
+                        SELECT COUNT(1)
+                        FROM   Role
+                        WHERE  name in (:names) AND deletedBy IS NULL AND imported = false
+                        """, Long.class)
                 .setParameter("names", params.getNames())
                 .getSingleResult();
 

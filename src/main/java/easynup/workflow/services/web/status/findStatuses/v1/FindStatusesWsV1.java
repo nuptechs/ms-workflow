@@ -16,13 +16,8 @@ public class FindStatusesWsV1 extends BaseWs {
     private FindStatusesServiceV1 serviceV1;
 
     @GetMapping
-    @Operation(summary = "List all roles.",
-            description = """
-                    The role name is unique among all roles (both imported and locally created).
-                    All roles have an internally generated UID.
-                    If the role is imported (not managed by this service), the role name serves as a key,
-                    and the internal UID may be irrelevant.""")
-    @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:role'", "'workflow:role:find'"})
+    @Operation(summary = "List all statuses.")
+    @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:status'", "'workflow:status:find'"})
     public FindStatusesReturnV1 handle(@Valid @ParameterObject FindStatusesParamsV1 params) {
         return serviceV1.handle(params);
     }

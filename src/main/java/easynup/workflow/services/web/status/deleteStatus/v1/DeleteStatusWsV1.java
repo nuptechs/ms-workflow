@@ -16,11 +16,13 @@ public class DeleteStatusWsV1 extends BaseWs {
     private DeleteStatusServiceV1 serviceV1;
 
     @PostMapping
-    @Operation(summary = "Delete a locally managed or imported role.",
+    @Operation(summary = "Delete a status from the specified scope.",
             description = """
-                    It is performed a soft delete. Associated status transitions, field custom visibilities and
-                    field status rules will be permanently deleted.""")
-    @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:role'", "'workflow:role:delete'"})
+                    Performs a soft delete on the status.
+                    Associated workflow transitions, rules, and other dependencies will be affected.
+                    Status can be identified either by UID or by the combination of name and scope.
+                    """)
+    @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:status'", "'workflow:status:delete'"})
     public void handle(@Valid @RequestBody DeleteStatusParamsV1 params) {
         serviceV1.handle(params);
     }

@@ -20,8 +20,9 @@ public class CreateRoleWsV1 extends BaseWs {
     @Operation(summary = "Create a locally managed role.",
             description = """
                     The role name must unique among both imported and locally created roles.
-                    Role represents an access level assigned to a user or group of users. 
-                    It allows fine-grained control over transitions and field rules within the workflow.""")
+                    Role represents an access level assigned to a user or group of users.
+                    It allows fine-grained control over transitions and field rules within the workflow.
+                    """)
     @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:role'", "'workflow:role:create'"})
     public Uid handle(@Valid @RequestBody CreateRoleParamsV1 params) {
         return serviceV1.handle(params);

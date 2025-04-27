@@ -16,6 +16,6 @@ public class UpdateRoleParamsV1 {
 
     @Schema(description = "The new name of the role. The role name must be unique.")
     @NotBlank
-    private String nameAfter;
+    private String name;
 
 }

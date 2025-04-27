@@ -20,11 +20,11 @@ public class FindRolesServiceV1 extends BaseService {
 
         return FindRolesReturnV1.builder()
                 .list(
-                        em().createQuery("" +
-                                                " FROM Role               " +
-                                                " WHERE deletedBy IS NULL " +
-                                                " ORDER BY name ASC       ",
-                                        Role.class)
+                        em().createQuery("""
+                                        FROM     Role
+                                        WHERE    deletedBy IS NULL
+                                        ORDER BY name ASC
+                                        """, Role.class)
                                 .getResultList()
                                 .stream()
                                 .map(r -> FindRolesReturnRoleV1.builder()
