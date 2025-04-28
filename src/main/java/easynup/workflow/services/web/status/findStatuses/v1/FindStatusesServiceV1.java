@@ -16,11 +16,11 @@ public class FindStatusesServiceV1 extends BaseService {
     private static final String TEMPLATE = """
                 FROM       Status
                 WHERE      deletedBy IS NULL #scopeFilter#
-                ORDER BY   scope, name ASC
+                ORDER BY   scope ASC, position ASC
                 """;
 
     /**
-     * Handles the retrieval of all statuses that have not been soft deleted, ordered by scope and name.
+     * Handles the retrieval of all statuses that have not been soft deleted, ordered by scope and position.
      *
      * @param params Parameters for the status retrieval. Currently, no specific fields are defined.
      * @return An instance of {@code FindStatusesReturnV1} containing the list of statuses, each represented as

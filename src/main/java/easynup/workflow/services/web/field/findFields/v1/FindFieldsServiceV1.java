@@ -16,18 +16,17 @@ public class FindFieldsServiceV1 extends BaseService {
     private static final String TEMPLATE = """
                 FROM       Field
                 WHERE      deletedBy IS NULL #scopeFilter#
-                ORDER BY   scope, name ASC
+                ORDER BY   scope ASC, position ASC
                 """;
 
     /**
      * Handles the input parameters to fetch and construct a list of fields that are not deleted,
-     * and orders them by scope and name in ascending order. The method filters out any fields that
+     * and orders them by scope and position. The method filters out any fields that
      * are marked as deleted and converts the database entities into a more user-friendly representation.
      *
      * @param params Input parameters for fetching the fields. Currently, this object does not hold any attributes.
      * @return A {@link FindFieldsReturnV1} object containing a list of fields, each represented by
-     *         {@link FindFieldsFieldV1}, with their attributes such as UID, scope, name, position,
-     *         and various field configurations.
+     *         {@link FindFieldsFieldV1}, with their attributes.
      */
     @Transactional(readOnly = true)
     public FindFieldsReturnV1 handle(FindFieldsParamsV1 params) {

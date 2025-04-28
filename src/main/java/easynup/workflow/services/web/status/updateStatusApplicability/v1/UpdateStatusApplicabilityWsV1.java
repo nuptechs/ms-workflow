@@ -10,20 +10,18 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
 @Ws
-public class UpdateStatusWsV1 extends BaseWs {
+public class UpdateStatusApplicabilityWsV1 extends BaseWs {
 
     @Inject
-    private UpdateStatusServiceV1 serviceV1;
+    private UpdateStatusApplicabilityServiceV1 serviceV1;
 
     @PostMapping
-    @Operation(summary = "Update the status record.",
+    @Operation(summary = "Update the status applicability configuration.",
             description = """
-                    The new status name must unique within the same scope.
-                    'closed' marks the status as a final state.
-                    'allTrackers' makes the status available to all trackers.
+                    A status may apply globally (to all trackers) or to a custom (possibly empty) list of trackers.
                     """)
     @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:status'", "'workflow:status:update'"})
-    public void handle(@Valid @RequestBody UpdateStatusParamsV1 params) {
+    public void handle(@Valid @RequestBody UpdateStatusApplicabilityParamsV1 params) {
         serviceV1.handle(params);
     }
 }

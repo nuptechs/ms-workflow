@@ -29,9 +29,6 @@ public class CreateFieldParamsV1 {
     @Schema(description = "If set, this field is available to all roles.")
     private Boolean allRoles;
 
-    @Schema(description = "If set, this field is available to all trackers.")
-    private Boolean allTrackers;
-
     @Schema(description = "Format specification for the field (e.g., date format, number format). " +
             "Client applications will define the meaning of this attribute.")
     @NotBlank

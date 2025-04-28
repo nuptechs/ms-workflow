@@ -21,6 +21,7 @@ public class CreateFieldWsV1 extends BaseWs {
             summary = "Create a new custom field within the given scope.",
             description = """
             The field name must be unique within its scope.
+            The new field isn’t globally applicable to all trackers by default.
             Scope serves as a tenant discriminator and enables logical data isolation.
             Fields represent data elements (attributes) that can be associated with different trackers of a business
             entity type or scope (e.g., "task", "project", "contract", "issue").

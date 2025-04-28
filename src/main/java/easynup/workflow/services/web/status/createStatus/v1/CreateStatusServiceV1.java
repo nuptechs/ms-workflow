@@ -19,10 +19,10 @@ public class CreateStatusServiceV1 extends BaseService {
      * determines the next position for the status, and persists it in the database.
      *
      * @param params the parameters required to create the new status. Includes scope, name,
-     *               whether it is a closed state, and whether it applies to all trackers.
-     *               The scope serves as a tenant discriminator, and the name must be unique
-     *               within its scope.
+     *               and whether it is a closed state. The scope serves as a tenant discriminator,
+     *               and the name must be unique within its scope.
      * @return the unique identifier (Uid) of the newly created status.
+     * @throws BusinessException if a status with same name already exists in the scope
      */
     @Transactional
     public Uid handle(CreateStatusParamsV1 params) {
@@ -51,7 +51,7 @@ public class CreateStatusServiceV1 extends BaseService {
         e.setName(params.getName());
         e.setPosition(nextPosition);
         e.setClosed(Boolean.TRUE.equals(params.getClosed()));
-        e.setAllTrackers(Boolean.TRUE.equals(params.getAllTrackers()));
+        e.setAllTrackers(false);
         e.persist();
 
         return new Uid(e.getUid());

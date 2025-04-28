@@ -12,6 +12,23 @@ import static easynup.workflow.messages.ServiceError.*;
 @Service
 public class UpdateFieldServiceV1 extends BaseService {
 
+    /**
+     * Handles the update of a field based on the provided parameters.
+     *
+     * @param params The object containing the details for updating the field, including:
+     *               - uid: The UID of the field to update (required).
+     *               - name: The new name of the field, if applicable. It must be unique within the scope.
+     *               - required: The flag indicating if the field is required (optional).
+     *               - filter: The flag indicating if the field can be used as a search filter (optional).
+     *               - searchable: The flag indicating if the field is searchable (optional).
+     *               - allRoles: The flag to indicate if the field applies to all roles (optional).
+     *               - format: The format specification for the field (optional).
+     *               - description: A description for the field (optional).
+     * @throws BusinessException if the field with the specified UID is not found,
+     *                           if attempting to modify a built-in field,
+     *                           if the field name is blank or not unique within the scope,
+     *                           or for other validation errors.
+     */
     @Transactional
     public void handle(UpdateFieldParamsV1 params) {
 
@@ -59,12 +76,7 @@ public class UpdateFieldServiceV1 extends BaseService {
         if (params.getAllRoles() != null) {
             field.setAllRoles(params.getAllRoles());
         }
-        
-        // Update allTrackers flag (optional)
-        if (params.getAllTrackers() != null) {
-            field.setAllTrackers(params.getAllTrackers());
-        }
-        
+
         // Update format (optional)
         if (params.getFormat() != null) {
 

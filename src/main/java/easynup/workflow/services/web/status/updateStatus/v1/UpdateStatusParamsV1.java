@@ -18,7 +18,4 @@ public class UpdateStatusParamsV1 {
 
     @Schema(description = "Optional flag indicating whether this status is final; null means unchanged.")
     private Boolean closed;
-
-    @Schema(description = "Optional flag indicating whether this status applies to all trackers; null means unchanged.")
-    private Boolean allTrackers;
 }

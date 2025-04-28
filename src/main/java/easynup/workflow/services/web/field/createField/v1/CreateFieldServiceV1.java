@@ -72,7 +72,7 @@ public class CreateFieldServiceV1 extends BaseService {
         e.setFilter(params.getFilter() != null ? params.getFilter() : false);
         e.setSearchable(params.getSearchable() != null ? params.getSearchable() : false);
         e.setAllRoles(params.getAllRoles() != null ? params.getAllRoles() : false);
-        e.setAllTrackers(params.getAllTrackers() != null ? params.getAllTrackers() : false);
+        e.setAllTrackers(false);
         e.persist();
 
         return new Uid(e.getUid());

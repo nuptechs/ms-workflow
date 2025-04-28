@@ -13,18 +13,18 @@ import static easynup.workflow.messages.ServiceError.*;
 public class UpdateStatusServiceV1 extends BaseService {
 
     /**
-     * Updates the details of an existing status identified by the provided parameters.
+     * Handles the update of a status record.
+     * This method updates specific attributes of the status, including its name and closed state,
+     * based on the provided parameters. Ensures that the name is unique within the specified scope
+     * and adheres to defined validation rules.
      *
-     * The method performs the following operations:
-     * - Standardizes and trims the status name.
-     * - Validates the uniqueness of the status name within the identified scope.
-     * - Updates the status name and other optional fields like "closed" and "allTrackers".
-     * - Merges the updated status entity into the persistence context.
-     *
-     * @param params The parameters containing the details for updating the status.
-     *               Must include a non-null UID to identify the status and a non-blank name.
-     *               Optional fields like "closed" and "allTrackers" can also be provided for update.
-     * @throws BusinessException If the status is not found or the provided name is not unique within the scope.
+     * @param params The parameters containing the status UID, optional new name, and optional closed flag.
+     *               - The UID identifies the status record to be updated.
+     *               - The name, if provided, is standardized, validated for uniqueness within the scope,
+     *                 and updated accordingly.
+     *               - The closed flag, if provided, updates the finality of the status.
+     * @throws BusinessException if the status UID is not found, the provided name is blank,
+     *                           or the name is not unique within the same scope.
      */
     @Transactional
     public void handle(UpdateStatusParamsV1 params) {
@@ -53,11 +53,6 @@ public class UpdateStatusServiceV1 extends BaseService {
         // Update closed flag (optional)
         if (params.getClosed() != null) {
             status.setClosed(params.getClosed());
-        }
-
-        // Update allTrackers flag (optional)
-        if (params.getAllTrackers() != null) {
-            status.setAllTrackers(params.getAllTrackers());
         }
         
         status.merge();

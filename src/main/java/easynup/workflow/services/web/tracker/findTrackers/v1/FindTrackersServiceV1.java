@@ -17,12 +17,12 @@ public class FindTrackersServiceV1 extends BaseService {
                 FROM       Tracker
                 JOIN FETCH Tracker.defaultStatus
                 WHERE      deletedBy IS NULL #scopeFilter#
-                ORDER BY   scope, name ASC
+                ORDER BY   scope ASC, position ASC
                 """;
 
     /**
      * Handles the operation to retrieve a list of active trackers that have not been soft-deleted.
-     * The trackers are ordered by their scope and name in ascending order.
+     * The trackers are ordered by their scope and position.
      *
      * @param params the parameters for finding trackers (currently not populated with any specific criteria)
      * @return an instance of {@code FindTrackersReturnV1}, containing a list of tracker data represented by

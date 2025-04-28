@@ -3,12 +3,10 @@ package easynup.workflow.services.web.field.findField.v1;
 import cloudsupport.services.BaseService;
 import cloudsupport.services.BusinessException;
 import easynup.workflow.persistence.entities.Field;
-import easynup.workflow.persistence.entities.Status;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import static easynup.workflow.messages.ServiceError.FIELD_NOT_FOUND;
-import static easynup.workflow.messages.ServiceError.STATUS_NOT_FOUND;
 
 @Service
 public class FindFieldServiceV1 extends BaseService {

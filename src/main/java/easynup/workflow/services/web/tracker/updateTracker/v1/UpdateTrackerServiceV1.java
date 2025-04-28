@@ -4,12 +4,11 @@ import cloudsupport.services.BaseService;
 import cloudsupport.services.BusinessException;
 import easynup.workflow.persistence.entities.Status;
 import easynup.workflow.persistence.entities.Tracker;
-import org.apache.logging.log4j.util.Strings;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import static easynup.workflow.messages.ServiceError.STATUS_NOT_FOUND;
-import static easynup.workflow.messages.ServiceError.TRACKER_NAME_MUST_BE_UNIQUE_IN_SCOPE;
+import static easynup.workflow.messages.ServiceError.*;
 
 @Service
 public class UpdateTrackerServiceV1 extends BaseService {
@@ -29,13 +28,17 @@ public class UpdateTrackerServiceV1 extends BaseService {
 
         // Find
         Tracker tracker = findByUid(Tracker.class, params.getUid())
-                .orElseThrow(() -> new BusinessException(STATUS_NOT_FOUND.name()));
+                .orElseThrow(() -> new BusinessException(TRACKER_NOT_FOUND.name()));
 
         // Update name (optional)
-        if (Strings.isNotBlank(params.getName())) {
+        if (params.getName() != null) {
 
             // Standardize
             params.setName(params.getName().trim());
+
+            // Must not be blank
+            if (StringUtils.isBlank(params.getName()))
+                throw new BusinessException(TRACKER_NAME_MUST_NOT_BE_BLANK.name());
 
             // Check if name is unique within the scope
             this.validateNameUniquenessInScope(params.getName(), tracker.getScope(), tracker.getUid());

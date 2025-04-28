@@ -3,12 +3,10 @@ package easynup.workflow.services.web.role.findRole.v1;
 import cloudsupport.services.BaseService;
 import cloudsupport.services.BusinessException;
 import easynup.workflow.persistence.entities.Role;
-import easynup.workflow.persistence.entities.Status;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import static easynup.workflow.messages.ServiceError.ROLE_NOT_FOUND;
-import static easynup.workflow.messages.ServiceError.STATUS_NOT_FOUND;
 
 @Service
 public class FindRoleServiceV1 extends BaseService {
