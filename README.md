@@ -69,6 +69,19 @@ Para testar os _jobs_:
     - Parar um Job: <http://localhost:8282/actuator/cloudsupportjobs/stop?instanceUid=Xxxx>
     - Consulte o manual do Cloudsupport para mais opções
   
+## Gerando documentação OpenAPI estática
+
+Execute:
+
+```
+mvn clean verify
+```
+
+- A aplicação será iniciada e encerrada para extração da OpenAPI.
+- A OpenAPI estará em `target/openapi/openapi.json`.
+- Markdown estará em `target/docs/markdown/*.md`.
+- HTML estático estará em `target/site/index.html`.
+
 ## Publicando imagem Docker
 
 O _script_ `docker-deploy.sh` faz o _build_ da imagem Docker, em arquitetura x86, e envia a imagem

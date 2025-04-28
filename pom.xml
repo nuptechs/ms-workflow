@@ -77,6 +77,93 @@
                     <propertiesEncoding>ISO-8859-1</propertiesEncoding>
                 </configuration>
             </plugin>
+
+            <!-- Plugins para geração da OpenAPI em AsciiDoc e HTML -->
+
+            <!-- OpenAPI 1) Sobe e desliga a app nos integration-tests -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>pre-integration-test</id>
+                        <phase>pre-integration-test</phase>
+                        <goals><goal>start</goal></goals>
+                    </execution>
+                    <execution>
+                        <id>post-integration-test</id>
+                        <phase>post-integration-test</phase>
+                        <goals><goal>stop</goal></goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- OpenAPI 2) Extrai o spec OpenAPI via HTTP -->
+            <plugin>
+                <groupId>org.springdoc</groupId>
+                <artifactId>springdoc-openapi-maven-plugin</artifactId>
+                <version>1.4</version>
+                <executions>
+                    <execution>
+                        <id>generate-openapi</id>
+                        <phase>integration-test</phase>
+                        <goals><goal>generate</goal></goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <apiDocsUrl>http://localhost:8282/v3/api-docs</apiDocsUrl>
+                    <outputFileName>openapi.json</outputFileName>
+                    <outputDir>${project.build.directory}/openapi</outputDir>
+                </configuration>
+            </plugin>
+
+            <!-- OpenAPI 3) Converte openapi.json em AsciiDoc -->
+            <plugin>
+                <groupId>org.openapitools</groupId>
+                <artifactId>openapi-generator-maven-plugin</artifactId>
+                <version>7.13.0</version>
+                <executions>
+                    <execution>
+                        <id>gen-asciidoc</id>
+                        <phase>verify</phase>
+                        <goals><goal>generate</goal></goals>
+                        <configuration>
+                            <inputSpec>${project.build.directory}/openapi/openapi.json</inputSpec>
+                            <generatorName>asciidoc</generatorName>
+                            <skipValidateSpec>true</skipValidateSpec>
+                            <output>${project.build.directory}/docs/asciidoc</output>
+                            <configOptions>
+                                <skipExamples>true</skipExamples>
+                                <useMethodAndPath>true</useMethodAndPath>
+                            </configOptions>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- OpenAPI 4) Renderiza AsciiDoc em HTML -->
+            <plugin>
+                <groupId>org.asciidoctor</groupId>
+                <artifactId>asciidoctor-maven-plugin</artifactId>
+                <version>2.2.6</version>
+                <executions>
+                    <execution>
+                        <id>generate-html</id>
+                        <phase>verify</phase>
+                        <goals><goal>process-asciidoc</goal></goals>
+                        <configuration>
+                            <backend>html5</backend>
+                            <sourceDirectory>${project.build.directory}/docs/asciidoc</sourceDirectory>
+                            <outputDirectory>${project.build.directory}/site</outputDirectory>
+                            <attributes>
+                                <toc>preamble</toc>
+                                <toclevels>3</toclevels>
+                            </attributes>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
         </plugins>
     </build>
     <repositories>
