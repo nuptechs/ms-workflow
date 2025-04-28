@@ -5,12 +5,10 @@ import cloudsupport.services.BusinessException;
 import easynup.workflow.persistence.entities.Field;
 import easynup.workflow.persistence.entities.FieldApplicability;
 import easynup.workflow.persistence.entities.Tracker;
-import easynup.workflow.services.web.field.findFieldApplicability.v1.embedded.FindFieldApplicabilityCustomizationV1;
 import org.apache.commons.collections4.CollectionUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
@@ -74,6 +72,7 @@ public class UpdateFieldApplicabilityServiceV1 extends BaseService {
         // Find current customizations
         List<FieldApplicability> customizations = em().createQuery("""
                         FROM       FieldApplicability
+                        JOIN FETCH FieldApplicability.tracker
                         WHERE      field = :field
                         """, FieldApplicability.class)
                 .setParameter("field", field)

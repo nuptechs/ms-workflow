@@ -18,6 +18,6 @@ public class UpdateFieldApplicabilityParamsV1 {
     @Schema(description = "Indicates whether the field applies to all the trackers of the scope.")
     private Boolean allTrackers;
 
-    @Schema(description = "List (possibly empty) of tracker UIDs to which this field applies when not globally applicable.")
+    @Schema(description = "List (possibly empty) of trackers (UIDs) to which this field applies when not globally applicable.")
     private List<Long> trackersUid;
 }

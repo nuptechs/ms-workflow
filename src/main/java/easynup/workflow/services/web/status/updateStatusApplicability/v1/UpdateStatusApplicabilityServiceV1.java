@@ -4,11 +4,8 @@ import cloudsupport.services.BaseService;
 import cloudsupport.services.BusinessException;
 import easynup.workflow.persistence.entities.Status;
 import easynup.workflow.persistence.entities.StatusApplicability;
-import easynup.workflow.persistence.entities.Status;
 import easynup.workflow.persistence.entities.Tracker;
-import easynup.workflow.services.web.status.updateStatusApplicability.v1.UpdateStatusApplicabilityParamsV1;
 import org.apache.commons.collections4.CollectionUtils;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -65,6 +62,7 @@ public class UpdateStatusApplicabilityServiceV1 extends BaseService {
         // Find current customizations
         List<StatusApplicability> customizations = em().createQuery("""
                         FROM       StatusApplicability
+                        JOIN FETCH StatusApplicability.tracker
                         WHERE      status = :status
                         """, StatusApplicability.class)
                 .setParameter("status", status)

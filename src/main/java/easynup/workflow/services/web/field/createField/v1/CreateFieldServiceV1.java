@@ -24,8 +24,6 @@ public class CreateFieldServiceV1 extends BaseService {
      *               - required: indicates if the field is mandatory.
      *               - filter: denotes if the field can be used as a filter in searches.
      *               - searchable: specifies if the field is searchable (can be indexed).
-     *               - allRoles: defines if the field is available to all roles.
-     *               - allTrackers: defines if the field is available to all trackers.
      *               - format: format specification for the field (e.g., date or number format).
      *               - description: a description of the field.
      * @return a {@link Uid} object representing the unique identifier of the newly created field.
@@ -71,7 +69,7 @@ public class CreateFieldServiceV1 extends BaseService {
         e.setRequired(params.getRequired() != null ? params.getRequired() : false);
         e.setFilter(params.getFilter() != null ? params.getFilter() : false);
         e.setSearchable(params.getSearchable() != null ? params.getSearchable() : false);
-        e.setAllRoles(params.getAllRoles() != null ? params.getAllRoles() : false);
+        e.setAllRoles(false);
         e.setAllTrackers(false);
         e.persist();
 

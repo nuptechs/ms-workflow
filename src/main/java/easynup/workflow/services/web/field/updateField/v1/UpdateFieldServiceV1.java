@@ -21,7 +21,6 @@ public class UpdateFieldServiceV1 extends BaseService {
      *               - required: The flag indicating if the field is required (optional).
      *               - filter: The flag indicating if the field can be used as a search filter (optional).
      *               - searchable: The flag indicating if the field is searchable (optional).
-     *               - allRoles: The flag to indicate if the field applies to all roles (optional).
      *               - format: The format specification for the field (optional).
      *               - description: A description for the field (optional).
      * @throws BusinessException if the field with the specified UID is not found,
@@ -70,11 +69,6 @@ public class UpdateFieldServiceV1 extends BaseService {
         // Update searchable flag (optional)
         if (params.getSearchable() != null) {
             field.setSearchable(params.getSearchable());
-        }
-        
-        // Update allRoles flag (optional)
-        if (params.getAllRoles() != null) {
-            field.setAllRoles(params.getAllRoles());
         }
 
         // Update format (optional)
