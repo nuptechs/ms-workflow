@@ -18,7 +18,7 @@ public class DeleteFieldWsV1 extends BaseWs {
     @PostMapping
     @Operation(summary = "Delete a custom field from the specified scope.",
             description = """
-                    Soft-delete the field, but permanently remove all associated: field visibilities entries, 
+                    Soft-delete the field, but permanently remove all associated: field visibilities entries,
                     field applicability entries, and field status rules.
                     """)
     @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:field'", "'workflow:field:delete'"})

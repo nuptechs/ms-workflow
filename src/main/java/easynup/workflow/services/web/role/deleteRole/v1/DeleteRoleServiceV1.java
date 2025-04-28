@@ -1,8 +1,12 @@
 package easynup.workflow.services.web.role.deleteRole.v1;
 
+import cloudsupport.persistence.BaseEntity;
 import cloudsupport.services.BaseService;
 import cloudsupport.services.BusinessException;
+import easynup.workflow.persistence.entities.FieldStatusRule;
+import easynup.workflow.persistence.entities.FieldVisibility;
 import easynup.workflow.persistence.entities.Role;
+import easynup.workflow.persistence.entities.StatusTransition;
 import easynup.workflow.services.common.AuditingComponent;
 import jakarta.inject.Inject;
 import org.apache.commons.lang3.StringUtils;
@@ -55,7 +59,17 @@ public class DeleteRoleServiceV1 extends BaseService {
         role.setDeletedBy(auditingComponent.getAuditor());
         role.merge();
 
-        // Sync
-        // TODO apagar relacoes
+        // Delete related records
+        batchDelete(FieldVisibility.class, role);
+        batchDelete(FieldStatusRule.class, role);
+        batchDelete(StatusTransition.class, role); // TODO MIGRAR DADOS?
+    }
+
+    private void batchDelete(Class<? extends BaseEntity> clazz, Role role) {
+        em().createQuery("""
+                        DELETE FROM %s WHERE role = :role
+                        """.formatted(clazz.getSimpleName()), clazz)
+                .setParameter("role", role)
+                .executeUpdate();
     }
 }

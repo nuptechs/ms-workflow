@@ -15,10 +15,9 @@ import lombok.Setter;
 public class StatusTransition extends BaseEntity {
 
     // Scope acts as a tenant discriminator, enabling logical data isolation.
-    // All associated entities (such as role, tracker and status) must belong to the same scope.
     // While the scope column is not strictly required, it serves as a performance optimization.
-    // TODO
-    // private String scope;
+    // Related tracker and statuses must belong to the same scope.
+    private String scope;
 
     // Status transitions within the workflow are grouped by tracker and role.
     @ManyToOne(fetch = FetchType.LAZY)

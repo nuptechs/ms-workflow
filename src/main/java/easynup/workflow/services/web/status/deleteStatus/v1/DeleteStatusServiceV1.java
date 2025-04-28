@@ -1,8 +1,12 @@
 package easynup.workflow.services.web.status.deleteStatus.v1;
 
+import cloudsupport.persistence.BaseEntity;
 import cloudsupport.services.BaseService;
 import cloudsupport.services.BusinessException;
+import easynup.workflow.persistence.entities.FieldStatusRule;
 import easynup.workflow.persistence.entities.Status;
+import easynup.workflow.persistence.entities.StatusApplicability;
+import easynup.workflow.persistence.entities.StatusTransition;
 import easynup.workflow.services.common.AuditingComponent;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
@@ -44,6 +48,17 @@ public class DeleteStatusServiceV1 extends BaseService {
         status.setDeletedBy(auditingComponent.getAuditor());
         status.merge();
 
-        // TODO: Delete related records (transitions, rules, etc. that use this status)
+        // Delete related records
+        batchDelete(FieldStatusRule.class, status);
+        batchDelete(StatusApplicability.class, status);
+        batchDelete(StatusTransition.class, status); // TODO MIGRAR DADOS?
+    }
+
+    private void batchDelete(Class<? extends BaseEntity> clazz, Status status) {
+        em().createQuery("""
+                        DELETE FROM %s WHERE status = :status
+                        """.formatted(clazz.getSimpleName()), clazz)
+                .setParameter("status", status)
+                .executeUpdate();
     }
 }

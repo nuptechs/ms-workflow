@@ -1,8 +1,12 @@
 package easynup.workflow.services.web.field.deleteField.v1;
 
+import cloudsupport.persistence.BaseEntity;
 import cloudsupport.services.BaseService;
 import cloudsupport.services.BusinessException;
 import easynup.workflow.persistence.entities.Field;
+import easynup.workflow.persistence.entities.FieldApplicability;
+import easynup.workflow.persistence.entities.FieldStatusRule;
+import easynup.workflow.persistence.entities.FieldVisibility;
 import easynup.workflow.services.common.AuditingComponent;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
@@ -47,6 +51,17 @@ public class DeleteFieldServiceV1 extends BaseService {
         field.setDeletedBy(auditingComponent.getAuditor());
         field.merge();
 
-        // TODO: Delete related records (transitions, rules, etc. that use this status)
+        // Delete related records
+        batchDelete(FieldApplicability.class, field);
+        batchDelete(FieldVisibility.class, field);
+        batchDelete(FieldStatusRule.class, field);
+    }
+
+    private void batchDelete(Class<? extends BaseEntity> clazz, Field field) {
+        em().createQuery("""
+                        DELETE FROM %s WHERE field = :field
+                        """.formatted(clazz.getSimpleName()), clazz)
+                .setParameter("field", field)
+                .executeUpdate();
     }
 }

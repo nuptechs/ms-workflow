@@ -1,8 +1,9 @@
 package easynup.workflow.services.web.tracker.deleteTracker.v1;
 
+import cloudsupport.persistence.BaseEntity;
 import cloudsupport.services.BaseService;
 import cloudsupport.services.BusinessException;
-import easynup.workflow.persistence.entities.Tracker;
+import easynup.workflow.persistence.entities.*;
 import easynup.workflow.services.common.AuditingComponent;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
@@ -44,6 +45,18 @@ public class DeleteTrackerServiceV1 extends BaseService {
         tracker.setDeletedBy(auditingComponent.getAuditor());
         tracker.merge();
 
-        // TODO: Delete related records (transitions, rules, etc. that use this status)
+        // Delete related records
+        batchDelete(FieldApplicability.class, tracker);
+        batchDelete(FieldStatusRule.class, tracker);
+        batchDelete(StatusApplicability.class, tracker);
+        batchDelete(StatusTransition.class, tracker); // TODO MIGRAR DADOS?
+    }
+
+    private void batchDelete(Class<? extends BaseEntity> clazz, Tracker tracker) {
+        em().createQuery("""
+                        DELETE FROM %s WHERE tracker = :tracker
+                        """.formatted(clazz.getSimpleName()), clazz)
+                .setParameter("tracker", tracker)
+                .executeUpdate();
     }
 }
