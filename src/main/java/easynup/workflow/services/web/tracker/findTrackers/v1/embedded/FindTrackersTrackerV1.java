@@ -1,4 +1,4 @@
-package easynup.workflow.services.web.tracker.findTrackers.v1;
+package easynup.workflow.services.web.tracker.findTrackers.v1.embedded;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Builder;
@@ -6,7 +6,7 @@ import lombok.Getter;
 
 @Getter
 @Builder
-public class FindTrackersReturnTrackerV1 {
+public class FindTrackersTrackerV1 {
 
     @Schema(description = "UID of the tracker, generated internally.")
     private Long uid;

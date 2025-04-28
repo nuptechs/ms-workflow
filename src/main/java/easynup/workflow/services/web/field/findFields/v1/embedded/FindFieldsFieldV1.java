@@ -1,4 +1,4 @@
-package easynup.workflow.services.web.field.findFields.v1;
+package easynup.workflow.services.web.field.findFields.v1.embedded;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Builder;
@@ -6,9 +6,9 @@ import lombok.Getter;
 
 @Getter
 @Builder
-public class FindFieldsReturnFieldV1 {
+public class FindFieldsFieldV1 {
 
-    @Schema(description = "UID of the tracker, generated internally.")
+    @Schema(description = "UID of the field, generated internally.")
     private Long uid;
 
     @Schema(description = "Scope serves as a tenant discriminator, enabling logical data isolation.")

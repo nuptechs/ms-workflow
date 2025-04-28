@@ -1,5 +1,6 @@
 package easynup.workflow.services.web.tracker.findTrackers.v1;
 
+import easynup.workflow.services.web.tracker.findTrackers.v1.embedded.FindTrackersTrackerV1;
 import lombok.Builder;
 import lombok.Getter;
 
@@ -9,5 +10,5 @@ import java.util.List;
 @Builder
 public class FindTrackersReturnV1 {
 
-    List<FindTrackersReturnTrackerV1> list;
+    List<FindTrackersTrackerV1> list;
 }

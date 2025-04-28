@@ -1,4 +1,4 @@
-package easynup.workflow.services.web.status.findStatuses.v1;
+package easynup.workflow.services.web.status.findStatus.v1;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Builder;
@@ -6,7 +6,7 @@ import lombok.Getter;
 
 @Getter
 @Builder
-public class FindStatusesReturnStatusV1 {
+public class FindStatusReturnV1 {
 
     @Schema(description = "UID of the status, generated internally.")
     private Long uid;

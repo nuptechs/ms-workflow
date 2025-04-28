@@ -2,8 +2,10 @@ package easynup.workflow.services.web.status.findStatuses.v1;
 
 import cloudsupport.services.BaseService;
 import easynup.workflow.persistence.entities.Status;
+import easynup.workflow.services.web.status.findStatuses.v1.embedded.FindStatusesStatusV1;
 import jakarta.persistence.TypedQuery;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -24,6 +26,7 @@ public class FindStatusesServiceV1 extends BaseService {
      * @return An instance of {@code FindStatusesReturnV1} containing the list of statuses, each represented as
      *         {@code FindStatusesReturnStatusV1}.
      */
+    @Transactional(readOnly = true)
     public FindStatusesReturnV1 handle(FindStatusesParamsV1 params) {
 
         // Filters
@@ -43,7 +46,7 @@ public class FindStatusesServiceV1 extends BaseService {
         return FindStatusesReturnV1.builder()
                 .list(items
                         .stream()
-                        .map(s -> FindStatusesReturnStatusV1.builder()
+                        .map(s -> FindStatusesStatusV1.builder()
                                 .uid(s.getUid())
                                 .scope(s.getScope())
                                 .name(s.getName())

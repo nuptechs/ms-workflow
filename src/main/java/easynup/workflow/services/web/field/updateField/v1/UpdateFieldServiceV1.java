@@ -22,6 +22,10 @@ public class UpdateFieldServiceV1 extends BaseService {
         // Update name (optional)
         if (params.getName() != null) {
 
+            // Deny built in
+            if (Boolean.TRUE.equals(field.getBuiltIn()))
+                throw new BusinessException(CANNOT_NAME_OF_BUILTIN_FIELD.name());
+
             // Standardize
             params.setName(params.getName().trim());
 
@@ -63,6 +67,11 @@ public class UpdateFieldServiceV1 extends BaseService {
         
         // Update format (optional)
         if (params.getFormat() != null) {
+
+            // Deny built in
+            if (Boolean.TRUE.equals(field.getBuiltIn()))
+                throw new BusinessException(CANNOT_FORMAT_OF_BUILTIN_FIELD.name());
+
             field.setFormat(params.getFormat().trim());
         }
         

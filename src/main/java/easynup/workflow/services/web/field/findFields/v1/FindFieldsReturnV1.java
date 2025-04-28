@@ -1,5 +1,6 @@
 package easynup.workflow.services.web.field.findFields.v1;
 
+import easynup.workflow.services.web.field.findFields.v1.embedded.FindFieldsFieldV1;
 import lombok.Builder;
 import lombok.Getter;
 
@@ -9,5 +10,5 @@ import java.util.List;
 @Builder
 public class FindFieldsReturnV1 {
 
-    List<FindFieldsReturnFieldV1> list;
+    List<FindFieldsFieldV1> list;
 }

@@ -16,7 +16,7 @@ public class UpdateStatusWsV1 extends BaseWs {
     private UpdateStatusServiceV1 serviceV1;
 
     @PostMapping
-    @Operation(summary = "Update the status.",
+    @Operation(summary = "Update the status record.",
             description = """
                     The new status name must unique within the same scope.
                     'closed' marks the status as a final state.

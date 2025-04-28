@@ -16,7 +16,7 @@ public class UpdateRoleWsV1 extends BaseWs {
     private UpdateRoleServiceV1 serviceV1;
 
     @PostMapping
-    @Operation(summary = "Update the name of a locally managed role.",
+    @Operation(summary = "Update the locally managed role record.",
             description = """
                     The new role name must unique among both imported and locally created roles.
                     Imported roles can not be changed.

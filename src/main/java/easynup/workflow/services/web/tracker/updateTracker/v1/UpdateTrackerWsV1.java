@@ -16,7 +16,7 @@ public class UpdateTrackerWsV1 extends BaseWs {
     private UpdateTrackerServiceV1 serviceV1;
 
     @PostMapping
-    @Operation(summary = "Update the tracker.",
+    @Operation(summary = "Update the tracker record.",
             description = """
                     The new tracker name must unique within the same scope.
                     """)

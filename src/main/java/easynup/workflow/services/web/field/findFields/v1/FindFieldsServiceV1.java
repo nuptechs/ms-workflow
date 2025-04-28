@@ -2,8 +2,10 @@ package easynup.workflow.services.web.field.findFields.v1;
 
 import cloudsupport.services.BaseService;
 import easynup.workflow.persistence.entities.Field;
+import easynup.workflow.services.web.field.findFields.v1.embedded.FindFieldsFieldV1;
 import jakarta.persistence.TypedQuery;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -24,9 +26,10 @@ public class FindFieldsServiceV1 extends BaseService {
      *
      * @param params Input parameters for fetching the fields. Currently, this object does not hold any attributes.
      * @return A {@link FindFieldsReturnV1} object containing a list of fields, each represented by
-     *         {@link FindFieldsReturnFieldV1}, with their attributes such as UID, scope, name, position,
+     *         {@link FindFieldsFieldV1}, with their attributes such as UID, scope, name, position,
      *         and various field configurations.
      */
+    @Transactional(readOnly = true)
     public FindFieldsReturnV1 handle(FindFieldsParamsV1 params) {
 
         // Filters
@@ -46,7 +49,7 @@ public class FindFieldsServiceV1 extends BaseService {
         return FindFieldsReturnV1.builder()
                 .list(items
                         .stream()
-                        .map(f -> FindFieldsReturnFieldV1.builder()
+                        .map(f -> FindFieldsFieldV1.builder()
                                 .uid(f.getUid())
                                 .scope(f.getScope())
                                 .name(f.getName())

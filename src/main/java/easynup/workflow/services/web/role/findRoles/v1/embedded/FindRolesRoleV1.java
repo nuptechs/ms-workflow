@@ -1,4 +1,4 @@
-package easynup.workflow.services.web.role.findRoles.v1;
+package easynup.workflow.services.web.role.findRoles.v1.embedded;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Builder;
@@ -8,7 +8,7 @@ import java.time.OffsetDateTime;
 
 @Getter
 @Builder
-public class FindRolesReturnRoleV1 {
+public class FindRolesRoleV1 {
 
     @Schema(description = "UID of the role, generated internally.")
     private Long uid;

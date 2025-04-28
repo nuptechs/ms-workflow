@@ -16,11 +16,11 @@ public class UpdateFieldWsV1 extends BaseWs {
     private UpdateFieldServiceV1 serviceV1;
 
     @PostMapping
-    @Operation(summary = "Update the tracker.",
+    @Operation(summary = "Update the field record.",
             description = """
-                    The new tracker name must unique within the same scope.
+                    The new field name must unique within the same scope.
                     """)
-    @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:tracker'", "'workflow:tracker:update'"})
+    @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:field'", "'workflow:field:update'"})
     public void handle(@Valid @RequestBody UpdateFieldParamsV1 params) {
         serviceV1.handle(params);
     }

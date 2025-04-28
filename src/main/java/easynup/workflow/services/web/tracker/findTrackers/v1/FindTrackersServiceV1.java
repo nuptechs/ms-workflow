@@ -2,8 +2,10 @@ package easynup.workflow.services.web.tracker.findTrackers.v1;
 
 import cloudsupport.services.BaseService;
 import easynup.workflow.persistence.entities.Tracker;
+import easynup.workflow.services.web.tracker.findTrackers.v1.embedded.FindTrackersTrackerV1;
 import jakarta.persistence.TypedQuery;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -26,6 +28,7 @@ public class FindTrackersServiceV1 extends BaseService {
      * @return an instance of {@code FindTrackersReturnV1}, containing a list of tracker data represented by
      *         {@code FindTrackersReturnTrackerV1}.
      */
+    @Transactional(readOnly = true)
     public FindTrackersReturnV1 handle(FindTrackersParamsV1 params) {
 
         // Filters
@@ -45,12 +48,12 @@ public class FindTrackersServiceV1 extends BaseService {
         return FindTrackersReturnV1.builder()
                 .list(items
                         .stream()
-                        .map(s -> FindTrackersReturnTrackerV1.builder()
-                                .uid(s.getUid())
-                                .scope(s.getScope())
-                                .name(s.getName())
-                                .position(s.getPosition())
-                                .defaultStatusUid(s.getDefaultStatus() != null ? s.getDefaultStatus().getUid() : null)
+                        .map(t -> FindTrackersTrackerV1.builder()
+                                .uid(t.getUid())
+                                .scope(t.getScope())
+                                .name(t.getName())
+                                .position(t.getPosition())
+                                .defaultStatusUid(t.getDefaultStatus() != null ? t.getDefaultStatus().getUid() : null)
                                 .build()
                         )
                         .collect(Collectors.toList())
