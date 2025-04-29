@@ -19,7 +19,7 @@ public class DeleteTrackerWsV1 extends BaseWs {
     @Operation(summary = "Delete a tracker from the specified scope.",
             description = """
                     Soft-delete the tracker, but permanently remove all associated: status transitions,
-                    status applicability entries, field applicability entries, and field status rules.
+                    status applicability entries, field applicability entries, and field permissions.
                     """)
     @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:tracker'", "'workflow:tracker:delete'"})
     public void handle(@Valid @RequestBody DeleteTrackerParamsV1 params) {

@@ -19,7 +19,7 @@ public class DeleteStatusWsV1 extends BaseWs {
     @Operation(summary = "Delete a status from the specified scope.",
             description = """
                     Soft-delete the status, but permanently remove all associated: status transitions,
-                    status applicability entries, and field status rules.
+                    status applicability entries, and field permissions.
                     """)
     @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:status'", "'workflow:status:delete'"})
     public void handle(@Valid @RequestBody DeleteStatusParamsV1 params) {

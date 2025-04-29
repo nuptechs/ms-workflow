@@ -5,7 +5,7 @@ import cloudsupport.services.BaseService;
 import cloudsupport.services.BusinessException;
 import easynup.workflow.persistence.entities.Field;
 import easynup.workflow.persistence.entities.FieldApplicability;
-import easynup.workflow.persistence.entities.FieldStatusRule;
+import easynup.workflow.persistence.entities.FieldPermission;
 import easynup.workflow.persistence.entities.FieldVisibility;
 import easynup.workflow.services.common.AuditingComponent;
 import jakarta.inject.Inject;
@@ -54,7 +54,7 @@ public class DeleteFieldServiceV1 extends BaseService {
         // Delete related records
         batchDelete(FieldApplicability.class, field);
         batchDelete(FieldVisibility.class, field);
-        batchDelete(FieldStatusRule.class, field);
+        batchDelete(FieldPermission.class, field);
     }
 
     private void batchDelete(Class<? extends BaseEntity> clazz, Field field) {

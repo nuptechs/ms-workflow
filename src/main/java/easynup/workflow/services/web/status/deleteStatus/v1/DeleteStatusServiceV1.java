@@ -3,7 +3,7 @@ package easynup.workflow.services.web.status.deleteStatus.v1;
 import cloudsupport.persistence.BaseEntity;
 import cloudsupport.services.BaseService;
 import cloudsupport.services.BusinessException;
-import easynup.workflow.persistence.entities.FieldStatusRule;
+import easynup.workflow.persistence.entities.FieldPermission;
 import easynup.workflow.persistence.entities.Status;
 import easynup.workflow.persistence.entities.StatusApplicability;
 import easynup.workflow.persistence.entities.StatusTransition;
@@ -49,7 +49,7 @@ public class DeleteStatusServiceV1 extends BaseService {
         status.merge();
 
         // Delete related records
-        batchDelete(FieldStatusRule.class, status);
+        batchDelete(FieldPermission.class, status);
         batchDelete(StatusApplicability.class, status);
         batchDelete(StatusTransition.class, status); // TODO MIGRAR DADOS?
     }

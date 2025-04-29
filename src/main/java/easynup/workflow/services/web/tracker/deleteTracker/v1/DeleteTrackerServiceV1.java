@@ -47,7 +47,7 @@ public class DeleteTrackerServiceV1 extends BaseService {
 
         // Delete related records
         batchDelete(FieldApplicability.class, tracker);
-        batchDelete(FieldStatusRule.class, tracker);
+        batchDelete(FieldPermission.class, tracker);
         batchDelete(StatusApplicability.class, tracker);
         batchDelete(StatusTransition.class, tracker); // TODO MIGRAR DADOS?
     }

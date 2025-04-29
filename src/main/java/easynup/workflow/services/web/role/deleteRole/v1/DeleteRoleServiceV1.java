@@ -3,7 +3,7 @@ package easynup.workflow.services.web.role.deleteRole.v1;
 import cloudsupport.persistence.BaseEntity;
 import cloudsupport.services.BaseService;
 import cloudsupport.services.BusinessException;
-import easynup.workflow.persistence.entities.FieldStatusRule;
+import easynup.workflow.persistence.entities.FieldPermission;
 import easynup.workflow.persistence.entities.FieldVisibility;
 import easynup.workflow.persistence.entities.Role;
 import easynup.workflow.persistence.entities.StatusTransition;
@@ -61,7 +61,7 @@ public class DeleteRoleServiceV1 extends BaseService {
 
         // Delete related records
         batchDelete(FieldVisibility.class, role);
-        batchDelete(FieldStatusRule.class, role);
+        batchDelete(FieldPermission.class, role);
         batchDelete(StatusTransition.class, role); // TODO MIGRAR DADOS?
     }
 

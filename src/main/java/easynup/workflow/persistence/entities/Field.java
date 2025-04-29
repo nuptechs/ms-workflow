@@ -28,7 +28,7 @@ public class Field extends BaseEntity {
     // It can hold any value.
     // Common scopes include: "task", "project", "contract", "issue".
     // The scope indicates the entity type to which the field belongs.
-    // Fields are managed by field status rules within the workflow.
+    // Fields are managed by field permissions within the workflow.
     private String scope;
 
     private String name;
