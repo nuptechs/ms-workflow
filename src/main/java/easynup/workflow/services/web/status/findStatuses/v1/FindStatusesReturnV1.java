@@ -10,5 +10,5 @@ import java.util.List;
 @Builder
 public class FindStatusesReturnV1 {
 
-    List<FindStatusesStatusV1> list;
+    private List<FindStatusesStatusV1> list;
 }

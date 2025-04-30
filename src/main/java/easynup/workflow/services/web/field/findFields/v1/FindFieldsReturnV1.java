@@ -10,5 +10,5 @@ import java.util.List;
 @Builder
 public class FindFieldsReturnV1 {
 
-    List<FindFieldsFieldV1> list;
+    private List<FindFieldsFieldV1> list;
 }

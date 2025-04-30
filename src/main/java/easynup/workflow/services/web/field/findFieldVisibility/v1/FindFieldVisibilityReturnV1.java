@@ -24,5 +24,5 @@ public class FindFieldVisibilityReturnV1 {
     private Boolean allRoles;
 
     @Schema(description = "List of roles each paired with a flag indicating whether the field is visible to that role.")
-    List<FindFieldVisibilityCustomizationV1> customizations;
+    private List<FindFieldVisibilityCustomizationV1> customizations;
 }

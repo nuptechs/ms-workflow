@@ -13,5 +13,6 @@ public class FindFieldPermissionsMatrixRowV1 {
     @Schema(description = "UID of the field.")
     private Long fieldUid;
 
-    List<FindFieldPermissionsMatrixColV1> cols;
+    @Schema(description = "Permission by status.")
+    private List<FindFieldPermissionsMatrixColV1> cols;
 }

@@ -10,5 +10,5 @@ import java.util.List;
 @Builder
 public class FindRolesReturnV1 {
 
-    List<FindRolesRoleV1> list;
+    private List<FindRolesRoleV1> list;
 }

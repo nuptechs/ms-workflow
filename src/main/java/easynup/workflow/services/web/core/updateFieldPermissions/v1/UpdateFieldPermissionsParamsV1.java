@@ -23,5 +23,5 @@ public class UpdateFieldPermissionsParamsV1 {
     private Long trackerUid;
 
     @Schema(description = "Matrix of field permission configurations for all possible statuses.")
-    List<FindFieldPermissionsMatrixRowV1> matrix;
+    private List<FindFieldPermissionsMatrixRowV1> matrix;
 }

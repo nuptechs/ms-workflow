@@ -10,5 +10,5 @@ import java.util.List;
 @Builder
 public class FindTrackersReturnV1 {
 
-    List<FindTrackersTrackerV1> list;
+    private List<FindTrackersTrackerV1> list;
 }

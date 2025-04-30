@@ -13,5 +13,6 @@ public class UpdateFieldPermissionsMatrixRowV1 {
     @Schema(description = "UID of the field.")
     private Long fieldUid;
 
-    List<UpdateFieldPermissionsMatrixColV1> cols;
+    @Schema(description = "Permission by status.")
+    private List<UpdateFieldPermissionsMatrixColV1> cols;
 }

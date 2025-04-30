@@ -24,5 +24,5 @@ public class FindFieldApplicabilityReturnV1 {
     private Boolean allTrackers;
 
     @Schema(description = "Trackers with a flag for each indicating whether the field applies.")
-    List<FindFieldApplicabilityCustomizationV1> customizations;
+    private List<FindFieldApplicabilityCustomizationV1> customizations;
 }

@@ -24,5 +24,5 @@ public class FindStatusApplicabilityReturnV1 {
     private Boolean allTrackers;
 
     @Schema(description = "Trackers with a flag for each indicating whether the status applies.")
-    List<FindStatusApplicabilityCustomizationV1> customizations;
+    private List<FindStatusApplicabilityCustomizationV1> customizations;
 }

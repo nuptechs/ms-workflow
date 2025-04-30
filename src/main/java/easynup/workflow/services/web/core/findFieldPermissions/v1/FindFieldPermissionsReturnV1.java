@@ -25,5 +25,5 @@ public class FindFieldPermissionsReturnV1 {
     private FindFieldPermissionsDomainV1 domain;
 
     @Schema(description = "Matrix of field permission configurations for all possible statuses.")
-    List<FindFieldPermissionsMatrixRowV1> matrix;
+    private List<FindFieldPermissionsMatrixRowV1> matrix;
 }
