@@ -8,7 +8,7 @@ import lombok.Getter;
 @Builder
 public class FindFieldsFieldV1 {
 
-    @Schema(description = "UID of the field, generated internally.")
+    @Schema(description = "UID of the field.")
     private Long uid;
 
     @Schema(description = "Scope serves as a tenant discriminator, enabling logical data isolation.")

@@ -8,7 +8,7 @@ import lombok.Getter;
 @Builder
 public class FindStatusReturnV1 {
 
-    @Schema(description = "UID of the status, generated internally.")
+    @Schema(description = "UID of the status.")
     private Long uid;
 
     @Schema(description = "Scope serves as a tenant discriminator, enabling logical data isolation.")

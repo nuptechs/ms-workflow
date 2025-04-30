@@ -12,8 +12,6 @@ public enum Permission {
 
     READ_ONLY ("ro", "Read-only"),
     REQUIRED  ("rq", "Required");
-    // HIDDEN   ("hi", "Hidden"), // Not used yet.
-    // EDITABLE ("ed", "Editable"); // Same as null.
 
     private String id;
     private String description;

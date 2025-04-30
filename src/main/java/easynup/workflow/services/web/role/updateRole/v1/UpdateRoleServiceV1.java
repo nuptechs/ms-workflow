@@ -13,45 +13,56 @@ import static easynup.workflow.messages.ServiceError.*;
 public class UpdateRoleServiceV1 extends BaseService {
 
     /**
-     * Updates the name of a locally managed role identified by its unique identifier (UID).
-     * The new role name must be unique among both imported and locally created roles.
-     * Note that roles marked as imported cannot be updated.
+     * Updates a role entity based on the provided parameters. The role can be identified
+     * by its unique identifier (UID) or its current name. Updates are only allowed for
+     * roles that are locally managed and not imported from an external source. If a new
+     * name is provided, it must not be blank and must be unique among all roles.
      *
-     * @param params An object containing the details of the role to be updated,
-     *               including the UID of the role and the desired new name.
-     *               - The `uid` represents the unique identifier of the role.
-     *               - The `nameAfter` represents the new name to assign to the role.
-     *               The `nameAfter` is trimmed for standardization.
-     *               If the role with the specified UID is not found,
-     *               or the new name is not unique, or the role is imported,
-     *               appropriate exceptions are thrown.
+     * @param params The parameters containing the role identification details
+     *               (UID or current name) and the new name for the role, if applicable.
+     *               - `currentName` is the current name of the role to be updated.
+     *               - `uid` is the unique identifier of the role to be updated.
+     *               - `newName` is the new name of the role, which must be unique and non-blank.
+     * @throws BusinessException if neither UID nor current name is provided, if the role
+     *                            cannot be found, if the role is imported, if the new name
+     *                            is blank, or if the new name is not unique.
      */
     @Transactional
     public void handle(UpdateRoleParamsV1 params) {
 
         // Find
-        Role role = findByUid(Role.class, params.getUid())
-                .orElseThrow(() -> new BusinessException(ROLE_NOT_FOUND.name()));
+        Role role;
+        if (params.getUid() != null) {
+            role = findByUid(Role.class, params.getUid())
+                    .orElseThrow(() -> new BusinessException(ROLE_NOT_FOUND.name()));
+        }
+        else if (StringUtils.isNotBlank(params.getCurrentName())) {
+            role = findByAttr(Role.class, "name", params.getCurrentName().trim())
+                    .orElseThrow(() -> new BusinessException(ROLE_NOT_FOUND.name()));
+        }
+        else {
+            throw new BusinessException(ROLE_NAME_OR_UID_REQUIRED.name());
+        }
 
         // Deny if not managed by this service
         if (Boolean.TRUE.equals(role.getImported()))
             throw new BusinessException(CANNOT_MODIFY_IMPORTED_ROLE.name());
 
         // Update name (optional)
-        if (params.getName() != null) {
+        if (params.getNewName() != null) {
 
             // Standardize
-            params.setName(params.getName().trim());
+            params.setNewName(params.getNewName().trim());
 
             // Must not be blank
-            if (StringUtils.isBlank(params.getName()))
+            if (StringUtils.isBlank(params.getNewName()))
                 throw new BusinessException(ROLE_NAME_MUST_NOT_BE_BLANK.name());
 
             // Check if name is unique
-            this.validateNameUniqueness(params.getName(), role.getUid());
+            this.validateNameUniqueness(params.getNewName(), role.getUid());
 
             // Update
-            role.setName(params.getName());
+            role.setName(params.getNewName());
         }
 
         role.merge();

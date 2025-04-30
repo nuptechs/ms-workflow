@@ -9,7 +9,7 @@ import lombok.Setter;
 @Setter
 public class FindTrackerParamsV1 {
 
-    @Schema(description = "UID of the status.")
+    @Schema(description = "UID of the tracker.")
     @NotNull
     private Long uid;
 }

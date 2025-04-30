@@ -8,7 +8,7 @@ import lombok.Getter;
 @Builder
 public class FindTrackersTrackerV1 {
 
-    @Schema(description = "UID of the tracker, generated internally.")
+    @Schema(description = "UID of the tracker.")
     private Long uid;
 
     @Schema(description = "Scope serves as a tenant discriminator, enabling logical data isolation.")
