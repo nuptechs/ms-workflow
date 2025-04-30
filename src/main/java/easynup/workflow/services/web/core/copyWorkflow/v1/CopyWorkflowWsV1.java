@@ -18,7 +18,7 @@ public class CopyWorkflowWsV1 extends BaseWs {
     @GetMapping
     @Operation(summary = "XXXXXX.",
             description = """
-                    XXXXXX
+                    XXXXXX.
                     """)
     @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:core'", "'workflow:core:copyWorkflow'"})
     public void handle(@Valid @ParameterObject CopyWorkflowParamsV1 params) {

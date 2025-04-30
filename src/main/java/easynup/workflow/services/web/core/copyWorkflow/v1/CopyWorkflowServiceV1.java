@@ -8,7 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class CopyWorkflowServiceV1 extends BaseService {
 
     // TODO
-    @Transactional(readOnly = true)
+    @Transactional
     public void handle(CopyWorkflowParamsV1 params) {
 
     }

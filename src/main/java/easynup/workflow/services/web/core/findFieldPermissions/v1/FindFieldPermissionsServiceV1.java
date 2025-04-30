@@ -8,7 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class FindFieldPermissionsServiceV1 extends BaseService {
 
     // TODO
-    @Transactional(readOnly = true)
+    @Transactional
     public FindFieldPermissionsReturnV1 handle(FindFieldPermissionsParamsV1 params) {
 
         return null;
