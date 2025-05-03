@@ -1,5 +1,6 @@
 package easynup.workflow.services.web.core.findFieldPermissions.v1;
 
+import cloudsupport.security.HasAnyAuthority;
 import cloudsupport.services.web.BaseWs;
 import cloudsupport.services.web.Ws;
 import io.swagger.v3.oas.annotations.Operation;
@@ -22,7 +23,7 @@ public class FindFieldPermissionsWsV1 extends BaseWs {
                     Domain data is also included: applicable statuses, visible and applicable fields,
                     and supported permissions.
                     """)
-    //@HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:core'", "'workflow:core:findFieldPermissions'"})
+    @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:core'", "'workflow:core:findFieldPermissions'"})
     public FindFieldPermissionsReturnV1 handle(@Valid @ParameterObject FindFieldPermissionsParamsV1 params) {
         return serviceV1.handle(params);
     }
