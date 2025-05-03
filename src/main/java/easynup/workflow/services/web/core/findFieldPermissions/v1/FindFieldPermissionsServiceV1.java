@@ -11,6 +11,6 @@ public class FindFieldPermissionsServiceV1 extends BaseService {
     @Transactional
     public FindFieldPermissionsReturnV1 handle(FindFieldPermissionsParamsV1 params) {
 
-        return null;
+        return FindFieldPermissionsReturnV1.builder().build();
     }
 }

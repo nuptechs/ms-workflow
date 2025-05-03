@@ -10,8 +10,8 @@ import java.util.stream.Stream;
 @AllArgsConstructor
 public enum Permission {
 
-    READ_ONLY ("ro", "Read-only"),
-    REQUIRED  ("rq", "Required");
+    REQUIRED  ("rq", "Required"),
+    READ_ONLY ("ro", "Read-only");
 
     private String id;
     private String description;
