@@ -32,6 +32,10 @@ public class RearrangeStatusServiceV1 extends BaseService {
         Status statusToRearrange = findByUid(Status.class, params.getUid())
                 .orElseThrow(() -> new BusinessException(STATUS_NOT_FOUND.name()));
 
+        // Validate
+        if (statusToRearrange.getDeletedDate() != null)
+            throw new BusinessException(STATUS_NOT_FOUND.name());
+
         Integer currentPosition = statusToRearrange.getPosition();
         Integer newPosition = params.getPosition();
 

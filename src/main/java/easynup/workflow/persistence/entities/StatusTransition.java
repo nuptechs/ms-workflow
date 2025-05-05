@@ -27,7 +27,7 @@ public class StatusTransition extends BaseEntity {
     private Tracker tracker;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    private Status currentStatus;
+    private Status fromStatus;
 
     @ManyToOne(fetch = FetchType.LAZY)
     private Status nextStatus;

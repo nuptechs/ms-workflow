@@ -7,6 +7,8 @@ import jakarta.persistence.ManyToOne;
 import lombok.Getter;
 import lombok.Setter;
 
+// Custom applicability of a status for a tracker.
+
 @Entity
 @Getter
 @Setter

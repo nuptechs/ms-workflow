@@ -44,6 +44,10 @@ public class UpdateRoleServiceV1 extends BaseService {
             throw new BusinessException(ROLE_NAME_OR_UID_REQUIRED.name());
         }
 
+        // Validate
+        if (role.getDeletedDate() != null)
+            throw new BusinessException(ROLE_NOT_FOUND.name());
+
         // Deny if not managed by this service
         if (Boolean.TRUE.equals(role.getImported()))
             throw new BusinessException(CANNOT_MODIFY_IMPORTED_ROLE.name());

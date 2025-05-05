@@ -43,6 +43,10 @@ public class UpdateFieldApplicabilityServiceV1 extends BaseService {
         Field field = findByUid(Field.class, params.getUid())
                 .orElseThrow(() -> new BusinessException(FIELD_NOT_FOUND.name()));
 
+        // Validate
+        if (field.getDeletedDate() != null)
+            throw new BusinessException(FIELD_NOT_FOUND.name());
+
         // Find the trackers
         List<Tracker> trackers = em().createQuery("""
                         FROM       Tracker
@@ -71,9 +75,9 @@ public class UpdateFieldApplicabilityServiceV1 extends BaseService {
 
         // Find current customizations
         List<FieldApplicability> customizations = em().createQuery("""
-                        FROM       FieldApplicability
-                        JOIN FETCH FieldApplicability.tracker
-                        WHERE      field = :field
+                        FROM            FieldApplicability
+                        LEFT JOIN FETCH FieldApplicability.tracker
+                        WHERE           field = :field
                         """, FieldApplicability.class)
                 .setParameter("field", field)
                 .getResultList();

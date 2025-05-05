@@ -30,6 +30,10 @@ public class UpdateTrackerServiceV1 extends BaseService {
         Tracker tracker = findByUid(Tracker.class, params.getUid())
                 .orElseThrow(() -> new BusinessException(TRACKER_NOT_FOUND.name()));
 
+        // Validate
+        if (tracker.getDeletedDate() != null)
+            throw new BusinessException(TRACKER_NOT_FOUND.name());
+
         // Update name (optional)
         if (params.getName() != null) {
 

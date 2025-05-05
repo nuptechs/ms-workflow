@@ -1,14 +1,12 @@
 package easynup.workflow.persistence.entities;
 
 import cloudsupport.persistence.BaseEntity;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
-import jakarta.persistence.UniqueConstraint;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
 import java.time.OffsetDateTime;
+import java.util.Set;
 
 // Represents the current state of a given tracker within the workflow.
 
@@ -36,6 +34,10 @@ public class Status extends BaseEntity {
 
     // Applies to all trackers
     private Boolean allTrackers;
+
+    // Applicability of the status for specific trackers.
+    @OneToMany(mappedBy = "status")
+    private Set<StatusApplicability> applicabilities;
 
     // Soft delete
     private String deletedBy;

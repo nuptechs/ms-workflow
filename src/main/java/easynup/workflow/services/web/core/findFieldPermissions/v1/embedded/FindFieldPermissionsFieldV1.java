@@ -17,6 +17,10 @@ public class FindFieldPermissionsFieldV1 {
     @Schema(description = "Position of the field within the same scope.")
     private Integer position;
 
-    @Schema(description = "Indicates whether the field is required to be filled.")
-    private Boolean required;
+    // TODO voltar modo redmine?
+//    @Schema(description = "Indicates whether the field is required to be filled.")
+//    private Boolean required;
+
+    @Schema(description = "Default field permission: 'ed' (Editable), 'rq' (Required), 'ro' (Read-only).")
+    private String permission;
 }

@@ -48,9 +48,9 @@ public class FindFieldApplicabilityServiceV1 extends BaseService {
 
         // Find customizations
         List<FieldApplicability> customizations = em().createQuery("""
-                        FROM       FieldApplicability
-                        JOIN FETCH FieldApplicability.tracker
-                        WHERE      field = :field
+                        FROM            FieldApplicability
+                        LEFT JOIN FETCH FieldApplicability.tracker
+                        WHERE           field = :field
                         """, FieldApplicability.class)
                 .setParameter("field", field)
                 .getResultList();

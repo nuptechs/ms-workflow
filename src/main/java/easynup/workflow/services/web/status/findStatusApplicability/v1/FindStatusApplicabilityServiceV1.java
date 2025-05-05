@@ -49,9 +49,9 @@ public class FindStatusApplicabilityServiceV1 extends BaseService {
 
         // Find customizations
         List<StatusApplicability> customizations = em().createQuery("""
-                        FROM       StatusApplicability
-                        JOIN FETCH StatusApplicability.tracker
-                        WHERE      status = :status
+                        FROM            StatusApplicability
+                        LEFT JOIN FETCH StatusApplicability.tracker
+                        WHERE           status = :status
                         """, StatusApplicability.class)
                 .setParameter("status", status)
                 .getResultList();

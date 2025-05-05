@@ -30,6 +30,10 @@ public class RearrangeFieldServiceV1 extends BaseService {
         Field fieldToRearrange = findByUid(Field.class, params.getUid())
                 .orElseThrow(() -> new BusinessException(FIELD_NOT_FOUND.name()));
 
+        // Validate
+        if (fieldToRearrange.getDeletedDate() != null)
+            throw new BusinessException(FIELD_NOT_FOUND.name());
+
         // Deny built in
         if (Boolean.TRUE.equals(fieldToRearrange.getBuiltIn()))
             throw new BusinessException(CANNOT_REARRANGE_BUILTIN_FIELD.name());

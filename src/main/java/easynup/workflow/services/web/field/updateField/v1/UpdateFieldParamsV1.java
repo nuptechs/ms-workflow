@@ -16,8 +16,12 @@ public class UpdateFieldParamsV1 {
     @Schema(description = "The new name of the field. The field name must be unique within the same scope.")
     private String name;
 
-    @Schema(description = "If set, this field is required to be filled.")
-    private Boolean required;
+    // TODO voltar modo redmine?
+//    @Schema(description = "Indicates whether the field is required to be filled.")
+//    private Boolean required;
+
+    @Schema(description = "Default field permission: 'ed' (Editable), 'rq' (Required), 'ro' (Read-only).")
+    private String permission;
 
     @Schema(description = "If set, this field can be used as a filter in searches.")
     private Boolean filter;

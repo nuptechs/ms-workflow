@@ -6,8 +6,8 @@ import cloudsupport.services.web.Ws;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.inject.Inject;
 import jakarta.validation.Valid;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
+import org.springdoc.core.annotations.ParameterObject;
+import org.springframework.web.bind.annotation.GetMapping;
 
 @Ws
 public class FindStatusApplicabilityWsV1 extends BaseWs {
@@ -15,13 +15,13 @@ public class FindStatusApplicabilityWsV1 extends BaseWs {
     @Inject
     private FindStatusApplicabilityServiceV1 serviceV1;
 
-    @PostMapping
+    @GetMapping
     @Operation(summary = "Get the status applicability configuration.",
             description = """
                     A status may apply globally (to all trackers) or to a custom (possibly empty) list of trackers.
                     """)
     @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:status'", "'workflow:status:find'"})
-    public FindStatusApplicabilityReturnV1 handle(@Valid @RequestBody FindStatusApplicabilityParamsV1 params) {
+    public FindStatusApplicabilityReturnV1 handle(@Valid @ParameterObject FindStatusApplicabilityParamsV1 params) {
         return serviceV1.handle(params);
     }
 }

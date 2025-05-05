@@ -33,6 +33,10 @@ public class UpdateStatusServiceV1 extends BaseService {
         Status status = findByUid(Status.class, params.getUid())
                 .orElseThrow(() -> new BusinessException(STATUS_NOT_FOUND.name()));
 
+        // Validate
+        if (status.getDeletedDate() != null)
+            throw new BusinessException(STATUS_NOT_FOUND.name());
+
         // Update name (optional)
         if (params.getName() != null) {
 

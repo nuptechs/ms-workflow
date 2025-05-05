@@ -3,7 +3,6 @@ package easynup.workflow.services.web.core.findFieldPermissions.v1;
 import easynup.workflow.persistence.entities.Permission;
 import easynup.workflow.services.web.core.findFieldPermissions.v1.embedded.FindFieldPermissionsFieldPermissionV1;
 import easynup.workflow.services.web.core.findFieldPermissions.v1.embedded.FindFieldPermissionsFieldV1;
-import easynup.workflow.services.web.core.findFieldPermissions.v1.embedded.FindFieldPermissionsPermissionV1;
 import easynup.workflow.services.web.core.findFieldPermissions.v1.embedded.FindFieldPermissionsStatusV1;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Builder;
@@ -33,10 +32,10 @@ public class FindFieldPermissionsReturnV1 {
 
     @Schema(description = "List of supported permissions.")
     @Builder.Default
-    private List<FindFieldPermissionsPermissionV1> availablePermissions = List.of(
-            new FindFieldPermissionsPermissionV1("ed", "Editable"), // Default permission (not persisted in the database)
-            new FindFieldPermissionsPermissionV1(Permission.REQUIRED),
-            new FindFieldPermissionsPermissionV1(Permission.READ_ONLY)
+    private Map<String, String> availablePermissions = Map.of(
+            Permission.EDITABLE.getId(), Permission.EDITABLE.getDescription(),
+            Permission.REQUIRED.getId(), Permission.REQUIRED.getDescription(),
+            Permission.READ_ONLY.getId(), Permission.READ_ONLY.getDescription()
     );
 
     @Schema(description = "Maps abbreviated keys in the 'fieldPermissions' array to their full attribute names. This enables compact JSON.")
@@ -44,7 +43,7 @@ public class FindFieldPermissionsReturnV1 {
     private Map<String, String> compactSchema = Map.of(
             "f", "fieldUid",
             "s", "statusUid",
-            "p", "permissionId"
+            "p", "permission"
     );
 
     @Schema(description = "Field permissions for each status–field combination.")

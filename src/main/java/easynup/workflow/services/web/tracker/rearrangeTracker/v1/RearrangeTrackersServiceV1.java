@@ -38,6 +38,10 @@ public class RearrangeTrackersServiceV1 extends BaseService {
         Tracker trackerToRearrange = findByUid(Tracker.class, params.getUid())
                 .orElseThrow(() -> new BusinessException(TRACKER_NOT_FOUND.name()));
 
+        // Validate
+        if (trackerToRearrange.getDeletedDate() != null)
+            throw new BusinessException(TRACKER_NOT_FOUND.name());
+
         Integer currentPosition = trackerToRearrange.getPosition();
         Integer newPosition = params.getPosition();
 

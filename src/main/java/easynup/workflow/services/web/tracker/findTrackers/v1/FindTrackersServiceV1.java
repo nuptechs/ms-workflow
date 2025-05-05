@@ -14,10 +14,10 @@ import java.util.stream.Collectors;
 public class FindTrackersServiceV1 extends BaseService {
 
     private static final String TEMPLATE = """
-                FROM       Tracker
-                JOIN FETCH Tracker.defaultStatus
-                WHERE      deletedBy IS NULL #scopeFilter#
-                ORDER BY   scope ASC, position ASC
+                FROM            Tracker
+                LEFT JOIN FETCH Tracker.defaultStatus
+                WHERE           deletedBy IS NULL #scopeFilter#
+                ORDER BY        scope ASC, position ASC
                 """;
 
     /**

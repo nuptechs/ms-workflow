@@ -33,6 +33,10 @@ public class UpdateStatusApplicabilityServiceV1 extends BaseService {
         Status status = findByUid(Status.class, params.getUid())
                 .orElseThrow(() -> new BusinessException(STATUS_NOT_FOUND.name()));
 
+        // Validate
+        if (status.getDeletedDate() != null)
+            throw new BusinessException(STATUS_NOT_FOUND.name());
+
         // Find the trackers
         List<Tracker> trackers = em().createQuery("""
                         FROM       Tracker
@@ -61,9 +65,9 @@ public class UpdateStatusApplicabilityServiceV1 extends BaseService {
 
         // Find current customizations
         List<StatusApplicability> customizations = em().createQuery("""
-                        FROM       StatusApplicability
-                        JOIN FETCH StatusApplicability.tracker
-                        WHERE      status = :status
+                        FROM            StatusApplicability
+                        LEFT JOIN FETCH StatusApplicability.tracker
+                        WHERE           status = :status
                         """, StatusApplicability.class)
                 .setParameter("status", status)
                 .getResultList();

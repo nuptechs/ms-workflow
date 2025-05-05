@@ -33,6 +33,10 @@ public class UpdateFieldVisibilityServiceV1 extends BaseService {
         Field field = findByUid(Field.class, params.getUid())
                 .orElseThrow(() -> new BusinessException(FIELD_NOT_FOUND.name()));
 
+        // Validate
+        if (field.getDeletedDate() != null)
+            throw new BusinessException(FIELD_NOT_FOUND.name());
+
         // Find the roles
         List<Role> roles = em().createQuery("""
                         FROM       Role
@@ -60,9 +64,9 @@ public class UpdateFieldVisibilityServiceV1 extends BaseService {
 
         // Find current customizations
         List<FieldVisibility> customizations = em().createQuery("""
-                        FROM       FieldVisibility
-                        JOIN FETCH FieldVisibility.role
-                        WHERE      field = :field
+                        FROM            FieldVisibility
+                        LEFT JOIN FETCH FieldVisibility.role
+                        WHERE           field = :field
                         """, FieldVisibility.class)
                 .setParameter("field", field)
                 .getResultList();

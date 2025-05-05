@@ -17,7 +17,7 @@ public class UpdateFieldPermissionsFieldPermissionV1 {
     @JsonAlias({"s", "statusUid"})
     private Long statusUid;
 
-    @Schema(description = "Permission ID.")
+    @Schema(description = "Permission ID: 'ed' (Editable), 'rq' (Required), 'ro' (Read-only).")
     @JsonAlias({"p", "permissionId"})
     private String permissionId;
 }

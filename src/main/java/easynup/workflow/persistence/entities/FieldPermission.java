@@ -1,7 +1,10 @@
 package easynup.workflow.persistence.entities;
 
 import cloudsupport.persistence.BaseEntity;
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.ManyToOne;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -30,11 +33,6 @@ public class FieldPermission extends BaseEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     private Field field;
 
-    // Possible values:
-    // "ro" (read-only): The field is restricted to read-only access.
-    // "rq" (required): The field value must not be null or blank.
-    // null (default): Editable or required according to the Field entity.
-    @Column(length = 2, nullable = false)
-    @Enumerated(EnumType.STRING)
+    @Column(length = 2, nullable = false, columnDefinition = "permission")
     private Permission permission;
 }

@@ -6,8 +6,8 @@ import cloudsupport.services.web.Ws;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.inject.Inject;
 import jakarta.validation.Valid;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
+import org.springdoc.core.annotations.ParameterObject;
+import org.springframework.web.bind.annotation.GetMapping;
 
 @Ws
 public class FindRoleWsV1 extends BaseWs {
@@ -15,13 +15,13 @@ public class FindRoleWsV1 extends BaseWs {
     @Inject
     private FindRoleServiceV1 serviceV1;
 
-    @PostMapping
+    @GetMapping
     @Operation(summary = "Fetch a role record.",
             description = """
                     Retrieve the attributes of the role.
                     """)
     @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:role'", "'workflow:role:find'"})
-    public FindRoleReturnV1 handle(@Valid @RequestBody FindRoleParamsV1 params) {
+    public FindRoleReturnV1 handle(@Valid @ParameterObject FindRoleParamsV1 params) {
         return serviceV1.handle(params);
     }
 }

@@ -17,7 +17,7 @@ public class FindFieldPermissionsFieldPermissionV1 {
     @JsonAlias("s")
     private Long statusUid;
 
-    @Schema(description = "Permission ID.")
+    @Schema(description = "Permission: 'ed' (Editable), 'rq' (Required), 'ro' (Read-only).")
     @JsonAlias("p")
-    private String permissionId;
+    private String permission;
 }

@@ -47,9 +47,9 @@ public class FindFieldVisibilityServiceV1 extends BaseService {
 
         // Find customizations
         List<FieldVisibility> customizations = em().createQuery("""
-                        FROM       FieldVisibility
-                        JOIN FETCH FieldVisibility.role
-                        WHERE      field = :field
+                        FROM            FieldVisibility
+                        LEFT JOIN FETCH FieldVisibility.role
+                        WHERE           field = :field
                         """, FieldVisibility.class)
                 .setParameter("field", field)
                 .getResultList();

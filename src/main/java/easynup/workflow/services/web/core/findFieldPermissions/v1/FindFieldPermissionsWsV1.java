@@ -20,8 +20,8 @@ public class FindFieldPermissionsWsV1 extends BaseWs {
             description = """
                     Returns the array of permissions for all combinations of statuses and fields.
                     Attributes in the array are compacted according to the 'compactSchema' descriptor.
-                    Domain data is also included: applicable statuses, visible and applicable fields,
-                    and supported permissions.
+                    Domain data is also returned: possible statuses, possible fields, and supported
+                    permissions.
                     """)
     @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:core'", "'workflow:core:findFieldPermissions'"})
     public FindFieldPermissionsReturnV1 handle(@Valid @ParameterObject FindFieldPermissionsParamsV1 params) {

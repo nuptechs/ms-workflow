@@ -35,6 +35,10 @@ public class UpdateFieldServiceV1 extends BaseService {
         Field field = findByUid(Field.class, params.getUid())
                 .orElseThrow(() -> new BusinessException(FIELD_NOT_FOUND.name()));
 
+        // Validate
+        if (field.getDeletedDate() != null)
+            throw new BusinessException(FIELD_NOT_FOUND.name());
+
         // Update name (optional)
         if (params.getName() != null) {
 
@@ -59,6 +63,8 @@ public class UpdateFieldServiceV1 extends BaseService {
         // Update required flag (optional)
         if (params.getRequired() != null) {
             field.setRequired(params.getRequired());
+
+            // TODO sync FieldPermissions se modo redmine
         }
         
         // Update filter flag (optional)

@@ -6,6 +6,9 @@ import cloudsupport.services.web.Ws;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.inject.Inject;
 import jakarta.validation.Valid;
+import org.springdoc.core.annotations.ParameterObject;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.Mapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
@@ -15,13 +18,13 @@ public class FindTrackerWsV1 extends BaseWs {
     @Inject
     private FindTrackerServiceV1 serviceV1;
 
-    @PostMapping
+    @GetMapping
     @Operation(summary = "Fetch a tracker record.",
             description = """
                     Retrieve the attributes of the tracker.
                     """)
     @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:tracker'", "'workflow:tracker:find'"})
-    public FindTrackerReturnV1 handle(@Valid @RequestBody FindTrackerParamsV1 params) {
+    public FindTrackerReturnV1 handle(@Valid @ParameterObject FindTrackerParamsV1 params) {
         return serviceV1.handle(params);
     }
 }
