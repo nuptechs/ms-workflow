@@ -11,6 +11,7 @@ import java.util.stream.Stream;
 public enum Permission {
 
     // TODO voltar modo redmine? no caso, EDITABLE sai
+
     // Indicates that the field value may be modified by the user.
     EDITABLE  ("ed", "Editable"),
 

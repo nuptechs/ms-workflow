@@ -25,5 +25,5 @@ public class FindStatusTransitionsReturnV1 {
     private List<FindStatusTransitionsStatusV1> availableStatuses;
 
     @Schema(description = "List of all allowed status transitions.")
-    private List<FindStatusTransitionsTransitionsV1> transitions;
+    private List<FindStatusTransitionsTransitionsV1> allowedTransitions;
 }

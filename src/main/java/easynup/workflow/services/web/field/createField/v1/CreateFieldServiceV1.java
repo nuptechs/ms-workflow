@@ -5,11 +5,14 @@ import cloudsupport.services.BusinessException;
 import cloudsupport.services.Uid;
 import cloudsupport.services.UidGenerator;
 import easynup.workflow.persistence.entities.Field;
+import easynup.workflow.persistence.entities.Permission;
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 
 import static easynup.workflow.messages.ServiceError.FIELD_NAME_MUST_BE_UNIQUE_IN_SCOPE;
+import static easynup.workflow.messages.ServiceError.PERMISSION_NOT_FOUND;
 
 @Service
 public class CreateFieldServiceV1 extends BaseService {
@@ -44,6 +47,13 @@ public class CreateFieldServiceV1 extends BaseService {
         // Check params
         this.validate(params);
 
+        // Permission param
+        Permission permission = Permission.EDITABLE;
+        if (params.getPermission() != null) {
+            permission = Permission.getEnum(params.getPermission())
+                    .orElseThrow(() -> new BusinessException(PERMISSION_NOT_FOUND.name()));
+        }
+
         // Determine next position within the same scope
         Integer maxPosition = em().createQuery("""
                                 SELECT MAX(position) 
@@ -66,7 +76,11 @@ public class CreateFieldServiceV1 extends BaseService {
         e.setDescription(params.getDescription());
         e.setPosition(nextPosition);
         e.setBuiltIn(false);
-        e.setRequired(params.getRequired() != null ? params.getRequired() : false);
+
+        // TODO voltar modo redmine?
+        // e.setRequired(params.getRequired() != null ? params.getRequired() : false);
+
+        e.setPermission(permission);
         e.setFilter(params.getFilter() != null ? params.getFilter() : false);
         e.setSearchable(params.getSearchable() != null ? params.getSearchable() : false);
         e.setAllRoles(false);

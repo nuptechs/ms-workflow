@@ -21,7 +21,7 @@ public class CreateFieldParamsV1 {
     // @Schema(description = "If set, this field is required to be filled.")
     // private Boolean required;
 
-    @Schema(description = "Default field permission: 'ed' (Editable), 'rq' (Required), 'ro' (Read-only).")
+    @Schema(description = "Default field permission: 'ed' (Editable, default), 'rq' (Required), 'ro' (Read-only).")
     private String permission;
 
     @Schema(description = "If set, this field can be used as a filter in searches.")

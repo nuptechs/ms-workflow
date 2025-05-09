@@ -4,6 +4,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.validator.constraints.UniqueElements;
 
 import java.util.List;
 
@@ -19,5 +20,6 @@ public class UpdateFieldApplicabilityParamsV1 {
     private Boolean allTrackers;
 
     @Schema(description = "List (possibly empty) of trackers (UIDs) to which this field applies when not globally applicable.")
-    private List<Long> trackersUid;
+    @UniqueElements
+    private List<@NotNull Long> trackersUid;
 }

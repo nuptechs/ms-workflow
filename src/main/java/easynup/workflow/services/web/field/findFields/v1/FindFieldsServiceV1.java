@@ -53,7 +53,9 @@ public class FindFieldsServiceV1 extends BaseService {
                                 .scope(f.getScope())
                                 .name(f.getName())
                                 .position(f.getPosition())
-                                .required(f.getRequired())
+                                // TODO voltar modo redmine?
+                                // .required(f.getRequired())
+                                .permission(f.getPermission().getId())
                                 .filter(f.getFilter())
                                 .searchable(f.getSearchable())
                                 .allRoles(f.getAllRoles())

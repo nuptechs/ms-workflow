@@ -121,7 +121,7 @@ public class FindStatusTransitionsServiceV1 extends BaseService {
                                 )
                                 .collect(Collectors.toList())
                 )
-                .transitions(
+                .allowedTransitions(
                         existingTransitionsByFromStatus
                                 .entrySet()
                                 .stream()

@@ -3,6 +3,7 @@ package easynup.workflow.services.web.field.updateField.v1;
 import cloudsupport.services.BaseService;
 import cloudsupport.services.BusinessException;
 import easynup.workflow.persistence.entities.Field;
+import easynup.workflow.persistence.entities.Permission;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -60,9 +61,13 @@ public class UpdateFieldServiceV1 extends BaseService {
             field.setName(params.getName());
         }
         
-        // Update required flag (optional)
-        if (params.getRequired() != null) {
-            field.setRequired(params.getRequired());
+        // Update permission (optional)
+        if (params.getPermission() != null) {
+            field.setPermission(Permission.getEnum(params.getPermission())
+                    .orElseThrow(() -> new BusinessException(PERMISSION_NOT_FOUND.name())));
+
+            // TODO voltar modo redmine?
+            // field.setRequired(params.getRequired());
 
             // TODO sync FieldPermissions se modo redmine
         }

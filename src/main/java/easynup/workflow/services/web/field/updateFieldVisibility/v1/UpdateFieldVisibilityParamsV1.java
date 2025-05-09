@@ -4,6 +4,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.validator.constraints.UniqueElements;
 
 import java.util.List;
 
@@ -19,5 +20,6 @@ public class UpdateFieldVisibilityParamsV1 {
     private Boolean allRoles;
 
     @Schema(description = "List (possibly empty) of roles (UIDs) to which this field is visible when not globally visible.")
-    private List<Long> rolesUid;
+    @UniqueElements
+    private List<@NotNull Long> rolesUid;
 }

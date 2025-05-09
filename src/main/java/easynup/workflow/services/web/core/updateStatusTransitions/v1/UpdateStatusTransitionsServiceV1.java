@@ -91,11 +91,11 @@ public class UpdateStatusTransitionsServiceV1 extends BaseService {
         // Prepares the list of desired transitions based on the params
         List<StatusTransition> desiredTransitions = new ArrayList<>();
         Set<String> desiredTransitionsProcessed = new HashSet<>();
-        if (CollectionUtils.isNotEmpty(params.getTransitions())) {
-            params.getTransitions().forEach(t -> {
+        if (CollectionUtils.isNotEmpty(params.getAllowedTransitions())) {
+            params.getAllowedTransitions().forEach(t -> {
                 t.getNextStatusUids().forEach(nextStatusUid -> {
 
-                    // Avoid duplicated transitions
+                    // Avoid duplicated transitions (ALREADY DONE BY @Valid)
                     String key = t.getFromStatus() + "->" + nextStatusUid;
                     if (desiredTransitionsProcessed.contains(key))
                         return;

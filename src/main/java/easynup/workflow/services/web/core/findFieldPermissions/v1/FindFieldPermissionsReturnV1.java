@@ -38,7 +38,7 @@ public class FindFieldPermissionsReturnV1 {
             Permission.READ_ONLY.getId(), Permission.READ_ONLY.getDescription()
     );
 
-    @Schema(description = "Maps abbreviated keys in the 'fieldPermissions' array to their full attribute names. This enables compact JSON.")
+    @Schema(description = "Maps abbreviated keys in the 'customizations' array to their full attribute names. This enables compact JSON.")
     @Builder.Default
     private Map<String, String> compactSchema = Map.of(
             "f", "fieldUid",
@@ -47,5 +47,5 @@ public class FindFieldPermissionsReturnV1 {
     );
 
     @Schema(description = "Field permissions for each status–field combination.")
-    private List<FindFieldPermissionsFieldPermissionV1> fieldPermissions;
+    private List<FindFieldPermissionsFieldPermissionV1> customizations;
 }
