@@ -19,6 +19,7 @@ public class FindStatusTransitionsWsV1 extends BaseWs {
     @Operation(summary = "List allowed status transitions by role and tracker.",
             description = """
                     Returns the array of allowed transition of statuses.
+                    Transitions originating from null map valid statuses for new entity instances.
                     Domain data is also returned: possible statuses.
                     """)
     @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:core'", "'workflow:core:findStatusTransitions'"})

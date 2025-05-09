@@ -21,6 +21,20 @@ import static easynup.workflow.messages.ServiceError.*;
 @Service
 public class FindStatusTransitionsServiceV1 extends BaseService {
 
+    /**
+     * Handles the retrieval of status transitions and available statuses for a given tracker
+     * and role within a specific scope. This method validates the provided tracker and role,
+     * retrieves applicable statuses based on scope and tracker, and fetches configured status
+     * transitions for the specified tracker and role.
+     *
+     * @param params The input parameters containing the tracker UID, and either the role UID
+     *               or role name required to determine status transitions.
+     * @return A {@code FindStatusTransitionsReturnV1} object containing the scope, tracker UID,
+     *         role UID, list of available statuses, and configuration for status transitions.
+     * @throws BusinessException if the role or tracker is not found, the role is missing
+     *                           required information (UID or name), or the role or tracker
+     *                           has been deleted.
+     */
     @Transactional(readOnly = true)
     public FindStatusTransitionsReturnV1 handle(FindStatusTransitionsParamsV1 params) {
 
@@ -52,40 +66,40 @@ public class FindStatusTransitionsServiceV1 extends BaseService {
 
         // Find available statuses (according to applicability configurations)
         List<Status> availableStatuses = em().createQuery("""
-                                        FROM      Status status
-                                        LEFT JOIN status.applicabilities applicability
-                                        WHERE     status.scope = :scope
-                                                  AND (status.allTrackers = :allTrackers
-                                                       OR
-                                                       applicability.tracker = :tracker
-                                                      )
-                                        ORDER BY  status.position ASC
-                                        """, Status.class)
+                        FROM      Status status
+                        LEFT JOIN status.applicabilities applicability
+                        WHERE     status.scope = :scope
+                                  AND (status.allTrackers = :allTrackers
+                                       OR
+                                       applicability.tracker = :tracker
+                                      )
+                        ORDER BY  status.position ASC
+                        """, Status.class)
                 .setParameter("scope", tracker.getScope())
                 .setParameter("allTrackers", true)
                 .setParameter("tracker", tracker)
                 .getResultList();
 
         // Find configured transitions
-        List<StatusTransition> transitions = em().createQuery("""
-                                        FROM            StatusTransition status
-                                        LEFT JOIN       currentStatus currentStatus
-                                        LEFT JOIN       nextStatus nextStatus
-                                        LEFT JOIN FETCH StatusTransition.currentStatus
-                                        LEFT JOIN FETCH StatusTransition.nextStatus
-                                        WHERE           status.scope = :scope
-                                                        AND status.role = :role
-                                                        AND status.tracker = :tracker
-                                        ORDER BY        currentStatus.position ASC, nextStatus.position ASC
-                                        """, StatusTransition.class)
+        List<StatusTransition> existingTransitions = em().createQuery("""
+                        FROM            StatusTransition status
+                        LEFT JOIN       fromStatus fromStatus
+                        LEFT JOIN       nextStatus nextStatus
+                        LEFT JOIN FETCH StatusTransition.fromStatus
+                        LEFT JOIN FETCH StatusTransition.nextStatus
+                        WHERE           status.scope = :scope
+                                        AND status.role = :role
+                                        AND status.tracker = :tracker
+                        ORDER BY        fromStatus.position ASC, nextStatus.position ASC
+                        """, StatusTransition.class)
                 .setParameter("scope", tracker.getScope())
                 .setParameter("role", role)
                 .setParameter("tracker", tracker)
                 .getResultList();
 
-        // Map nextStatus by fromStatus
-        Map<Long, List<Long>> transitionsByFromStatus =
-                transitions.stream().collect(
+        // Configured transitions mapped by fromStatus
+        Map<Long, List<Long>> existingTransitionsByFromStatus =
+                existingTransitions.stream().collect(
                         Collectors.groupingBy(
                                 t -> t.getFromStatus().getUid(),
                                 Collectors.mapping(t -> t.getNextStatus().getUid(), Collectors.toList())));
@@ -108,7 +122,7 @@ public class FindStatusTransitionsServiceV1 extends BaseService {
                                 .collect(Collectors.toList())
                 )
                 .transitions(
-                        transitionsByFromStatus
+                        existingTransitionsByFromStatus
                                 .entrySet()
                                 .stream()
                                 .map(s -> FindStatusTransitionsTransitionsV1.builder()

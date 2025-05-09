@@ -21,9 +21,9 @@ public class FindStatusTransitionsReturnV1 {
     @Schema(description = "UID of the tracker.")
     private Long trackerUid;
 
-    @Schema(description = "List of statues (according to applicability configurations).")
+    @Schema(description = "List of statuses (according to applicability configurations).")
     private List<FindStatusTransitionsStatusV1> availableStatuses;
 
-    @Schema(description = "Field permissions for each status–field combination.")
+    @Schema(description = "List of all allowed status transitions.")
     private List<FindStatusTransitionsTransitionsV1> transitions;
 }

@@ -13,6 +13,6 @@ public class FindStatusTransitionsTransitionsV1 {
     @Schema(description = "UID of the current status.")
     private Long fromStatus;
 
-    @Schema(description = "List of UID of the next possible statuses.")
+    @Schema(description = "List of UIDs of all next statuses.")
     private List<Long> nextStatusUids;
 }
