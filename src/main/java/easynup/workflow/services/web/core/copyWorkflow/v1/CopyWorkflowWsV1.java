@@ -16,9 +16,14 @@ public class CopyWorkflowWsV1 extends BaseWs {
     private CopyWorkflowServiceV1 serviceV1;
 
     @PostMapping
-    @Operation(summary = "XXXXXX.",
+    @Operation(summary = "Copy the workflow (transitions and field permissions) from a given role-tracker pair to another role-tracker.",
             description = """
-                    XXXXXX.
+                    Copy custom field visibility configuration to the destination role (if the field is not globally visible).
+                    Copy custom field applicability configuration to the destination tracker (if the field is not globally applicable).
+                    Copy custom status applicability configuration to the destination tracker (if the status is not globally applicable).
+                    Copy status transitions to the destination role and tracker.
+                    Copy field permission customizations to the destination role and tracker.
+                    This operation will not retain custom configurations of the destination role and tracker.
                     """)
     @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:core'", "'workflow:core:copyWorkflow'"})
     public void handle(@Valid @RequestBody CopyWorkflowParamsV1 params) {
