@@ -16,9 +16,10 @@ public class UpdateFieldPermissionsWsV1 extends BaseWs {
     private UpdateFieldPermissionsServiceV1 serviceV1;
 
     @PostMapping
-    @Operation(summary = "XXXXXXXX.",
+    @Operation(summary = "Update custom field permissions for a given role and tracker.",
             description = """
-                    XXXXXXX.
+                    Any field permission not included in the request will be removed for the specified role and tracker.
+                    The default permission of the field will be applied to all remaining status-field pairs.
                     """)
     @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:core'", "'workflow:core:updateFieldPermissions'"})
     public void handle(@Valid @RequestBody UpdateFieldPermissionsParamsV1 params) {

@@ -14,8 +14,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
+import static easynup.workflow.messages.ServiceError.DUPLICATED_PARAMS;
 import static easynup.workflow.messages.ServiceError.STATUS_NOT_FOUND;
 
 @Service
@@ -48,41 +50,28 @@ public class UpdateStatusTransitionsServiceV1 extends BaseService {
         Map<Long, Status> availableStatusesByUid = availableStatuses.stream()
                 .collect(Collectors.toMap(
                         Status::getUid,
-                        status -> status
+                        Function.identity()
                 ));
 
         // Prepares the list of desired transitions
         List<StatusTransition> desiredTransitions = prepareDesiredTransitions(
-                params, availableStatusesByUid, role, tracker
-        );
+                params, availableStatusesByUid, tracker, role);
 
-        // Filter StatusTransition to be deleted from database
+        // Filter entities to be deleted from database
         List<StatusTransition> toBeDeleted = existingTransitions.stream()
                 .filter(existing -> desiredTransitions.stream()
                         .noneMatch(desired ->
-                                Objects.equals(
-                                        existing.getFromStatus() != null ? existing.getFromStatus().getUid() : null,
-                                        desired.getFromStatus() != null ? desired.getFromStatus().getUid() : null
-                                ) &&
-                                        Objects.equals(
-                                                existing.getNextStatus().getUid(),
-                                                desired.getNextStatus().getUid()
-                                        )
+                                Objects.equals(existing.getFromStatus(), desired.getFromStatus())
+                                        && Objects.equals(existing.getNextStatus(), desired.getNextStatus())
                         ))
                 .collect(Collectors.toList());
 
-        // StatusTransition to be inserted into to database
+        // Filter entities to be inserted into to database
         List<StatusTransition> toBeInserted = desiredTransitions.stream()
                 .filter(desired -> existingTransitions.stream()
                         .noneMatch(existing ->
-                                Objects.equals(
-                                        existing.getFromStatus() != null ? existing.getFromStatus().getUid() : null,
-                                        desired.getFromStatus() != null ? desired.getFromStatus().getUid() : null
-                                ) &&
-                                        Objects.equals(
-                                                existing.getNextStatus().getUid(),
-                                                desired.getNextStatus().getUid()
-                                        )
+                                Objects.equals(existing.getFromStatus(), desired.getFromStatus())
+                                        && Objects.equals(existing.getNextStatus(), desired.getNextStatus())
                         ))
                 .collect(Collectors.toList());
 
@@ -106,28 +95,26 @@ public class UpdateStatusTransitionsServiceV1 extends BaseService {
     private List<StatusTransition> prepareDesiredTransitions(
             UpdateStatusTransitionsParamsV1 params,
             Map<Long, Status> availableStatusesByUid,
-            Role role,
-            Tracker tracker) {
+            Tracker tracker, Role role) {
 
         List<StatusTransition> desiredTransitions = new ArrayList<>();
-        Set<String> desiredTransitionsProcessed = new HashSet<>();
+        Set<Long> paramsProcessed = new HashSet<>();
 
-        if (CollectionUtils.isNotEmpty(params.getAllowedTransitions())) {
-            params.getAllowedTransitions().forEach(t -> {
-                t.getNextStatusUids().forEach(nextStatusUid -> {
+        if (CollectionUtils.isNotEmpty(params.getTransitions())) {
+            params.getTransitions().forEach(p -> {
+                p.getNextStatusUids().forEach(nextStatusUid -> {
 
-                    // Avoid duplicated transitions (ALREADY DONE BY @Valid)
-                    String key = t.getFromStatus() + "->" + nextStatusUid;
-                    if (desiredTransitionsProcessed.contains(key))
-                        return;
+                    // Avoid duplicated params
+                    if (paramsProcessed.contains(p.getFromStatus()))
+                        throw new BusinessException(DUPLICATED_PARAMS.name());
 
                     // Add the transition
                     StatusTransition st = new StatusTransition();
                     st.setScope(tracker.getScope());
-                    st.setRole(role);
                     st.setTracker(tracker);
-                    if (t.getFromStatus() != null) { // From may be null
-                        st.setFromStatus(availableStatusesByUid.get(t.getFromStatus()));
+                    st.setRole(role);
+                    if (p.getFromStatus() != null) { // From may be null
+                        st.setFromStatus(availableStatusesByUid.get(p.getFromStatus()));
                         if (st.getFromStatus() == null)
                             throw new BusinessException(STATUS_NOT_FOUND.name());
                     }
@@ -136,7 +123,7 @@ public class UpdateStatusTransitionsServiceV1 extends BaseService {
                         throw new BusinessException(STATUS_NOT_FOUND.name());
 
                     desiredTransitions.add(st);
-                    desiredTransitionsProcessed.add(key);
+                    paramsProcessed.add(p.getFromStatus());
                 });
             });
         }

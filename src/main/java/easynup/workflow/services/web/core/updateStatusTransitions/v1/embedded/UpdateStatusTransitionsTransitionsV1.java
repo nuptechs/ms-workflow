@@ -5,6 +5,7 @@ import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
 import lombok.Getter;
+import org.hibernate.validator.constraints.UniqueElements;
 
 import java.util.List;
 
@@ -18,5 +19,6 @@ public class UpdateStatusTransitionsTransitionsV1 {
 
     @Schema(description = "List of UIDs of all next statuses.")
     @NotEmpty
+    @UniqueElements
     private List<@NotNull Long> nextStatusUids;
 }
