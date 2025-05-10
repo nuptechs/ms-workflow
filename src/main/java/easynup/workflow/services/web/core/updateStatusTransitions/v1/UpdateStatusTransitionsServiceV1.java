@@ -6,63 +6,43 @@ import easynup.workflow.persistence.entities.Role;
 import easynup.workflow.persistence.entities.Status;
 import easynup.workflow.persistence.entities.StatusTransition;
 import easynup.workflow.persistence.entities.Tracker;
+import easynup.workflow.services.common.StatusTransitionComponent;
+import easynup.workflow.services.common.WorkflowComponent;
+import jakarta.inject.Inject;
 import org.apache.commons.collections4.CollectionUtils;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
 import java.util.stream.Collectors;
 
-import static easynup.workflow.messages.ServiceError.*;
+import static easynup.workflow.messages.ServiceError.STATUS_NOT_FOUND;
 
 @Service
 public class UpdateStatusTransitionsServiceV1 extends BaseService {
 
+    @Inject
+    private WorkflowComponent workflowComponent;
+    @Inject
+    private StatusTransitionComponent statusTransitionComponent;
+
+    /**
+     * Handles the update of status transitions for a specific tracker and role. This method identifies
+     * the necessary changes to be made to the status transitions, including additions and deletions,
+     * and updates the database accordingly, ensuring consistency with the provided parameters.
+     *
+     * @param params the parameters containing the role information (role UID or name),
+     *               tracker UID, and the list of desired status transitions.
+     */
     @Transactional
     public void handle(UpdateStatusTransitionsParamsV1 params) {
 
-        // Find the role
-        Role role;
-        if (params.getRoleUid() != null) {
-            role = findByUid(Role.class, params.getRoleUid())
-                    .orElseThrow(() -> new BusinessException(ROLE_NOT_FOUND.name()));
-        }
-        else if (StringUtils.isNotBlank(params.getRoleName())) {
-            role = findByAttr(Role.class, "name", params.getRoleName().trim())
-                    .orElseThrow(() -> new BusinessException(ROLE_NOT_FOUND.name()));
-        }
-        else {
-            throw new BusinessException(ROLE_NAME_OR_UID_REQUIRED.name());
-        }
-
-        // Validate the role
-        if (role.getDeletedDate() != null)
-            throw new BusinessException(ROLE_NOT_FOUND.name());
-
-        // Find the tracker
-        Tracker tracker = findByUid(Tracker.class, params.getTrackerUid())
-                .orElseThrow(() -> new BusinessException(TRACKER_NOT_FOUND.name()));
-
-        // Validate the tracker
-        if (tracker.getDeletedDate() != null)
-            throw new BusinessException(TRACKER_NOT_FOUND.name());
-
-        // Find available statuses (according to applicability configurations)
-        List<Status> availableStatuses = em().createQuery("""
-                        FROM      Status status
-                        LEFT JOIN status.applicabilities applicability
-                        WHERE     status.scope = :scope
-                                  AND (status.allTrackers = :allTrackers
-                                       OR
-                                       applicability.tracker = :tracker
-                                      )
-                        ORDER BY  status.position ASC
-                        """, Status.class)
-                .setParameter("scope", tracker.getScope())
-                .setParameter("allTrackers", true)
-                .setParameter("tracker", tracker)
-                .getResultList();
+        // Find
+        Tracker tracker = workflowComponent.findRequiredTracker(params.getTrackerUid());
+        Role role = workflowComponent.findRequiredRole(params.getRoleUid(), params.getRoleName());
+        List<Status> availableStatuses = workflowComponent.findAvailableStatuses(tracker);
+        List<StatusTransition> existingTransitions = statusTransitionComponent.findExistingTransitions(
+                tracker, role, availableStatuses);
 
         // Map available statuses by UID
         Map<Long, Status> availableStatusesByUid = availableStatuses.stream()
@@ -71,54 +51,10 @@ public class UpdateStatusTransitionsServiceV1 extends BaseService {
                         status -> status
                 ));
 
-        // Find configured transitions
-        List<StatusTransition> existingTransitions = em().createQuery("""
-                        FROM            StatusTransition status
-                        LEFT JOIN       fromStatus fromStatus
-                        LEFT JOIN       nextStatus nextStatus
-                        LEFT JOIN FETCH StatusTransition.fromStatus
-                        LEFT JOIN FETCH StatusTransition.nextStatus
-                        WHERE           status.scope = :scope
-                                        AND status.role = :role
-                                        AND status.tracker = :tracker
-                        ORDER BY        fromStatus.position ASC, nextStatus.position ASC
-                        """, StatusTransition.class)
-                .setParameter("scope", tracker.getScope())
-                .setParameter("role", role)
-                .setParameter("tracker", tracker)
-                .getResultList();
-
-        // Prepares the list of desired transitions based on the params
-        List<StatusTransition> desiredTransitions = new ArrayList<>();
-        Set<String> desiredTransitionsProcessed = new HashSet<>();
-        if (CollectionUtils.isNotEmpty(params.getAllowedTransitions())) {
-            params.getAllowedTransitions().forEach(t -> {
-                t.getNextStatusUids().forEach(nextStatusUid -> {
-
-                    // Avoid duplicated transitions (ALREADY DONE BY @Valid)
-                    String key = t.getFromStatus() + "->" + nextStatusUid;
-                    if (desiredTransitionsProcessed.contains(key))
-                        return;
-
-                    // Add the transition
-                    StatusTransition st = new StatusTransition();
-                    st.setScope(tracker.getScope());
-                    st.setRole(role);
-                    st.setTracker(tracker);
-                    if (t.getFromStatus() != null) { // From may be null
-                        st.setFromStatus(availableStatusesByUid.get(t.getFromStatus()));
-                        if (st.getFromStatus() == null)
-                            throw new BusinessException(STATUS_NOT_FOUND.name());
-                    }
-                    st.setNextStatus(availableStatusesByUid.get(nextStatusUid));
-                    if (st.getNextStatus() == null)
-                        throw new BusinessException(STATUS_NOT_FOUND.name());
-                    
-                    desiredTransitions.add(st);
-                    desiredTransitionsProcessed.add(key);
-                });
-            });
-        }
+        // Prepares the list of desired transitions
+        List<StatusTransition> desiredTransitions = prepareDesiredTransitions(
+                params, availableStatusesByUid, role, tracker
+        );
 
         // Filter StatusTransition to be deleted from database
         List<StatusTransition> toBeDeleted = existingTransitions.stream()
@@ -153,7 +89,8 @@ public class UpdateStatusTransitionsServiceV1 extends BaseService {
         // Sync the database
         int count = em().createQuery("""
                         DELETE FROM StatusTransition st
-                        WHERE       st IN :transitions""")
+                        WHERE       st IN :transitions
+                        """)
                 .setParameter("transitions", toBeDeleted)
                 .executeUpdate();
         if (count != toBeDeleted.size()) {
@@ -161,6 +98,48 @@ public class UpdateStatusTransitionsServiceV1 extends BaseService {
                     + toBeDeleted.size() + " but got " + count + ".");
         }
         toBeInserted.forEach(st -> st.persist(false));
+    }
 
+    /**
+     * Convert the params to JPA entities
+     */
+    private List<StatusTransition> prepareDesiredTransitions(
+            UpdateStatusTransitionsParamsV1 params,
+            Map<Long, Status> availableStatusesByUid,
+            Role role,
+            Tracker tracker) {
+
+        List<StatusTransition> desiredTransitions = new ArrayList<>();
+        Set<String> desiredTransitionsProcessed = new HashSet<>();
+
+        if (CollectionUtils.isNotEmpty(params.getAllowedTransitions())) {
+            params.getAllowedTransitions().forEach(t -> {
+                t.getNextStatusUids().forEach(nextStatusUid -> {
+
+                    // Avoid duplicated transitions (ALREADY DONE BY @Valid)
+                    String key = t.getFromStatus() + "->" + nextStatusUid;
+                    if (desiredTransitionsProcessed.contains(key))
+                        return;
+
+                    // Add the transition
+                    StatusTransition st = new StatusTransition();
+                    st.setScope(tracker.getScope());
+                    st.setRole(role);
+                    st.setTracker(tracker);
+                    if (t.getFromStatus() != null) { // From may be null
+                        st.setFromStatus(availableStatusesByUid.get(t.getFromStatus()));
+                        if (st.getFromStatus() == null)
+                            throw new BusinessException(STATUS_NOT_FOUND.name());
+                    }
+                    st.setNextStatus(availableStatusesByUid.get(nextStatusUid));
+                    if (st.getNextStatus() == null)
+                        throw new BusinessException(STATUS_NOT_FOUND.name());
+
+                    desiredTransitions.add(st);
+                    desiredTransitionsProcessed.add(key);
+                });
+            });
+        }
+        return desiredTransitions;
     }
 }

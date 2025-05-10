@@ -24,11 +24,11 @@ public class FindFieldPermissionsReturnV1 {
     @Schema(description = "UID of the tracker.")
     private Long trackerUid;
 
-    @Schema(description = "List of fields (according to visibility and applicability configurations).")
-    private List<FindFieldPermissionsFieldV1> availableFields;
-
     @Schema(description = "List of statues (according to applicability configurations).")
     private List<FindFieldPermissionsStatusV1> availableStatuses;
+
+    @Schema(description = "List of fields (according to visibility and applicability configurations).")
+    private List<FindFieldPermissionsFieldV1> availableFields;
 
     @Schema(description = "List of supported permissions.")
     @Builder.Default

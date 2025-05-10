@@ -1,14 +1,12 @@
 package easynup.workflow.persistence.entities;
 
 import cloudsupport.persistence.BaseEntity;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
-import jakarta.persistence.UniqueConstraint;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
 import java.time.OffsetDateTime;
+import java.util.Set;
 
 // Represents a field (attribute) of a specific business entity type or scope (e.g., "task", "project",
 // "contract", "issue"). The field can be either build-in (part of the application's data model) or
@@ -47,9 +45,19 @@ public class Field extends BaseEntity {
     // Indicates whether this field can be indexed
     private Boolean searchable;
 
-    // Applies to all roles / trackers
-    private Boolean allRoles;
+    // Applies to all trackers
     private Boolean allTrackers;
+
+    // Applicability of the field for specific trackers.
+    @OneToMany(mappedBy = "field")
+    private Set<FieldApplicability> applicabilities;
+
+    // Visible to all trackers
+    private Boolean allRoles;
+
+    // Visibilities of the field for specific roles.
+    @OneToMany(mappedBy = "field")
+    private Set<FieldVisibility> visibilities;
 
     // Client applications will define the meaning of this attribute.
     //
