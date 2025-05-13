@@ -2,6 +2,7 @@ package easynup.workflow.services.web.status.updateStatusApplicability.v1;
 
 import cloudsupport.services.BaseService;
 import cloudsupport.services.BusinessException;
+import easynup.workflow.persistence.entities.FieldPermission;
 import easynup.workflow.persistence.entities.Status;
 import easynup.workflow.persistence.entities.StatusApplicability;
 import easynup.workflow.persistence.entities.Tracker;
@@ -30,7 +31,7 @@ public class UpdateStatusApplicabilityServiceV1 extends BaseService {
         }
 
         // Find the status
-        Status status = findByUid(Status.class, params.getUid())
+        Status status = findByUid(Status.class, params.getStatusUid())
                 .orElseThrow(() -> new BusinessException(STATUS_NOT_FOUND.name()));
 
         // Validate
@@ -101,7 +102,19 @@ public class UpdateStatusApplicabilityServiceV1 extends BaseService {
             for (StatusApplicability customization : customizations) {
                 boolean isApplicable = params.getTrackersUid().contains(customization.getTracker().getUid());
                 if (!isApplicable) {
+
+                    // Remove the status applicability to the tracker
                     customization.remove();
+
+                    // Remove the field permissions associated to the tracker
+                    em().createQuery("""
+                                    DELETE FROM FieldPermission
+                                    WHERE       status = :status
+                                                AND tracker = :tracker
+                                    """, FieldPermission.class)
+                            .setParameter("status", status)
+                            .setParameter("tracker", customization.getTracker())
+                            .executeUpdate();
                 }
             }
 

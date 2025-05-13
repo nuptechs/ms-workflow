@@ -1,4 +1,4 @@
-package easynup.workflow.services.web.tracker.rearrangeTracker.v1;
+package easynup.workflow.services.web.tracker.updateTrackerOrder.v1;
 
 import cloudsupport.services.BaseService;
 import cloudsupport.services.BusinessException;
@@ -12,7 +12,7 @@ import static easynup.workflow.messages.ServiceError.TRACKER_NOT_FOUND;
 import static easynup.workflow.messages.ServiceError.TRACKER_POSITION_EXCEEDS_TOTAL_IN_THIS_SCOPE;
 
 @Service
-public class RearrangeTrackersServiceV1 extends BaseService {
+public class UpdateTrackerOrderServiceV1 extends BaseService {
 
     /**
      * Handles the rearrangement of a tracker within its scope by updating its position
@@ -32,7 +32,7 @@ public class RearrangeTrackersServiceV1 extends BaseService {
      *         exceeds the total number of trackers in the specified scope.
      */
     @Transactional
-    public void handle(RearrangeTrackersParamsV1 params) {
+    public void handle(UpdateTrackerOrderParamsV1 params) {
 
         // Find
         Tracker trackerToRearrange = findByUid(Tracker.class, params.getUid())

@@ -1,4 +1,4 @@
-package easynup.workflow.services.web.status.updateStatus.v1;
+package easynup.workflow.services.web.status.updateStatusInfo.v1;
 
 import cloudsupport.services.BaseService;
 import cloudsupport.services.BusinessException;
@@ -10,7 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 import static easynup.workflow.messages.ServiceError.*;
 
 @Service
-public class UpdateStatusServiceV1 extends BaseService {
+public class UpdateStatusInfoServiceV1 extends BaseService {
 
     /**
      * Handles the update of a status record.
@@ -27,7 +27,7 @@ public class UpdateStatusServiceV1 extends BaseService {
      *                           or the name is not unique within the same scope.
      */
     @Transactional
-    public void handle(UpdateStatusParamsV1 params) {
+    public void handle(UpdateStatusInfoParamsV1 params) {
 
         // Find
         Status status = findByUid(Status.class, params.getUid())

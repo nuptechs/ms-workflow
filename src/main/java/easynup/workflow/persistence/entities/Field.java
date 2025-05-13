@@ -32,7 +32,7 @@ public class Field extends BaseEntity {
     private String name;
     private Integer position;
 
-    // TODO voltar para redmine?
+    // TODO voltar modo redmine?
     // private Boolean required;
 
     // Default field permission

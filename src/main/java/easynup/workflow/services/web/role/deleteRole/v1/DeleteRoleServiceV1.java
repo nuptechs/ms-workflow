@@ -62,7 +62,7 @@ public class DeleteRoleServiceV1 extends BaseService {
         // Delete related records
         batchDelete(FieldVisibility.class, role);
         batchDelete(FieldPermission.class, role);
-        batchDelete(StatusTransition.class, role); // TODO MIGRAR DADOS?
+        batchDelete(StatusTransition.class, role);
     }
 
     private void batchDelete(Class<? extends BaseEntity> clazz, Role role) {

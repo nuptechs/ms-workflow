@@ -1,4 +1,4 @@
-package easynup.workflow.services.web.status.rearrangeStatus.v1;
+package easynup.workflow.services.web.status.updateStatusOrder.v1;
 
 import cloudsupport.services.BaseService;
 import cloudsupport.services.BusinessException;
@@ -12,7 +12,7 @@ import static easynup.workflow.messages.ServiceError.STATUS_NOT_FOUND;
 import static easynup.workflow.messages.ServiceError.STATUS_POSITION_EXCEEDS_TOTAL_IN_THIS_SCOPE;
 
 @Service
-public class RearrangeStatusServiceV1 extends BaseService {
+public class UpdateStatusOrderServiceV1 extends BaseService {
 
     /**
      * Handles the rearranging of a status position within the same scope. This method identifies the
@@ -26,7 +26,7 @@ public class RearrangeStatusServiceV1 extends BaseService {
      *                           exceeds the allowed range within the scope.
      */
     @Transactional
-    public void handle(RearrangeStatusParamsV1 params) {
+    public void handle(UpdateStatusOrderParamsV1 params) {
 
         // Find
         Status statusToRearrange = findByUid(Status.class, params.getUid())

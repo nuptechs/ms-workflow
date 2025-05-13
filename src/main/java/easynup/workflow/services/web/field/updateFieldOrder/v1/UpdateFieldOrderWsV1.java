@@ -1,4 +1,4 @@
-package easynup.workflow.services.web.field.updateField.v1;
+package easynup.workflow.services.web.field.updateFieldOrder.v1;
 
 import cloudsupport.security.HasAnyAuthority;
 import cloudsupport.services.web.BaseWs;
@@ -10,18 +10,18 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
 @Ws
-public class UpdateFieldWsV1 extends BaseWs {
+public class UpdateFieldOrderWsV1 extends BaseWs {
 
     @Inject
-    private UpdateFieldServiceV1 serviceV1;
+    private UpdateFieldOrderServiceV1 serviceV1;
 
     @PostMapping
-    @Operation(summary = "Update the field record.",
-            description = """
-                    The new field name must unique within the same scope.
-                    """)
+    @Operation(summary = "Rearrange field entry within its scope",
+        description = """
+                Allows reordering of existing fields within the same scope.
+                """)
     @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:field'", "'workflow:field:update'"})
-    public void handle(@Valid @RequestBody UpdateFieldParamsV1 params) {
+    public void handle(@Valid @RequestBody UpdateFieldOrderParamsV1 params) {
         serviceV1.handle(params);
     }
 }

@@ -14,7 +14,7 @@ public class UpdateStatusApplicabilityParamsV1 {
 
     @Schema(description = "UID of the status.")
     @NotNull
-    private Long uid;
+    private Long statusUid;
 
     @Schema(description = "Indicates whether the status applies to all the trackers of the scope.")
     private Boolean allTrackers;

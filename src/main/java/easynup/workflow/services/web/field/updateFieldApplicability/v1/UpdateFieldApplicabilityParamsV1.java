@@ -14,7 +14,7 @@ public class UpdateFieldApplicabilityParamsV1 {
 
     @Schema(description = "UID of the field.")
     @NotNull
-    private Long uid;
+    private Long fieldUid;
 
     @Schema(description = "Indicates whether the field applies to all the trackers of the scope.")
     private Boolean allTrackers;

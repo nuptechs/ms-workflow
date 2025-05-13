@@ -86,6 +86,8 @@ public class UpdateStatusTransitionsServiceV1 extends BaseService {
             throw new RuntimeException("Unexpected result while deleting transitions. Expected "
                     + toBeDeleted.size() + " but got " + count + ".");
         }
+
+        // TODO optimize to native SQL (bulk insert) using AuditingComponent to keep the semantics of the auditing fields
         toBeInserted.forEach(st -> st.persist(false));
     }
 

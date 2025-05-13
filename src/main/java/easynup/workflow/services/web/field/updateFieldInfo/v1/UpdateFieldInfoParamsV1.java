@@ -1,4 +1,4 @@
-package easynup.workflow.services.web.field.updateField.v1;
+package easynup.workflow.services.web.field.updateFieldInfo.v1;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
@@ -7,7 +7,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class UpdateFieldParamsV1 {
+public class UpdateFieldInfoParamsV1 {
 
     @Schema(description = "UID of the field to be updated.")
     @NotNull

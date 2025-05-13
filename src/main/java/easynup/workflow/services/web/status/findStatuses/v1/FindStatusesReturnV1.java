@@ -8,7 +8,7 @@ import java.util.List;
 
 @Getter
 @Builder
-public class FindStatusesReturnV1 {
+public class FindStatusInfosReturnV1 {
 
     private List<FindStatusesStatusV1> list;
 }

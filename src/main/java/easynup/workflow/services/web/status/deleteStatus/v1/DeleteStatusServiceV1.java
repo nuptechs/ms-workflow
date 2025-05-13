@@ -51,7 +51,7 @@ public class DeleteStatusServiceV1 extends BaseService {
         // Delete related records
         batchDelete(FieldPermission.class, status);
         batchDelete(StatusApplicability.class, status);
-        batchDelete(StatusTransition.class, status); // TODO MIGRAR DADOS?
+        batchDelete(StatusTransition.class, status);
     }
 
     private void batchDelete(Class<? extends BaseEntity> clazz, Status status) {

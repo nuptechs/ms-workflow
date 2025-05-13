@@ -1,4 +1,4 @@
-package easynup.workflow.services.web.field.rearrangeField.v1;
+package easynup.workflow.services.web.field.updateFieldOrder.v1;
 
 import cloudsupport.services.BaseService;
 import cloudsupport.services.BusinessException;
@@ -11,7 +11,7 @@ import java.util.List;
 import static easynup.workflow.messages.ServiceError.*;
 
 @Service
-public class RearrangeFieldServiceV1 extends BaseService {
+public class UpdateFieldOrderServiceV1 extends BaseService {
 
     /**
      * Handles the reordering of a specified field within its scope. The method adjusts field positions
@@ -24,7 +24,7 @@ public class RearrangeFieldServiceV1 extends BaseService {
      *                            new position is invalid.
      */
     @Transactional
-    public void handle(RearrangeFieldParamsV1 params) {
+    public void handle(UpdateFieldOrderParamsV1 params) {
 
         // Find
         Field fieldToRearrange = findByUid(Field.class, params.getUid())

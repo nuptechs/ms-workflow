@@ -1,4 +1,4 @@
-package easynup.workflow.services.web.tracker.updateTracker.v1;
+package easynup.workflow.services.web.status.updateStatusInfo.v1;
 
 import cloudsupport.security.HasAnyAuthority;
 import cloudsupport.services.web.BaseWs;
@@ -10,18 +10,18 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
 @Ws
-public class UpdateTrackerWsV1 extends BaseWs {
+public class UpdateStatusInfoWsV1 extends BaseWs {
 
     @Inject
-    private UpdateTrackerServiceV1 serviceV1;
+    private UpdateStatusInfoServiceV1 serviceV1;
 
     @PostMapping
-    @Operation(summary = "Update the tracker record.",
+    @Operation(summary = "Update the status record.",
             description = """
-                    The new tracker name must unique within the same scope.
+                    The new status name must unique within the same scope.
                     """)
-    @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:tracker'", "'workflow:tracker:update'"})
-    public void handle(@Valid @RequestBody UpdateTrackerParamsV1 params) {
+    @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:status'", "'workflow:status:update'"})
+    public void handle(@Valid @RequestBody UpdateStatusInfoParamsV1 params) {
         serviceV1.handle(params);
     }
 }

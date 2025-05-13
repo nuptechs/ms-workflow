@@ -1,4 +1,4 @@
-package easynup.workflow.services.web.status.updateStatus.v1;
+package easynup.workflow.services.web.status.updateStatusInfo.v1;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
@@ -7,7 +7,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class UpdateStatusParamsV1 {
+public class UpdateStatusInfoParamsV1 {
 
     @Schema(description = "UID of the status to be updated.")
     @NotNull

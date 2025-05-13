@@ -127,7 +127,7 @@ public class ImportRolesServiceV1 extends BaseService {
         Long count = em().createQuery("""
                         SELECT COUNT(1)
                         FROM   Role
-                        WHERE  name in (:names) AND deletedDate IS NULL AND imported = false
+                        WHERE  name IN (:names) AND deletedDate IS NULL AND imported = false
                         """, Long.class)
                 .setParameter("names", params.getNames())
                 .getSingleResult();

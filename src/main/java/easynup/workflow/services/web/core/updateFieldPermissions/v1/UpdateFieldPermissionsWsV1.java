@@ -16,7 +16,7 @@ public class UpdateFieldPermissionsWsV1 extends BaseWs {
     private UpdateFieldPermissionsServiceV1 serviceV1;
 
     @PostMapping
-    @Operation(summary = "Update field permission customizations for a given role and tracker.",
+    @Operation(summary = "Update field permissions customized by status for a given role and tracker.",
             description = """
                     Any customization not included in the request will be removed for the specified role and tracker.
                     """)

@@ -1,4 +1,4 @@
-package easynup.workflow.services.web.field.updateField.v1;
+package easynup.workflow.services.web.field.updateFieldInfo.v1;
 
 import cloudsupport.services.BaseService;
 import cloudsupport.services.BusinessException;
@@ -11,7 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 import static easynup.workflow.messages.ServiceError.*;
 
 @Service
-public class UpdateFieldServiceV1 extends BaseService {
+public class UpdateFieldInfoServiceV1 extends BaseService {
 
     /**
      * Handles the update of a field based on the provided parameters.
@@ -30,7 +30,7 @@ public class UpdateFieldServiceV1 extends BaseService {
      *                           or for other validation errors.
      */
     @Transactional
-    public void handle(UpdateFieldParamsV1 params) {
+    public void handle(UpdateFieldInfoParamsV1 params) {
 
         // Find
         Field field = findByUid(Field.class, params.getUid())
@@ -66,10 +66,8 @@ public class UpdateFieldServiceV1 extends BaseService {
             field.setPermission(Permission.getEnum(params.getPermission())
                     .orElseThrow(() -> new BusinessException(PERMISSION_NOT_FOUND.name())));
 
-            // TODO voltar modo redmine?
+            // TODO voltar modo redmine? sync FieldPermissions se modo redmine
             // field.setRequired(params.getRequired());
-
-            // TODO sync FieldPermissions se modo redmine
         }
         
         // Update filter flag (optional)

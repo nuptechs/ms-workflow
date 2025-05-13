@@ -3,6 +3,7 @@ package easynup.workflow.services.web.field.updateFieldVisibility.v1;
 import cloudsupport.services.BaseService;
 import cloudsupport.services.BusinessException;
 import easynup.workflow.persistence.entities.Field;
+import easynup.workflow.persistence.entities.FieldPermission;
 import easynup.workflow.persistence.entities.FieldVisibility;
 import easynup.workflow.persistence.entities.Role;
 import org.apache.commons.collections4.CollectionUtils;
@@ -30,7 +31,7 @@ public class UpdateFieldVisibilityServiceV1 extends BaseService {
         }
 
         // Find the field
-        Field field = findByUid(Field.class, params.getUid())
+        Field field = findByUid(Field.class, params.getFieldUid())
                 .orElseThrow(() -> new BusinessException(FIELD_NOT_FOUND.name()));
 
         // Validate
@@ -100,7 +101,19 @@ public class UpdateFieldVisibilityServiceV1 extends BaseService {
             for (FieldVisibility customization : customizations) {
                 boolean isVisible = params.getRolesUid().contains(customization.getRole().getUid());
                 if (!isVisible) {
+
+                    // Remove the field visibility to the role
                     customization.remove();
+
+                    // Remove the field permissions associated to the role
+                    em().createQuery("""
+                                    DELETE FROM FieldPermission
+                                    WHERE       field = :field
+                                                AND role = :role
+                                    """, FieldPermission.class)
+                            .setParameter("field", field)
+                            .setParameter("role", customization.getRole())
+                            .executeUpdate();
                 }
             }
 

@@ -1,4 +1,4 @@
-package easynup.workflow.services.web.status.updateStatus.v1;
+package easynup.workflow.services.web.status.updateStatusOrder.v1;
 
 import cloudsupport.security.HasAnyAuthority;
 import cloudsupport.services.web.BaseWs;
@@ -10,18 +10,18 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
 @Ws
-public class UpdateStatusWsV1 extends BaseWs {
+public class UpdateStatusOrderWsV1 extends BaseWs {
 
     @Inject
-    private UpdateStatusServiceV1 serviceV1;
+    private UpdateStatusOrderServiceV1 serviceV1;
 
     @PostMapping
-    @Operation(summary = "Update the status record.",
-            description = """
-                    The new status name must unique within the same scope.
-                    """)
+    @Operation(summary = "Rearrange status entry within its scope",
+        description = """
+                Allows reordering of existing statuses within the same scope.
+                """)
     @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:status'", "'workflow:status:update'"})
-    public void handle(@Valid @RequestBody UpdateStatusParamsV1 params) {
+    public void handle(@Valid @RequestBody UpdateStatusOrderParamsV1 params) {
         serviceV1.handle(params);
     }
 }

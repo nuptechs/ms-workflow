@@ -6,6 +6,7 @@ import easynup.workflow.persistence.entities.Field;
 import easynup.workflow.persistence.entities.Role;
 import easynup.workflow.persistence.entities.Status;
 import easynup.workflow.persistence.entities.Tracker;
+import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Component;
 
@@ -48,6 +49,56 @@ public class WorkflowComponent extends BaseComponent {
     /**
      * Try find and throws exception if not found.
      */
+    public List<Role> findRequiredRoles(List<Long> roleUids, List<String> orRoleNames) {
+
+        // Find the roles
+        List<Role> roles;
+        if (CollectionUtils.isNotEmpty(roleUids)) {
+
+            // Distinct the values
+            roleUids = roleUids.stream().distinct().toList();
+
+            // Query
+            roles = em().createQuery("""
+                        FROM      Role
+                        WHERE     uid IN (:uids)
+                                  AND deletedDate IS NULL
+                        """, Role.class)
+                    .setParameter("uids", roleUids)
+                    .getResultList();
+
+            // Validate if all roles are found
+            if (roles.size() != roleUids.size())
+                throw new BusinessException(ROLE_NOT_FOUND.name());
+
+        } else if (CollectionUtils.isNotEmpty(orRoleNames)) {
+
+            // Distinct the values
+            orRoleNames = orRoleNames.stream().distinct().toList();
+
+            // Query
+            roles = em().createQuery("""
+                        FROM      Role
+                        WHERE     uid IN (:uids)
+                                  AND deletedDate IS NULL
+                        """, Role.class)
+                    .setParameter("uids", roleUids)
+                    .getResultList();
+
+            // Validate if all roles are found
+            if (roles.size() != roleUids.size())
+                throw new BusinessException(ROLE_NOT_FOUND.name());
+
+        } else {
+            throw new BusinessException(ROLE_NAME_OR_UID_REQUIRED.name());
+        }
+
+        return roles;
+    }
+
+    /**
+     * Try find and throws exception if not found.
+     */
     public Tracker findRequiredTracker(Long trackerUid) {
 
         // Find the tracker
@@ -64,6 +115,38 @@ public class WorkflowComponent extends BaseComponent {
             throw new BusinessException(TRACKER_NOT_FOUND.name());
 
         return tracker;
+    }
+
+    /**
+     * Try find and throws exception if not found.
+     */
+    public List<Tracker> findRequiredTrackers(List<Long> trackerUids) {
+
+        // Find the trackers
+        List<Tracker> trackers;
+        if (CollectionUtils.isNotEmpty(trackerUids)) {
+
+            // Distinct the values
+            trackerUids = trackerUids.stream().distinct().toList();
+
+            // Query
+            trackers = em().createQuery("""
+                        FROM      Tracker
+                        WHERE     uid IN (:uids)
+                                  AND deletedDate IS NULL
+                        """, Tracker.class)
+                    .setParameter("uids", trackerUids)
+                    .getResultList();
+
+            // Validate if all trackers are found
+            if (trackers.size() != trackerUids.size())
+                throw new BusinessException(TRACKER_NOT_FOUND.name());
+
+        } else {
+            throw new BusinessException(TRACKER_UID_REQUIRED.name());
+        }
+
+        return trackers;
     }
 
     /**

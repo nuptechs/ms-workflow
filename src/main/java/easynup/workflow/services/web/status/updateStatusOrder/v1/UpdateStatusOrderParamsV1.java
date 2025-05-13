@@ -1,4 +1,4 @@
-package easynup.workflow.services.web.field.rearrangeField.v1;
+package easynup.workflow.services.web.status.updateStatusOrder.v1;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Min;
@@ -8,13 +8,13 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class RearrangeFieldParamsV1 {
+public class UpdateStatusOrderParamsV1 {
 
-    @Schema(description = "UID of the field.")
+    @Schema(description = "UID of the status.")
     @NotNull
     private Long uid;
 
-    @Schema(description = "New position of the field in the list, starting from 1, within the same scope.")
+    @Schema(description = "New position of the status in the list, starting from 1, within the same scope.")
     @Min(1)
     private Integer position;
 

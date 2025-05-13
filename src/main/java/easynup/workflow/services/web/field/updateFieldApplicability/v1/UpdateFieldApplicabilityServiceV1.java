@@ -4,6 +4,7 @@ import cloudsupport.services.BaseService;
 import cloudsupport.services.BusinessException;
 import easynup.workflow.persistence.entities.Field;
 import easynup.workflow.persistence.entities.FieldApplicability;
+import easynup.workflow.persistence.entities.FieldPermission;
 import easynup.workflow.persistence.entities.Tracker;
 import org.apache.commons.collections4.CollectionUtils;
 import org.springframework.stereotype.Service;
@@ -40,7 +41,7 @@ public class UpdateFieldApplicabilityServiceV1 extends BaseService {
         }
 
         // Find the field
-        Field field = findByUid(Field.class, params.getUid())
+        Field field = findByUid(Field.class, params.getFieldUid())
                 .orElseThrow(() -> new BusinessException(FIELD_NOT_FOUND.name()));
 
         // Validate
@@ -111,7 +112,19 @@ public class UpdateFieldApplicabilityServiceV1 extends BaseService {
             for (FieldApplicability customization : customizations) {
                 boolean isApplicable = params.getTrackersUid().contains(customization.getTracker().getUid());
                 if (!isApplicable) {
+
+                    // Remove the field applicability to the tracker
                     customization.remove();
+
+                    // Remove the field permissions associated to the tracker
+                    em().createQuery("""
+                                    DELETE FROM FieldPermission
+                                    WHERE       field = :field
+                                                AND tracker = :tracker
+                                    """, FieldPermission.class)
+                            .setParameter("field", field)
+                            .setParameter("tracker", customization.getTracker())
+                            .executeUpdate();
                 }
             }
 

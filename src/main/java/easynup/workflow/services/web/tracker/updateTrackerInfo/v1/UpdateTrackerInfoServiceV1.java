@@ -1,4 +1,4 @@
-package easynup.workflow.services.web.tracker.updateTracker.v1;
+package easynup.workflow.services.web.tracker.updateTrackerInfo.v1;
 
 import cloudsupport.services.BaseService;
 import cloudsupport.services.BusinessException;
@@ -11,7 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 import static easynup.workflow.messages.ServiceError.*;
 
 @Service
-public class UpdateTrackerServiceV1 extends BaseService {
+public class UpdateTrackerInfoServiceV1 extends BaseService {
 
     /**
      * Handles the operation to update a tracker based on the given parameters.
@@ -24,7 +24,7 @@ public class UpdateTrackerServiceV1 extends BaseService {
      * @throws BusinessException If the tracker is not found or the name is not unique within the scope.
      */
     @Transactional
-    public void handle(UpdateTrackerParamsV1 params) {
+    public void handle(UpdateTrackerInfoParamsV1 params) {
 
         // Find
         Tracker tracker = findByUid(Tracker.class, params.getUid())

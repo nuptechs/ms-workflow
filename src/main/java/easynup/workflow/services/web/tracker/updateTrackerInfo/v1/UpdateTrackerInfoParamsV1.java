@@ -1,4 +1,4 @@
-package easynup.workflow.services.web.tracker.updateTracker.v1;
+package easynup.workflow.services.web.tracker.updateTrackerInfo.v1;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
@@ -7,7 +7,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class UpdateTrackerParamsV1 {
+public class UpdateTrackerInfoParamsV1 {
 
     @Schema(description = "UID of the tracker to be updated.")
     @NotNull

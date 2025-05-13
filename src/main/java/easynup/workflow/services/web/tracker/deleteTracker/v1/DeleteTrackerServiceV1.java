@@ -49,7 +49,7 @@ public class DeleteTrackerServiceV1 extends BaseService {
         batchDelete(FieldApplicability.class, tracker);
         batchDelete(FieldPermission.class, tracker);
         batchDelete(StatusApplicability.class, tracker);
-        batchDelete(StatusTransition.class, tracker); // TODO MIGRAR DADOS?
+        batchDelete(StatusTransition.class, tracker);
     }
 
     private void batchDelete(Class<? extends BaseEntity> clazz, Tracker tracker) {

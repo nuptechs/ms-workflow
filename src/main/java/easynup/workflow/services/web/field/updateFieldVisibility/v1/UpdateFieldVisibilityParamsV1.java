@@ -14,7 +14,7 @@ public class UpdateFieldVisibilityParamsV1 {
 
     @Schema(description = "UID of the field.")
     @NotNull
-    private Long uid;
+    private Long fieldUid;
 
     @Schema(description = "Indicates whether the field is visible to all the roles.")
     private Boolean allRoles;

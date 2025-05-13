@@ -1,6 +1,8 @@
 package easynup.workflow.services.web.core.copyWorkflow.v1;
 
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
@@ -22,12 +24,12 @@ public class CopyWorkflowParamsV1 {
     private Long fromTrackerUid;
 
     @Schema(description = "Provide either the UID or the name of the role.")
-    private List<String> toRoleNames;
+    private List<@NotBlank String> toRoleNames;
 
     @Schema(description = "Provide either the UID or the name of the role.")
-    private List<Long> toRoleUids;
+    private List<@NotNull Long> toRoleUids;
 
     @Schema(description = "UID of the tracker.")
-    @NotNull
-    private List<Long> toTrackerUids;
+    @NotEmpty
+    private List<@NotNull Long> toTrackerUids;
 }
