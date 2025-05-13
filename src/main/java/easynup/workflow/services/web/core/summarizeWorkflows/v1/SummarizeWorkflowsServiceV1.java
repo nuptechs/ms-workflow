@@ -11,7 +11,16 @@ import java.util.List;
 @Service
 public class SummarizeWorkflowsServiceV1 extends BaseService {
 
-    // TODO
+    /**
+     * Handles the summarization of workflows by computing counts of various configuration records
+     * and retrieving associated scopes for a given tracker state.
+     *
+     * @param params an object containing parameters related to the tracker state, including tracker UID,
+     *               role name or UID, and the current status UID.
+     * @return a {@code SummarizeWorkflowsReturnV1} object containing the list of existing scopes and the
+     *         counts of various configuration records such as fields, roles, statuses, trackers, field permissions,
+     *         status transitions, and inactive records.
+     */
     @Transactional(readOnly = true)
     public SummarizeWorkflowsReturnV1 handle(DescribeTrackerStateParamsV1 params) {
 
