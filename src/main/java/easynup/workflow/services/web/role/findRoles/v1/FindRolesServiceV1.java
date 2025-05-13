@@ -25,7 +25,7 @@ public class FindRolesServiceV1 extends BaseService {
                 .list(
                         em().createQuery("""
                                         FROM     Role
-                                        WHERE    deletedBy IS NULL
+                                        WHERE    deletedDate IS NULL
                                         ORDER BY name ASC
                                         """, Role.class)
                                 .getResultList()

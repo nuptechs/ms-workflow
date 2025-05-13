@@ -17,11 +17,12 @@ public class DescribeTrackerStateWsV1 extends BaseWs {
     @Inject
     private DescribeTrackerStateServiceV1 serviceV1;
 
-    // TODO
     @GetMapping
-    @Operation(summary = "XXXXXXX.",
+    @Operation(summary = "Retrieve tracker state for the specified status and role",
             description = """
-                    XXXXXX
+                    Retrieves the possible next statuses, available fields, and their permissions
+                    for the given status and role. This endpoint enables the client application
+                    to render the UI appropriately and validate workflow state transitions
                     """)
     @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:core'", "'workflow:core:describeTrackerState'"})
     public DescribeTrackerStateReturnV1 handle(@Valid @ParameterObject DescribeTrackerStateParamsV1 params) {

@@ -58,7 +58,7 @@ public class CreateFieldServiceV1 extends BaseService {
                                 SELECT MAX(position) 
                                 FROM   Field
                                 WHERE  scope = :scope 
-                                       AND deletedBy IS NULL
+                                       AND deletedDate IS NULL
                                        AND builtIn IS FALSE
                                        """,
                         Integer.class)
@@ -95,7 +95,7 @@ public class CreateFieldServiceV1 extends BaseService {
         Long count = em().createQuery("""
                         SELECT COUNT(1)
                         FROM   Field
-                        WHERE  scope = :scope AND name = :name AND deletedBy IS NULL
+                        WHERE  scope = :scope AND name = :name AND deletedDate IS NULL
                         """, Long.class)
                 .setParameter("scope", params.getScope())
                 .setParameter("name", params.getName())

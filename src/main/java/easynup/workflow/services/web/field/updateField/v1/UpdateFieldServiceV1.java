@@ -116,7 +116,7 @@ public class UpdateFieldServiceV1 extends BaseService {
                         WHERE  name = :name
                                AND scope = :scope
                                AND uid != :currentUid
-                               AND deletedBy IS NULL
+                               AND deletedDate IS NULL
                         """, Long.class)
                 .setParameter("name", name)
                 .setParameter("scope", scope)

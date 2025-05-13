@@ -41,6 +41,10 @@ public class FindRoleServiceV1 extends BaseService {
             throw new BusinessException(ROLE_NAME_OR_UID_REQUIRED.name());
         }
 
+        // Validate
+        if (role.getDeletedDate() != null)
+            throw new BusinessException(ROLE_NOT_FOUND.name());
+
         return FindRoleReturnV1.builder()
                 .uid(role.getUid())
                 .name(role.getName())

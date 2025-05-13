@@ -15,7 +15,7 @@ public class FindFieldsServiceV1 extends BaseService {
 
     private static final String TEMPLATE = """
                 FROM       Field
-                WHERE      deletedBy IS NULL #scopeFilter#
+                WHERE      deletedDate IS NULL #scopeFilter#
                 ORDER BY   scope ASC, position ASC
                 """;
 

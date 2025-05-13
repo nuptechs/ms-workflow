@@ -16,11 +16,10 @@ public class SummarizeWorkflowsWsV1 extends BaseWs {
     @Inject
     private SummarizeWorkflowsServiceV1 serviceV1;
 
-    // TODO
     @GetMapping
-    @Operation(summary = "XXXXXXX.",
+    @Operation(summary = "Retrieve statistics for workflow configuration records.",
             description = """
-                    XXXXXX
+                    Clients can use these statistics to monitor database changes over time.
                     """)
     @HasAnyAuthority({"'sys:admin'", "'workflow'", "'workflow:core'", "'workflow:core:summarizeWorkflows'"})
     public SummarizeWorkflowsReturnV1 handle(@Valid @ParameterObject DescribeTrackerStateParamsV1 params) {

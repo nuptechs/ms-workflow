@@ -86,7 +86,7 @@ public class UpdateRoleServiceV1 extends BaseService {
                         FROM   Role
                         WHERE  name = :name
                                AND uid != :currentUid
-                               AND deletedBy IS NULL
+                               AND deletedDate IS NULL
                         """, Long.class)
                 .setParameter("name", name)
                 .setParameter("currentUid", currentUid)

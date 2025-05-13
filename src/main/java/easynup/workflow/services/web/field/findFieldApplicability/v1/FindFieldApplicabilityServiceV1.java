@@ -37,10 +37,14 @@ public class FindFieldApplicabilityServiceV1 extends BaseService {
         Field field = findByUid(Field.class, params.getUid())
                 .orElseThrow(() -> new BusinessException(FIELD_NOT_FOUND.name()));
 
+        // Validate
+        if (field.getDeletedDate() != null)
+            throw new BusinessException(FIELD_NOT_FOUND.name());
+
         // Find the trackers
         List<Tracker> trackers = em().createQuery("""
                         FROM       Tracker
-                        WHERE      deletedBy IS NULL AND scope = :scope
+                        WHERE      deletedDate IS NULL AND scope = :scope
                         ORDER BY   position ASC
                         """, Tracker.class)
                 .setParameter("scope", field.getScope())

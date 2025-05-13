@@ -48,7 +48,7 @@ public class ImportRolesServiceV1 extends BaseService {
         // List current imported roles
         List<Role> currentRoles = em().createQuery("""
                         FROM  Role
-                        WHERE deletedBy IS NULL AND imported = true
+                        WHERE deletedDate IS NULL AND imported = true
                         """, Role.class)
                 .getResultList();
 
@@ -127,7 +127,7 @@ public class ImportRolesServiceV1 extends BaseService {
         Long count = em().createQuery("""
                         SELECT COUNT(1)
                         FROM   Role
-                        WHERE  name in (:names) AND deletedBy IS NULL AND imported = false
+                        WHERE  name in (:names) AND deletedDate IS NULL AND imported = false
                         """, Long.class)
                 .setParameter("names", params.getNames())
                 .getSingleResult();

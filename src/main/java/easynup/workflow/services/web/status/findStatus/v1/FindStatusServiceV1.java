@@ -27,6 +27,10 @@ public class FindStatusServiceV1 extends BaseService {
         Status status = findByUid(Status.class, params.getUid())
                 .orElseThrow(() -> new BusinessException(STATUS_NOT_FOUND.name()));
 
+        // Validate
+        if (status.getDeletedDate() != null)
+            throw new BusinessException(STATUS_NOT_FOUND.name());
+
         return FindStatusReturnV1.builder()
                 .uid(status.getUid())
                 .scope(status.getScope())

@@ -38,10 +38,14 @@ public class FindStatusApplicabilityServiceV1 extends BaseService {
         Status status = findByUid(Status.class, params.getUid())
                 .orElseThrow(() -> new BusinessException(STATUS_NOT_FOUND.name()));
 
+        // Validate
+        if (status.getDeletedDate() != null)
+            throw new BusinessException(STATUS_NOT_FOUND.name());
+
         // Find the trackers
         List<Tracker> trackers = em().createQuery("""
                         FROM       Tracker
-                        WHERE      deletedBy IS NULL AND scope = :scope
+                        WHERE      deletedDate IS NULL AND scope = :scope
                         ORDER BY   position ASC
                         """, Tracker.class)
                 .setParameter("scope", status.getScope())

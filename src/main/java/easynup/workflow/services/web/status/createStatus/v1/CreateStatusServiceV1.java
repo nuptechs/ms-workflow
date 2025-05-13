@@ -38,7 +38,8 @@ public class CreateStatusServiceV1 extends BaseService {
         Integer maxPosition = em().createQuery("""
                                 SELECT MAX(position) 
                                 FROM   Status
-                                WHERE  scope = :scope AND deletedBy IS NULL""",
+                                WHERE  scope = :scope AND deletedDate IS NULL
+                                """,
                         Integer.class)
                 .setParameter("scope", params.getScope())
                 .getSingleResult();
@@ -63,7 +64,7 @@ public class CreateStatusServiceV1 extends BaseService {
         Long count = em().createQuery("""
                         SELECT COUNT(1)
                         FROM   Status
-                        WHERE  scope = :scope AND name = :name AND deletedBy IS NULL
+                        WHERE  scope = :scope AND name = :name AND deletedDate IS NULL
                         """, Long.class)
                 .setParameter("scope", params.getScope())
                 .setParameter("name", params.getName())

@@ -47,7 +47,7 @@ public class CreateRoleServiceV1 extends BaseService {
         Long count = em().createQuery("""
                 SELECT COUNT(1)
                 FROM   Role
-                WHERE  name = :name AND deletedBy IS NULL
+                WHERE  name = :name AND deletedDate IS NULL
                 """, Long.class)
                 .setParameter("name", params.getName())
                 .getSingleResult();

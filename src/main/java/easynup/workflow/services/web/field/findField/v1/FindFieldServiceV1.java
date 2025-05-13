@@ -27,6 +27,10 @@ public class FindFieldServiceV1 extends BaseService {
         Field field = findByUid(Field.class, params.getUid())
                 .orElseThrow(() -> new BusinessException(FIELD_NOT_FOUND.name()));
 
+        // Validate
+        if (field.getDeletedDate() != null)
+            throw new BusinessException(FIELD_NOT_FOUND.name());
+
         return FindFieldReturnV1.builder()
                 .uid(field.getUid())
                 .scope(field.getScope())

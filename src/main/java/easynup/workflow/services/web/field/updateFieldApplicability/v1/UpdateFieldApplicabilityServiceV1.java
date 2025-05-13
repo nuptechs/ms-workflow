@@ -50,7 +50,7 @@ public class UpdateFieldApplicabilityServiceV1 extends BaseService {
         // Find the trackers
         List<Tracker> trackers = em().createQuery("""
                         FROM       Tracker
-                        WHERE      deletedBy IS NULL AND scope = :scope
+                        WHERE      deletedDate IS NULL AND scope = :scope
                         ORDER BY   position ASC
                         """, Tracker.class)
                 .setParameter("scope", field.getScope())

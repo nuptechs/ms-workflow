@@ -40,7 +40,7 @@ public class UpdateFieldVisibilityServiceV1 extends BaseService {
         // Find the roles
         List<Role> roles = em().createQuery("""
                         FROM       Role
-                        WHERE      deletedBy IS NULL
+                        WHERE      deletedDate IS NULL
                         ORDER BY   position ASC
                         """, Role.class)
                 .getResultList();
