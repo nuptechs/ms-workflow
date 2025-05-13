@@ -1,1 +1,0 @@
-package easynup.workflow.services.web.core.summarizeWorkflows.v1;

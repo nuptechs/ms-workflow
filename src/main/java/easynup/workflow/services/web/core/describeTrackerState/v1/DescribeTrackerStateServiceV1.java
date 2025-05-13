@@ -26,6 +26,16 @@ public class DescribeTrackerStateServiceV1 extends BaseService {
     @Inject
     private StatusTransitionComponent statusTransitionComponent;
 
+    /**
+     * Handles the process of describing the tracker state by determining available statuses,
+     * fields, and field permissions based on the given parameters.
+     *
+     * @param params an instance of DescribeTrackerStateParamsV1 containing the tracker UID,
+     *               role UID or name, and the current status UID.
+     * @return an instance of DescribeTrackerStateReturnV1 detailing the possible next statuses,
+     *         default status, available fields, and field permissions applicable for the specified
+     *         tracker and role.
+     */
     @Transactional(readOnly = true)
     public DescribeTrackerStateReturnV1 handle(DescribeTrackerStateParamsV1 params) {
 
