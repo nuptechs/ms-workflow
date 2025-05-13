@@ -19,7 +19,6 @@ public class DescribeTrackerStateParamsV1 {
     @NotNull
     private Long trackerUid;
 
-    @Schema(description = "UID of the current status.")
-    @NotNull
+    @Schema(description = "UID of the current status (null for newly created entity).")
     private Long currentStatusUid;
 }

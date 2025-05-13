@@ -14,21 +14,23 @@ import java.util.stream.Collectors;
 public class FieldPermissionComponent extends BaseComponent {
 
     /**
-     * Find configured permissions.
+     * Find configured permissions with fetch of field and status.
      *
      * @param availableStatuses must be the result from {@link WorkflowComponent#findAvailableStatuses(Tracker)}.
      * @param availableFields must be the result from {@link WorkflowComponent#findAvailableFields(Tracker, Role)}.
      */
-    public List<FieldPermission> findExistingCustomizations(
+    public List<FieldPermission> findFieldPermissionsFetchFieldStatus(
             Tracker tracker, Role role, List<Status> availableStatuses, List<Field> availableFields) {
 
         // Find configured permissions
-        List<FieldPermission> existingCustomizations = em().createQuery("""
-                        FROM     FieldPermission
-                        WHERE    scope = :scope
-                                 AND role = :role
-                                 AND tracker = :tracker
-                        ORDER BY field.position ASC, status.position ASC
+        List<FieldPermission> existingFieldPermissions = em().createQuery("""
+                        FROM            FieldPermission
+                        LEFT JOIN FETCH FieldPermission.field
+                        LEFT JOIN FETCH FieldPermission.status
+                        WHERE           scope = :scope
+                                        AND role = :role
+                                        AND tracker = :tracker
+                        ORDER BY        field.position ASC, status.position ASC
                         """, FieldPermission.class)
                 .setParameter("scope", tracker.getScope())
                 .setParameter("role", role)
@@ -36,19 +38,19 @@ public class FieldPermissionComponent extends BaseComponent {
                 .getResultList();
 
         // Validate database consistency
-        List<FieldPermission> invalidExistingCustomizations = existingCustomizations
+        List<FieldPermission> invalidExistingFieldPermissions = existingFieldPermissions
                 .stream()
                 .filter(f ->
                         availableStatuses.contains(f.getStatus())
                                 && availableFields.contains(f.getField())
                 )
                 .collect(Collectors.toUnmodifiableList());
-        if (!invalidExistingCustomizations.isEmpty()) {
+        if (!invalidExistingFieldPermissions.isEmpty()) {
             logger.warn("Invalid existing field permissions found: {} [scope {} tracker {} role {}]",
-                    invalidExistingCustomizations.size(), tracker.getScope(), tracker.getUid(), role.getUid());
-            existingCustomizations.removeAll(invalidExistingCustomizations);
+                    invalidExistingFieldPermissions.size(), tracker.getScope(), tracker.getUid(), role.getUid());
+            existingFieldPermissions.removeAll(invalidExistingFieldPermissions);
         }
 
-        return existingCustomizations;
+        return existingFieldPermissions;
     }
 }

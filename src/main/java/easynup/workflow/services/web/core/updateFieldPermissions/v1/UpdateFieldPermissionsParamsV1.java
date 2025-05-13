@@ -22,6 +22,6 @@ public class UpdateFieldPermissionsParamsV1 {
     @NotNull
     private Long trackerUid;
 
-    @Schema(description = "List of all customized field permissions.")
-    private List<UpdateFieldPermissionsFieldPermissionV1> customizations;
+    @Schema(description = "List of field permissions customized by status.")
+    private List<UpdateFieldPermissionsFieldPermissionV1> fieldPermissions;
 }

@@ -22,6 +22,20 @@ public class FindFieldPermissionsServiceV1 extends BaseService {
     @Inject
     private FieldPermissionComponent fieldPermissionComponent;
 
+    /**
+     * Handles the retrieval of field permissions and related data for a given tracker and role.
+     *
+     * The method retrieves the specified tracker and role, finds the available statuses
+     * and fields applicable in the context, and fetches the existing field permission
+     * customizations for the given tracker, role, and statuses. It then converts this
+     * information into a result object containing the respective lists of statuses, fields,
+     * and field permissions.
+     *
+     * @param params an object containing the parameters for the operation, including the UID
+     *               of the tracker and either the UID or name of the role
+     * @return an object containing the available statuses, fields, and field permissions
+     *         mapped to the specified criteria
+     */
     @Transactional(readOnly = true)
     public FindFieldPermissionsReturnV1 handle(FindFieldPermissionsParamsV1 params) {
 
@@ -30,14 +44,11 @@ public class FindFieldPermissionsServiceV1 extends BaseService {
         Role role = workflowComponent.findRequiredRole(params.getRoleUid(), params.getRoleName());
         List<Status> availableStatuses = workflowComponent.findAvailableStatuses(tracker);
         List<Field> availableFields = workflowComponent.findAvailableFields(tracker, role);
-        List<FieldPermission> existingCustomizations = fieldPermissionComponent.findExistingCustomizations(
+        List<FieldPermission> existingFieldPermissions = fieldPermissionComponent.findFieldPermissionsFetchFieldStatus(
                 tracker, role, availableStatuses, availableFields);
 
         // Convert
         return FindFieldPermissionsReturnV1.builder()
-                .scope(tracker.getScope())
-                .trackerUid(tracker.getUid())
-                .roleUid(role.getUid())
                 .availableStatuses(
                         availableStatuses
                                 .stream()
@@ -62,8 +73,8 @@ public class FindFieldPermissionsServiceV1 extends BaseService {
                                 )
                                 .collect(Collectors.toList())
                 )
-                .customizations(
-                        existingCustomizations
+                .fieldPermissions(
+                        existingFieldPermissions
                                 .stream()
                                 .map(c -> FindFieldPermissionsFieldPermissionV1.builder()
                                         .statusUid(c.getStatus().getUid())

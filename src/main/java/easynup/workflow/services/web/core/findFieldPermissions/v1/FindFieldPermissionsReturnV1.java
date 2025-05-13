@@ -1,6 +1,5 @@
 package easynup.workflow.services.web.core.findFieldPermissions.v1;
 
-import easynup.workflow.persistence.entities.Permission;
 import easynup.workflow.services.web.core.findFieldPermissions.v1.embedded.FindFieldPermissionsFieldPermissionV1;
 import easynup.workflow.services.web.core.findFieldPermissions.v1.embedded.FindFieldPermissionsFieldV1;
 import easynup.workflow.services.web.core.findFieldPermissions.v1.embedded.FindFieldPermissionsStatusV1;
@@ -15,30 +14,13 @@ import java.util.Map;
 @Builder
 public class FindFieldPermissionsReturnV1 {
 
-    @Schema(description = "Scope serves as a tenant discriminator, enabling logical data isolation.")
-    private String scope;
-
-    @Schema(description = "UID of the role.")
-    private Long roleUid;
-
-    @Schema(description = "UID of the tracker.")
-    private Long trackerUid;
-
-    @Schema(description = "List of statues (according to applicability configurations).")
+    @Schema(description = "List of statuses applicable to the given tracker.")
     private List<FindFieldPermissionsStatusV1> availableStatuses;
 
-    @Schema(description = "List of fields (according to visibility and applicability configurations).")
+    @Schema(description = "List of fields applicable to the given tracker and visible to the given role.")
     private List<FindFieldPermissionsFieldV1> availableFields;
 
-    @Schema(description = "List of supported permissions.")
-    @Builder.Default
-    private Map<String, String> availablePermissions = Map.of(
-            Permission.EDITABLE.getId(), Permission.EDITABLE.getDescription(),
-            Permission.REQUIRED.getId(), Permission.REQUIRED.getDescription(),
-            Permission.READ_ONLY.getId(), Permission.READ_ONLY.getDescription()
-    );
-
-    @Schema(description = "Maps abbreviated keys in the 'customizations' array to their full attribute names. This enables compact JSON.")
+    @Schema(description = "Maps abbreviated keys in the 'fieldPermissions' array to their full attribute names. This enables compact JSON.")
     @Builder.Default
     private Map<String, String> compactSchema = Map.of(
             "f", "fieldUid",
@@ -46,6 +28,6 @@ public class FindFieldPermissionsReturnV1 {
             "p", "permission"
     );
 
-    @Schema(description = "Field permissions for each status–field combination.")
-    private List<FindFieldPermissionsFieldPermissionV1> customizations;
+    @Schema(description = "List of field permissions customized by status.")
+    private List<FindFieldPermissionsFieldPermissionV1> fieldPermissions;
 }

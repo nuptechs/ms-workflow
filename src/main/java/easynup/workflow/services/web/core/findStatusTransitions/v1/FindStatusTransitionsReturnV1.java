@@ -12,18 +12,9 @@ import java.util.List;
 @Builder
 public class FindStatusTransitionsReturnV1 {
 
-    @Schema(description = "Scope serves as a tenant discriminator, enabling logical data isolation.")
-    private String scope;
-
-    @Schema(description = "UID of the role.")
-    private Long roleUid;
-
-    @Schema(description = "UID of the tracker.")
-    private Long trackerUid;
-
-    @Schema(description = "List of statuses (according to applicability configurations).")
+    @Schema(description = "List of statuses applicable to the given tracker.")
     private List<FindStatusTransitionsStatusV1> availableStatuses;
 
-    @Schema(description = "List of all allowed status transitions.")
+    @Schema(description = "List of allowed status transitions.")
     private List<FindStatusTransitionsTransitionsV1> allowedTransitions;
 }

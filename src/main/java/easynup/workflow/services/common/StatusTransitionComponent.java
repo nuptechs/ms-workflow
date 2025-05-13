@@ -17,11 +17,11 @@ import java.util.stream.Collectors;
 public class StatusTransitionComponent extends BaseComponent {
 
     /**
-     * Find configured transitions.
+     * Find configured transitions with fetch of from and next status.
      *
      * @param availableStatuses must be the result from {@link WorkflowComponent#findAvailableStatuses(Tracker)}.
      */
-    public List<StatusTransition> findExistingTransitions(
+    public List<StatusTransition> findTransitionsFetchStatuses(
             Tracker tracker, Role role, List<Status> availableStatuses) {
 
         // Find configured transitions

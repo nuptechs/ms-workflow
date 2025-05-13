@@ -24,6 +24,16 @@ public class UpdateFieldPermissionsServiceV1 extends BaseService {
     @Inject
     private FieldPermissionComponent fieldPermissionComponent;
 
+    /**
+     * Handles the update of field permissions for a tracker and role.
+     *
+     * This method retrieves the required tracker and role based on the provided parameters, determines the available statuses and fields,
+     * calculates the desired field permission customizations, and synchronizes these with the database by adding new permissions or
+     * removing outdated ones.
+     *
+     * @param params Parameters containing details about the tracker, role, and desired field permissions.
+     *               Includes tracker UID, role UID or name, and a list of custom field permission definitions.
+     */
     @Transactional
     public void handle(UpdateFieldPermissionsParamsV1 params) {
 
@@ -32,7 +42,7 @@ public class UpdateFieldPermissionsServiceV1 extends BaseService {
         Role role = workflowComponent.findRequiredRole(params.getRoleUid(), params.getRoleName());
         List<Status> availableStatuses = workflowComponent.findAvailableStatuses(tracker);
         List<Field> availableFields = workflowComponent.findAvailableFields(tracker, role);
-        List<FieldPermission> existingCustomizations = fieldPermissionComponent.findExistingCustomizations(
+        List<FieldPermission> existingFieldPermissions = fieldPermissionComponent.findFieldPermissionsFetchFieldStatus(
                 tracker, role, availableStatuses, availableFields);
 
         // Map available statuses by UID
@@ -54,7 +64,7 @@ public class UpdateFieldPermissionsServiceV1 extends BaseService {
                 params, availableStatusesByUid, availableFieldsByUid, tracker, role);
 
         // Filter entities to be deleted from database
-        List<FieldPermission> toBeDeleted = existingCustomizations.stream()
+        List<FieldPermission> toBeDeleted = existingFieldPermissions.stream()
                 .filter(existing -> desiredCustomizations.stream()
                         .noneMatch(desired ->
                                 Objects.equals(existing.getStatus(), desired.getStatus())
@@ -64,7 +74,7 @@ public class UpdateFieldPermissionsServiceV1 extends BaseService {
 
         // Filter entities to be inserted into to database
         List<FieldPermission> toBeInserted = desiredCustomizations.stream()
-                .filter(desired -> existingCustomizations.stream()
+                .filter(desired -> existingFieldPermissions.stream()
                         .noneMatch(existing ->
                                 Objects.equals(existing.getStatus(), desired.getStatus())
                                         && Objects.equals(existing.getField(), desired.getField())
@@ -97,8 +107,8 @@ public class UpdateFieldPermissionsServiceV1 extends BaseService {
         List<FieldPermission> desiredCustomizations = new ArrayList<>();
         Set<String> paramsProcessed = new HashSet<>();
 
-        if (CollectionUtils.isNotEmpty(params.getCustomizations())) {
-            params.getCustomizations().forEach(p -> {
+        if (CollectionUtils.isNotEmpty(params.getFieldPermissions())) {
+            params.getFieldPermissions().forEach(p -> {
 
                 // Avoid duplicated params
                 String key = p.getStatusUid() + "-" + p.getFieldUid();

@@ -22,6 +22,6 @@ public class UpdateStatusTransitionsParamsV1 {
     @NotNull
     private Long trackerUid;
 
-    @Schema(description = "List of all allowed status transitions.")
+    @Schema(description = "List of allowed status transitions.")
     private List<UpdateStatusTransitionsTransitionsV1> transitions;
 }

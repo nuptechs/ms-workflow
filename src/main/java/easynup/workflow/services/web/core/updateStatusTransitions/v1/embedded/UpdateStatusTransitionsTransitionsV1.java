@@ -17,7 +17,7 @@ public class UpdateStatusTransitionsTransitionsV1 {
     @NotNull
     private Long fromStatus;
 
-    @Schema(description = "List of UIDs of all next statuses.")
+    @Schema(description = "UIDs of the possible next statuses.")
     @NotEmpty
     @UniqueElements
     private List<@NotNull Long> nextStatusUids;

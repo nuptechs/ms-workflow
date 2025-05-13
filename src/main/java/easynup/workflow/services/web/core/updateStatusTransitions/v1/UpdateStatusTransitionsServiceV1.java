@@ -43,7 +43,7 @@ public class UpdateStatusTransitionsServiceV1 extends BaseService {
         Tracker tracker = workflowComponent.findRequiredTracker(params.getTrackerUid());
         Role role = workflowComponent.findRequiredRole(params.getRoleUid(), params.getRoleName());
         List<Status> availableStatuses = workflowComponent.findAvailableStatuses(tracker);
-        List<StatusTransition> existingTransitions = statusTransitionComponent.findExistingTransitions(
+        List<StatusTransition> existingTransitions = statusTransitionComponent.findTransitionsFetchStatuses(
                 tracker, role, availableStatuses);
 
         // Map available statuses by UID

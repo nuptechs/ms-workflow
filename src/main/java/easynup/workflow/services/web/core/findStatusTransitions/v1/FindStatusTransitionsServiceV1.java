@@ -43,7 +43,7 @@ public class FindStatusTransitionsServiceV1 extends BaseService {
         Tracker tracker = workflowComponent.findRequiredTracker(params.getTrackerUid());
         Role role = workflowComponent.findRequiredRole(params.getRoleUid(), params.getRoleName());
         List<Status> availableStatuses = workflowComponent.findAvailableStatuses(tracker);
-        List<StatusTransition> existingTransitions = statusTransitionComponent.findExistingTransitions(
+        List<StatusTransition> existingTransitions = statusTransitionComponent.findTransitionsFetchStatuses(
                 tracker, role, availableStatuses);
 
         // Map existing transitions by fromStatus
@@ -55,9 +55,6 @@ public class FindStatusTransitionsServiceV1 extends BaseService {
 
         // Convert
         return FindStatusTransitionsReturnV1.builder()
-                .scope(tracker.getScope())
-                .trackerUid(tracker.getUid())
-                .roleUid(role.getUid())
                 .availableStatuses(
                         availableStatuses
                                 .stream()
