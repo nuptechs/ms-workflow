@@ -16,7 +16,7 @@ public class UpdateTrackerOrderWsV1 extends BaseWs {
     private UpdateTrackerOrderServiceV1 serviceV1;
 
     @PostMapping
-    @Operation(summary = "Rearrange tracker entry within its scope",
+    @Operation(summary = "Rearrange tracker entry within its scope.",
         description = """
                 Allows reordering of existing trackers within the same scope.
                 """)

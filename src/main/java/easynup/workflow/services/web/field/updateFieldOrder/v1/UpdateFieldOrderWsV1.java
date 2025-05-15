@@ -16,7 +16,7 @@ public class UpdateFieldOrderWsV1 extends BaseWs {
     private UpdateFieldOrderServiceV1 serviceV1;
 
     @PostMapping
-    @Operation(summary = "Rearrange field entry within its scope",
+    @Operation(summary = "Rearrange field entry within its scope.",
         description = """
                 Allows reordering of existing fields within the same scope.
                 """)

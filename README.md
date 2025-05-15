@@ -41,8 +41,9 @@ Via Maven:
 
 **Testando esta aplicação:**
 
-A documentação OpenAPI dos _endpoints webservice_ está disponível na URL do Swagger:
+A documentação OpenAPI dos _endpoints webservice_ está disponível nas URLs do Redoc e Swagger:
 
+- <http://localhost:8282/redoc.html> (clean)
 - <http://localhost:8282/swagger-ui>
 
 Um _token_ JWT para teste, com todas as permissões, está disponível no arquivo

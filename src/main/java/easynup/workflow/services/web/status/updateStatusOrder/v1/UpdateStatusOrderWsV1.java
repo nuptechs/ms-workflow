@@ -16,7 +16,7 @@ public class UpdateStatusOrderWsV1 extends BaseWs {
     private UpdateStatusOrderServiceV1 serviceV1;
 
     @PostMapping
-    @Operation(summary = "Rearrange status entry within its scope",
+    @Operation(summary = "Rearrange status entry within its scope.",
         description = """
                 Allows reordering of existing statuses within the same scope.
                 """)
